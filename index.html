@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Education Games - 宝宝英语小游戏乐园</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: linear-gradient(180deg, #FFFDF5 0%, #EFFAF5 100%);
+      color: #1E293B;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 32px 20px 48px;
+    }
+    header {
+      text-align: center;
+      max-width: 720px;
+      margin-bottom: 32px;
+    }
+    h1 {
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      margin: 0 0 8px;
+      color: #0F766E;
+    }
+    p.subtitle {
+      margin: 0;
+      font-size: 1.05rem;
+      color: #475569;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      width: 100%;
+      max-width: 760px;
+    }
+    .card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      text-decoration: none;
+      color: inherit;
+      background: #FFFFFF;
+      border-radius: 28px;
+      padding: 28px 22px;
+      border: 4px solid #E2E8F0;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .card:active {
+      transform: scale(0.97);
+    }
+    .card.fruit {
+      background: linear-gradient(180deg, #FFFDF5 0%, #FFF3D1 100%);
+      border-color: #FCD34D;
+    }
+    .card.animal {
+      background: linear-gradient(180deg, #F6FEF9 0%, #DCFCE7 100%);
+      border-color: #86EFAC;
+    }
+    .emoji {
+      font-size: 4rem;
+      line-height: 1;
+      margin-bottom: 14px;
+    }
+    .title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin: 0 0 6px;
+    }
+    .en-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #64748B;
+      margin: 0 0 16px;
+    }
+    .play-btn {
+      display: inline-block;
+      background: #10B981;
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 10px 24px;
+      border-radius: 9999px;
+      box-shadow: 0 4px 0 #059669;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🌟 宝宝英语小游戏乐园</h1>
+    <p class="subtitle">选择一个主题开始玩耍吧</p>
+  </header>
+
+  <main class="grid">
+    <a class="card fruit" href="English/Games/baby_s_yummy_fruit_party.html">
+      <div class="emoji">🍎🍓🍌</div>
+      <h2 class="title">宝宝水果英语乐园</h2>
+      <p class="en-title">Baby's Yummy Fruit Party</p>
+      <span class="play-btn">▶️ 开始玩耍</span>
+    </a>
+
+    <a class="card animal" href="English/Games/baby_s_happy_animal_park.html">
+      <div class="emoji">🐘🦁🐼</div>
+      <h2 class="title">宝宝动物英语乐园</h2>
+      <p class="en-title">Baby's Happy Animal Park</p>
+      <span class="play-btn">▶️ 开始玩耍</span>
+    </a>
+  </main>
+</body>
+</html>

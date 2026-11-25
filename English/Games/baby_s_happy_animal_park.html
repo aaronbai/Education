@@ -1,0 +1,1872 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Baby's Happy Animal Park - 宝宝动物英语乐园</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Friendly Rounded Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Toddler-friendly touch & anti-selection rules */
+        * {
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+        }
+
+        input, textarea, select {
+            user-select: text;
+            -webkit-user-select: text;
+        }
+
+        /* Warm Sunny Sky to Soft Mint Meadow Gradient */
+        body {
+            font-family: 'Fredoka', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(180deg, #FFFCE8 0%, #E9FBE5 52%, #C9F4D4 100%);
+            min-height: 100vh;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        /* Tactile Bouncy 3D Toy Buttons */
+        .toy-btn {
+            border-radius: 9999px;
+            transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.14s ease;
+            box-shadow: 0 5px 0 rgba(0, 0, 0, 0.14), 0 8px 14px rgba(0, 0, 0, 0.08);
+        }
+        .toy-btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 1px 0 rgba(0, 0, 0, 0.14);
+        }
+
+        /* Glossy 3D Animal Card */
+        .animal-card {
+            position: relative;
+            border-radius: 28px;
+            box-shadow: 0 8px 0 var(--card-shadow, rgba(0, 0, 0, 0.12)), 0 12px 20px rgba(0, 0, 0, 0.07);
+            transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.18s ease;
+            overflow: visible;
+        }
+        .animal-card::before {
+            content: '';
+            position: absolute;
+            top: 8px;
+            left: 14px;
+            right: 14px;
+            height: 26%;
+            border-radius: 20px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0) 100%);
+            pointer-events: none;
+        }
+        .animal-card:active {
+            transform: translateY(5px) scale(0.95);
+            box-shadow: 0 3px 0 var(--card-shadow, rgba(0, 0, 0, 0.12));
+        }
+
+        /* 3 Random Playful Tap Animations (Mode 1) */
+        @keyframes jellyBounce {
+            0%, 100% { transform: scale(1, 1) rotate(0deg); }
+            25% { transform: scale(1.26, 0.8) rotate(-7deg); }
+            50% { transform: scale(0.86, 1.24) rotate(7deg); }
+            75% { transform: scale(1.12, 0.94) rotate(-3deg); }
+        }
+        .anim-jelly {
+            animation: jellyBounce 0.62s cubic-bezier(0.28, 0.84, 0.42, 1);
+        }
+
+        @keyframes happySpin {
+            0% { transform: scale(1) rotate(0deg); }
+            45% { transform: scale(1.22) rotate(195deg); }
+            78% { transform: scale(1.12) rotate(342deg); }
+            100% { transform: scale(1) rotate(360deg); }
+        }
+        .anim-spin {
+            animation: happySpin 0.68s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes wiggleDance {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            18% { transform: rotate(-16deg) scale(1.18); }
+            36% { transform: rotate(16deg) scale(1.22); }
+            54% { transform: rotate(-13deg) scale(1.18); }
+            72% { transform: rotate(12deg) scale(1.12); }
+        }
+        .anim-wiggle {
+            animation: wiggleDance 0.64s ease-in-out;
+        }
+
+        /* Gentle Wobble for Wrong Choice */
+        @keyframes softWobble {
+            0%, 100% { transform: translateX(0) rotate(0deg); }
+            25% { transform: translateX(-8px) rotate(-4deg); }
+            50% { transform: translateX(8px) rotate(4deg); }
+            75% { transform: translateX(-4px) rotate(-2deg); }
+        }
+        .anim-wobble {
+            animation: softWobble 0.42s ease-in-out;
+        }
+
+        /* Safari Spotlight Hop-in Celebration (Mode 2) */
+        @keyframes stageHop {
+            0% { transform: translateY(20px) scale(0.4); opacity: 0; }
+            45% { transform: translateY(-16px) scale(1.22); opacity: 1; }
+            70% { transform: translateY(4px) scale(0.95); opacity: 1; }
+            100% { transform: translateY(0) scale(1.08); opacity: 1; }
+        }
+        .anim-stage-hop {
+            animation: stageHop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        /* Safari Awning Stripes */
+        .safari-awning {
+            background: repeating-linear-gradient(
+                90deg,
+                #FF9F43 0px,
+                #FF9F43 22px,
+                #FFF8E7 22px,
+                #FFF8E7 44px
+            );
+        }
+
+        /* Pulsing Audio Speaker Ring */
+        @keyframes pulseRing {
+            0% { transform: scale(0.94); opacity: 0.78; }
+            75% { transform: scale(1.26); opacity: 0; }
+            100% { transform: scale(1.26); opacity: 0; }
+        }
+        .speaker-pulse::after {
+            content: '';
+            position: absolute;
+            inset: -6px;
+            border-radius: 9999px;
+            border: 4px solid currentColor;
+            animation: pulseRing 1.6s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+            pointer-events: none;
+        }
+
+        /* Continuous Floating Iridescent Soap Bubbles (Mode 3) */
+        .bubble-wrapper {
+            position: absolute;
+            bottom: -125px;
+            will-change: transform;
+            animation: floatUpStage var(--float-duration, 9.5s) linear forwards;
+            z-index: 10;
+        }
+        @keyframes floatUpStage {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(calc(-1 * var(--travel-dist, 640px))); }
+        }
+
+        .soap-bubble {
+            width: var(--bubble-size, 96px);
+            height: var(--bubble-size, 96px);
+            border-radius: 9999px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            background:
+                radial-gradient(circle at 28% 24%, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.4) 28%, transparent 56%),
+                radial-gradient(circle at 76% 78%, rgba(251, 191, 36, 0.28) 0%, transparent 55%),
+                radial-gradient(circle at 25% 80%, rgba(52, 211, 153, 0.3) 0%, transparent 55%),
+                radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.25) 0%, var(--bubble-tint, rgba(167, 243, 208, 0.48)) 100%);
+            border: 3px solid rgba(255, 255, 255, 0.9);
+            box-shadow:
+                inset 0 6px 14px rgba(255, 255, 255, 0.9),
+                inset 0 -8px 16px rgba(110, 231, 183, 0.42),
+                0 10px 20px rgba(6, 95, 70, 0.1);
+            animation: bubbleSway var(--sway-duration, 3.2s) ease-in-out infinite alternate;
+            transition: transform 0.12s ease;
+        }
+        .soap-bubble::after {
+            content: '';
+            position: absolute;
+            top: 14%;
+            left: 18%;
+            width: 24%;
+            height: 15%;
+            border-radius: 9999px;
+            background: rgba(255, 255, 255, 0.88);
+            transform: rotate(-30deg);
+            pointer-events: none;
+        }
+        .soap-bubble:active {
+            transform: scale(1.14);
+        }
+        @keyframes bubbleSway {
+            0% { transform: translateX(calc(-1 * var(--sway-amp, 14px))) rotate(-4deg); }
+            100% { transform: translateX(var(--sway-amp, 14px)) rotate(4deg); }
+        }
+
+        /* Soft Pop Ripple */
+        .pop-ripple {
+            position: fixed;
+            width: 72px;
+            height: 72px;
+            border-radius: 9999px;
+            border: 4px solid rgba(255, 255, 255, 0.92);
+            pointer-events: none;
+            z-index: 9990;
+            transform: translate(-50%, -50%) scale(0.4);
+            animation: rippleExpand 0.48s ease-out forwards;
+        }
+        @keyframes rippleExpand {
+            0% { transform: translate(-50%, -50%) scale(0.45); opacity: 0.95; }
+            100% { transform: translate(-50%, -50%) scale(1.65); opacity: 0; }
+        }
+
+        /* Floating Word Feedback Pill */
+        .float-word-tag {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9995;
+            transform: translate(-50%, -50%);
+            animation: floatTagUp 0.95s ease-out forwards;
+        }
+        @keyframes floatTagUp {
+            0% { opacity: 1; transform: translate(-50%, -30%) scale(0.8); }
+            30% { opacity: 1; transform: translate(-50%, -80%) scale(1.08); }
+            100% { opacity: 0; transform: translate(-50%, -140%) scale(1); }
+        }
+
+        /* Confetti / Sparkle Burst */
+        .burst-item {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            font-size: 1.85rem;
+            animation: burstFly 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes burstFly {
+            0% { opacity: 1; transform: translate(-50%, -50%) scale(0.4) rotate(0deg); }
+            100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(1.3) rotate(var(--rot)); }
+        }
+
+        /* Celebration Balloons */
+        .party-balloon {
+            position: fixed;
+            bottom: -100px;
+            font-size: 3rem;
+            pointer-events: none;
+            z-index: 9998;
+            animation: balloonFloat 2.4s ease-out forwards;
+        }
+        @keyframes balloonFloat {
+            0% { transform: translateY(0) rotate(-6deg); opacity: 1; }
+            50% { transform: translateY(-55vh) rotate(8deg); opacity: 1; }
+            100% { transform: translateY(-115vh) rotate(-6deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-between px-3 py-3 sm:px-6 sm:py-4">
+
+    <!-- ===================================================================== -->
+    <!-- START OVERLAY: Unlocks Web Audio & SpeechSynthesis on iOS/iPad Safari -->
+    <!-- ===================================================================== -->
+    <div id="splashOverlay" class="fixed inset-0 z-50 bg-gradient-to-b from-amber-100/95 via-emerald-100/95 to-teal-100/95 backdrop-blur-md flex flex-col items-center justify-center p-5 text-center">
+        <div class="bg-white/95 rounded-[2.5rem] p-7 sm:p-10 shadow-2xl border-8 border-emerald-300 max-w-md w-full flex flex-col items-center">
+            <div class="text-5xl sm:text-6xl mb-3 animate-bounce">🐘🦁🐼🦒</div>
+            <h1 class="text-2xl sm:text-3xl font-bold text-emerald-700 mb-1">宝宝动物英语乐园</h1>
+            <p class="text-base sm:text-lg font-semibold text-amber-500 mb-6">Baby's Happy Animal Park</p>
+            <button onclick="unlockAndStart()" class="toy-btn bg-gradient-to-r from-emerald-400 to-green-500 hover:from-emerald-500 hover:to-green-600 text-white font-bold text-xl sm:text-2xl px-8 py-4 border-4 border-white flex items-center gap-3 cursor-pointer">
+                <span>▶️</span>
+                <span>开始玩耍 / Let's Play!</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- TOP HEADER: Star Basket + Parent Add Animal Button + 3 Game Modes     -->
+    <!-- ===================================================================== -->
+    <header class="w-full max-w-4xl flex flex-col items-center gap-2.5 z-20">
+        <div class="w-full flex items-center justify-between bg-white/90 backdrop-blur-sm px-3.5 py-2 rounded-full shadow-sm border-2 border-emerald-200 gap-2">
+            <!-- Star Basket Counter -->
+            <div class="flex items-center gap-2">
+                <span class="text-xl">🌿</span>
+                <div id="starSlots" class="flex items-center gap-0.5 text-lg sm:text-xl">
+                    <span class="text-amber-300">☆</span>
+                    <span class="text-amber-300">☆</span>
+                    <span class="text-amber-300">☆</span>
+                    <span class="text-amber-300">☆</span>
+                    <span class="text-amber-300">☆</span>
+                </div>
+                <span class="bg-amber-100 text-amber-700 font-bold text-xs sm:text-sm px-2.5 py-0.5 rounded-full border border-amber-200">
+                    ⭐ <span id="starCountText">0</span>
+                </span>
+            </div>
+
+            <!-- Parent Custom Animal Library Button -->
+            <button onclick="openAnimalManager()" class="toy-btn bg-amber-400 hover:bg-amber-500 text-white font-bold text-xs sm:text-sm px-3.5 py-1.5 border-2 border-white flex items-center gap-1 cursor-pointer flex-shrink-0">
+                <span>➕</span>
+                <span>添加动物</span>
+            </button>
+        </div>
+
+        <!-- 3 Distinct, Non-Overlapping Game Modes -->
+        <nav class="w-full grid grid-cols-3 gap-2 sm:gap-3">
+            <button id="tabTap" onclick="switchMode('tap')" class="toy-btn bg-emerald-400 text-white font-bold text-sm sm:text-lg py-2.5 px-2 sm:px-3 border-3 border-white ring-4 ring-emerald-300 flex items-center justify-center gap-1.5 cursor-pointer">
+                <span class="text-lg sm:text-xl">👆</span>
+                <span>点一点</span>
+            </button>
+
+            <button id="tabRollCall" onclick="switchMode('rollcall')" class="toy-btn bg-amber-400 text-white font-bold text-sm sm:text-lg py-2.5 px-2 sm:px-3 border-3 border-white flex items-center justify-center gap-1.5 cursor-pointer">
+                <span class="text-lg sm:text-xl">🎪</span>
+                <span>动物点名</span>
+            </button>
+
+            <button id="tabBubble" onclick="switchMode('bubble')" class="toy-btn bg-sky-400 text-white font-bold text-sm sm:text-lg py-2.5 px-2 sm:px-3 border-3 border-white flex items-center justify-center gap-1.5 cursor-pointer">
+                <span class="text-lg sm:text-xl">🎈</span>
+                <span>戳泡泡</span>
+            </button>
+        </nav>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- MODE 1: 👆 点一点 (Tap & Learn)                                       -->
+    <!-- ===================================================================== -->
+    <main id="tapModeView" class="w-full max-w-4xl flex-grow flex flex-col items-center my-2.5">
+        <div class="w-full flex flex-wrap items-center justify-between gap-2 bg-white/85 px-4 py-2 rounded-2xl border-2 border-emerald-200 mb-3 shadow-sm">
+            <span class="text-xs sm:text-sm font-bold text-emerald-700">
+                🐾 点击动物听纯正英文单词（共 <span id="activeAnimalCount">15</span> 种）
+            </span>
+            <button id="repeatTwiceBtn" onclick="toggleRepeatTwice()" class="toy-btn bg-white text-emerald-600 border-2 border-emerald-300 font-bold text-xs sm:text-sm px-3.5 py-1.5 flex items-center gap-1.5 cursor-pointer">
+                <span>🐢</span>
+                <span id="repeatTwiceText">慢速跟读（自动读2遍）：关</span>
+            </button>
+        </div>
+
+        <div id="tapAnimalGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 sm:gap-4 w-full">
+            <!-- Rendered by JS -->
+        </div>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- MODE 2: 🎪 动物点名 (Listen & Find — Pure Listening 4-Choice + Timer)  -->
+    <!-- ===================================================================== -->
+    <section id="rollCallModeView" class="hidden w-full max-w-3xl flex-grow flex flex-col items-center my-2.5 gap-3">
+        <!-- Round HUD: Progress + Countdown Clock + Duration Selector -->
+        <div class="w-full bg-white/95 rounded-2xl p-3 shadow-sm border-2 border-amber-200 flex flex-col gap-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5 bg-amber-50 px-3 py-1 rounded-full border border-amber-200">
+                    <span>🎯</span>
+                    <span class="text-sm sm:text-base font-bold text-amber-700">
+                        点名进度：<span id="rollCallProgressText">0 / 10</span>
+                    </span>
+                </div>
+
+                <div id="rollCallTimerBadge" class="flex items-center gap-1.5 bg-emerald-50 px-3.5 py-1 rounded-full border border-emerald-200 transition-colors">
+                    <span>⏱️</span>
+                    <span id="rollCallTimerText" class="text-base sm:text-lg font-bold text-emerald-600">30s</span>
+                </div>
+
+                <div class="flex items-center gap-1.5 text-xs font-bold text-slate-500">
+                    <span>倒计时：</span>
+                    <select id="rollCallDurationSelect" onchange="changeRollCallDuration(this.value)" class="bg-slate-100 border border-slate-300 rounded-lg px-2 py-1 text-slate-700 font-bold cursor-pointer focus:outline-none">
+                        <option value="30" selected>30s</option>
+                        <option value="45">45s</option>
+                        <option value="60">60s</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Visual Remaining Time Bar -->
+            <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden border border-slate-200">
+                <div id="rollCallTimerBar" class="h-full bg-emerald-400 transition-all duration-300 rounded-full" style="width: 100%;"></div>
+            </div>
+        </div>
+
+        <!-- Animated Safari Spotlight Stage + Pure Voice Button (ZERO picture/text hints!) -->
+        <div class="w-full bg-white/95 rounded-[2rem] shadow-md border-4 border-amber-200 overflow-hidden">
+            <!-- Cute Striped Safari Awning -->
+            <div class="safari-awning h-5 w-full border-b-2 border-amber-200"></div>
+
+            <div class="p-4 sm:p-5 flex items-center justify-center gap-4 sm:gap-8 bg-gradient-to-b from-amber-50/60 to-emerald-50/70">
+                <!-- Safari Spotlight Pedestal where correct animal hops up -->
+                <div id="safariSpotlightBox" class="relative flex-shrink-0 w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-gradient-to-b from-yellow-100 via-amber-50 to-emerald-100 border-4 border-amber-300 shadow-inner flex flex-col items-center justify-center">
+                    <div id="stageWaitingIcon" class="text-4xl sm:text-5xl animate-pulse">🎪</div>
+                    <div id="stageAnimalIcon" class="hidden text-6xl sm:text-7xl leading-none drop-shadow"></div>
+                    <!-- Little grass base -->
+                    <div class="absolute -bottom-2 bg-emerald-400 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full border-2 border-white shadow-xs">
+                        STAGE
+                    </div>
+                </div>
+
+                <!-- Pure Listening Speech Button (NO target picture, NO word text!) -->
+                <button onclick="replayRollCallTarget()" class="toy-btn relative bg-gradient-to-r from-amber-400 to-orange-400 hover:from-amber-500 hover:to-orange-500 text-white px-6 py-4 sm:px-8 sm:py-5 border-4 border-white flex items-center gap-3 cursor-pointer">
+                    <span class="speaker-pulse relative w-12 h-12 rounded-full bg-white/25 flex items-center justify-center text-3xl">🔊</span>
+                    <span class="text-lg sm:text-2xl font-bold tracking-wide">再听一遍</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- 4 Large Image-Only Animal Cards (ZERO English or Chinese text!) -->
+        <div id="rollCallChoicesGrid" class="grid grid-cols-2 gap-4 sm:gap-5 w-full flex-grow">
+            <!-- Rendered by JS -->
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MODE 3: 🎈 戳泡泡 (Listen & Pop Target among Floating Bubbles)        -->
+    <!-- ===================================================================== -->
+    <section id="bubbleModeView" class="hidden w-full max-w-4xl flex-grow flex flex-col items-center my-2.5 gap-2.5">
+        <!-- Pure Audio Prompt HUD (NO picture hint!) -->
+        <div class="w-full bg-white/95 rounded-2xl p-3 shadow-sm border-2 border-sky-200 flex flex-wrap items-center justify-between gap-2.5 z-20">
+            <button onclick="replayBubbleTarget()" class="toy-btn bg-gradient-to-r from-sky-400 to-blue-500 hover:from-sky-500 hover:to-blue-600 text-white font-bold text-base sm:text-lg px-5 py-2.5 border-3 border-white flex items-center gap-2 cursor-pointer">
+                <span class="speaker-pulse relative w-8 h-8 rounded-full bg-white/25 flex items-center justify-center text-xl">🔊</span>
+                <span>再听一遍</span>
+            </button>
+
+            <div class="flex items-center gap-2 bg-sky-50 px-4 py-1.5 rounded-full border border-sky-200">
+                <span class="text-lg">🫧</span>
+                <span class="text-sm sm:text-base font-bold text-sky-700">
+                    已戳中：<span id="bubbleProgressText">0 / 8</span>
+                </span>
+            </div>
+
+            <button onclick="startNewBubbleRound()" class="toy-btn bg-amber-100 hover:bg-amber-200 text-amber-700 font-bold text-xs sm:text-sm px-3.5 py-2 border-2 border-white flex items-center gap-1 cursor-pointer">
+                <span>🔄</span>
+                <span>重新开始</span>
+            </button>
+        </div>
+
+        <!-- Meadow Sky Floating Bubble Stage -->
+        <div id="bubbleStage" class="relative w-full flex-grow min-h-[400px] sm:min-h-[480px] rounded-[2rem] bg-gradient-to-b from-sky-200/85 via-emerald-100/75 to-teal-100/80 border-4 border-white shadow-inner overflow-hidden">
+            <div class="pointer-events-none absolute top-5 left-6 text-5xl opacity-55">☁️</div>
+            <div class="pointer-events-none absolute top-10 right-10 text-6xl opacity-45">☁️</div>
+            <div class="pointer-events-none absolute top-3 left-0 right-0 text-center z-20">
+                <span class="inline-block bg-white/85 backdrop-blur-xs text-sky-700 font-bold text-xs sm:text-sm px-4 py-1 rounded-full shadow-xs">
+                    👂 听英文声音，戳中对应的小动物泡泡！
+                </span>
+            </div>
+            <!-- Floating Bubbles Container -->
+            <div id="bubbleLayer" class="absolute inset-0 overflow-hidden"></div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 1: 本局结算弹窗 (Round Summary for Mode 2 & Mode 3)              -->
+    <!-- ===================================================================== -->
+    <div id="roundSummaryModal" class="hidden fixed inset-0 z-50 bg-slate-900/55 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-[2.2rem] p-6 sm:p-8 max-w-md w-full border-8 border-amber-300 shadow-2xl text-center flex flex-col items-center">
+            <div id="summaryEmoji" class="text-5xl sm:text-6xl mb-2">🏆🎉✨</div>
+            <h2 id="summaryTitle" class="text-2xl sm:text-3xl font-bold text-amber-600 mb-1">太棒啦！</h2>
+            <p id="summarySubtitle" class="text-sm sm:text-base font-bold text-slate-500 mb-4">本局挑战完成！</p>
+
+            <div class="w-full bg-amber-50 rounded-2xl p-4 border-2 border-amber-200 mb-5 flex flex-col gap-2">
+                <div class="flex justify-between items-center text-base sm:text-lg font-bold text-slate-700">
+                    <span id="summaryScoreLabel">🎯 答对数量：</span>
+                    <span id="summaryScoreValue" class="text-emerald-600 text-xl">10 / 10</span>
+                </div>
+                <div class="flex justify-between items-center text-sm sm:text-base font-bold text-slate-600">
+                    <span>⭐ 本局获得星星：</span>
+                    <span id="summaryStarsValue" class="text-amber-500 text-lg">+10 ⭐</span>
+                </div>
+                <div class="flex justify-between items-center text-xs sm:text-sm font-bold text-slate-500 pt-1 border-t border-amber-200/70">
+                    <span>🌿 护眼进度（每 3 局提醒）：</span>
+                    <span id="summaryRoundsCycle" class="text-sky-600">1 / 3 局</span>
+                </div>
+            </div>
+
+            <div class="w-full grid grid-cols-2 gap-3">
+                <button onclick="closeSummaryToTap()" class="toy-btn bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-base sm:text-lg py-3 px-4 border-2 border-white cursor-pointer">
+                    👆 回点一点
+                </button>
+                <button onclick="playAgainFromSummary()" class="toy-btn bg-gradient-to-r from-emerald-400 to-green-500 text-white font-bold text-base sm:text-lg py-3 px-4 border-2 border-white cursor-pointer">
+                    🔄 再来一局
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 2: 👀 护眼休息提醒 (Every 3 Completed Rounds)                    -->
+    <!-- ===================================================================== -->
+    <div id="eyeRestModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-[2.2rem] p-6 sm:p-8 max-w-md w-full border-8 border-emerald-300 shadow-2xl text-center flex flex-col items-center">
+            <div class="text-6xl mb-3">👀🌿🐾</div>
+            <h2 class="text-2xl sm:text-3xl font-bold text-emerald-600 mb-2">👀 护眼休息提醒</h2>
+            <p class="text-sm sm:text-base font-bold text-slate-700 leading-relaxed mb-4">
+                宝宝已经玩了 3 局啦！让小眼睛休息一下，看看窗外吧 🌿
+            </p>
+            <div class="w-full bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-3.5 mb-5 text-xs sm:text-sm font-bold text-emerald-800 leading-relaxed">
+                现在可以和爸爸妈妈一起模仿刚才学过的小动物动作，一边跑跳一边说说英文单词哦！🐘🐸🐰
+            </div>
+
+            <button onclick="acknowledgeEyeRest()" class="toy-btn w-full bg-gradient-to-r from-emerald-400 to-teal-500 text-white font-bold text-lg py-3.5 px-6 border-3 border-white mb-3 cursor-pointer">
+                🌿 好的，休息一下眼睛
+            </button>
+            <button onclick="parentResetAndContinue()" class="text-xs sm:text-sm font-bold text-slate-400 hover:text-slate-600 underline py-1.5 cursor-pointer">
+                家长点击：重置计数并继续玩一局
+            </button>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 3: ➕ 添加动物 (Parent Custom Chinese Animal Library)            -->
+    <!-- ===================================================================== -->
+    <div id="animalManagerModal" class="hidden fixed inset-0 z-50 bg-slate-900/55 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
+        <div class="bg-white rounded-[2rem] p-5 sm:p-6 max-w-lg w-full max-h-[92vh] border-4 border-emerald-300 shadow-2xl flex flex-col">
+            <!-- Header -->
+            <div class="flex items-center justify-between pb-3 border-b-2 border-emerald-100">
+                <div>
+                    <h2 class="text-xl sm:text-2xl font-bold text-emerald-700">➕ 添加动物词库</h2>
+                    <p class="text-xs text-slate-500 font-semibold">内置 70+ 种中文动物词库，实时同步到全部 3 个模式</p>
+                </div>
+                <button onclick="closeAnimalManager()" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-lg flex items-center justify-center cursor-pointer">
+                    ✕
+                </button>
+            </div>
+
+            <!-- Batch Chinese Input -->
+            <div class="py-3 flex flex-col gap-2">
+                <label class="text-xs sm:text-sm font-bold text-slate-700">
+                    单个或批量输入中文动物（逗号、顿号、空格或换行隔开）：
+                </label>
+                <textarea id="batchAnimalInput" rows="2" placeholder="例如：猴子、斑马、海豚、蝴蝶、恐龙" class="w-full px-3.5 py-2 rounded-xl border-2 border-emerald-300 focus:border-emerald-500 focus:outline-none text-sm sm:text-base font-bold text-slate-700 bg-emerald-50/40 resize-none"></textarea>
+                <button onclick="handleBatchAddAnimals()" class="toy-btn bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-sm sm:text-base py-2.5 px-5 border-2 border-white cursor-pointer">
+                    ✨ 一键匹配并添加到游戏
+                </button>
+            </div>
+
+            <!-- Manual Fallback Form for Custom Animals -->
+            <div class="bg-slate-50 rounded-2xl p-3 border border-slate-200 flex flex-col gap-2 mb-2">
+                <span class="text-xs font-bold text-slate-500">🛠️ 手动自定义（词库外的小众动物补充）：</span>
+                <div class="grid grid-cols-12 gap-1.5">
+                    <input id="manualZhInput" type="text" placeholder="中文名" class="col-span-4 px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs sm:text-sm font-bold text-slate-700 bg-white focus:outline-none focus:border-emerald-400" />
+                    <input id="manualEnInput" type="text" placeholder="English" class="col-span-5 px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs sm:text-sm font-bold text-slate-700 bg-white focus:outline-none focus:border-emerald-400" />
+                    <input id="manualEmojiInput" type="text" value="🐾" maxlength="4" class="col-span-3 px-2 py-1.5 rounded-lg border border-slate-300 text-center text-base bg-white focus:outline-none focus:border-emerald-400" />
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-1 overflow-x-auto py-0.5 text-lg">
+                        <button type="button" onclick="pickManualEmoji('🐱')" class="hover:scale-125 transition cursor-pointer">🐱</button>
+                        <button type="button" onclick="pickManualEmoji('🐒')" class="hover:scale-125 transition cursor-pointer">🐒</button>
+                        <button type="button" onclick="pickManualEmoji('🦓')" class="hover:scale-125 transition cursor-pointer">🦓</button>
+                        <button type="button" onclick="pickManualEmoji('🐬')" class="hover:scale-125 transition cursor-pointer">🐬</button>
+                        <button type="button" onclick="pickManualEmoji('🦋')" class="hover:scale-125 transition cursor-pointer">🦋</button>
+                        <button type="button" onclick="pickManualEmoji('🦖')" class="hover:scale-125 transition cursor-pointer">🦖</button>
+                        <button type="button" onclick="pickManualEmoji('🦄')" class="hover:scale-125 transition cursor-pointer">🦄</button>
+                        <button type="button" onclick="pickManualEmoji('🐢')" class="hover:scale-125 transition cursor-pointer">🐢</button>
+                        <button type="button" onclick="pickManualEmoji('🐾')" class="hover:scale-125 transition cursor-pointer">🐾</button>
+                    </div>
+                    <button onclick="handleManualAddAnimal()" class="bg-amber-400 hover:bg-amber-500 text-white font-bold text-xs px-3 py-1.5 rounded-full flex-shrink-0 cursor-pointer">
+                        + 手动添加
+                    </button>
+                </div>
+            </div>
+
+            <!-- Inline Feedback -->
+            <p id="managerFeedback" class="text-xs sm:text-sm font-bold text-emerald-600 min-h-[20px] mb-1"></p>
+
+            <!-- Current Animal Tags + Reset Button -->
+            <div class="flex items-center justify-between pt-2 pb-1.5 border-t border-slate-100">
+                <span class="text-xs sm:text-sm font-bold text-slate-600">
+                    当前动物列表（共 <span id="managerDeckCount">15</span> 种）：
+                </span>
+                <button onclick="resetDefaultAnimals()" class="text-xs font-bold text-amber-600 hover:underline cursor-pointer">
+                    恢复默认15种
+                </button>
+            </div>
+
+            <div id="animalChipsContainer" class="flex-grow overflow-y-auto flex flex-wrap gap-2 py-1.5 max-h-[180px] content-start">
+                <!-- Removable tags rendered by JS -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * =====================================================================
+         * 1. PASTEL SAFARI PALETTES & 70+ CHINESE-TO-ENGLISH ANIMAL DICTIONARY
+         * =====================================================================
+         */
+        const PASTEL_PALETTES = [
+            { bg: '#E3F2FD', border: '#90CAF9', shadow: '#64B5F6' }, // 0 Sky Blue
+            { bg: '#FFF3E0', border: '#FFCC80', shadow: '#FFA726' }, // 1 Tiger Orange
+            { bg: '#FFF9C4', border: '#FFF176', shadow: '#FDD835' }, // 2 Sunny Yellow
+            { bg: '#E8F5E9', border: '#A5D6A7', shadow: '#66BB6A' }, // 3 Meadow Green
+            { bg: '#FCE4EC', border: '#F48FB1', shadow: '#EC407A' }, // 4 Piggy Pink
+            { bg: '#F3E5F5', border: '#CE93D8', shadow: '#AB47BC' }, // 5 Soft Lavender
+            { bg: '#E0F7FA', border: '#80DEEA', shadow: '#26C6DA' }, // 6 Ocean Aqua
+            { bg: '#EFEBE9', border: '#BCAAA4', shadow: '#8D6E63' }, // 7 Warm Bear Tan
+            { bg: '#F1F8E9', border: '#C5E1A5', shadow: '#9CCC65' }, // 8 Frog Lime
+            { bg: '#FFE8EC', border: '#FFB3C1', shadow: '#F06292' }  // 9 Bunny Rose
+        ];
+
+        // Built-in dictionary of 70+ common animals & aliases
+        const ANIMAL_DICTIONARY = {
+            // Core 15 & aliases
+            '大象': { en: 'Elephant', emoji: '🐘', palette: 0 },
+            '象': { en: 'Elephant', emoji: '🐘', palette: 0 },
+            '老虎': { en: 'Tiger', emoji: '🐯', palette: 1 },
+            '虎': { en: 'Tiger', emoji: '🐯', palette: 1 },
+            '狮子': { en: 'Lion', emoji: '🦁', palette: 2 },
+            '狮': { en: 'Lion', emoji: '🦁', palette: 2 },
+            '长颈鹿': { en: 'Giraffe', emoji: '🦒', palette: 2 },
+            '熊猫': { en: 'Panda', emoji: '🐼', palette: 3 },
+            '大熊猫': { en: 'Panda', emoji: '🐼', palette: 3 },
+            '小鸡': { en: 'Chick', emoji: '🐥', palette: 2 },
+            '小猪': { en: 'Pig', emoji: '🐷', palette: 4 },
+            '猪': { en: 'Pig', emoji: '🐷', palette: 4 },
+            '小狗': { en: 'Dog', emoji: '🐶', palette: 7 },
+            '狗': { en: 'Dog', emoji: '🐶', palette: 7 },
+            '狗狗': { en: 'Dog', emoji: '🐶', palette: 7 },
+            '小鸟': { en: 'Bird', emoji: '🐦', palette: 0 },
+            '鸟': { en: 'Bird', emoji: '🐦', palette: 0 },
+            '小鱼': { en: 'Fish', emoji: '🐟', palette: 6 },
+            '鱼': { en: 'Fish', emoji: '🐟', palette: 6 },
+            '鳄鱼': { en: 'Crocodile', emoji: '🐊', palette: 3 },
+            '青蛙': { en: 'Frog', emoji: '🐸', palette: 8 },
+            '小熊': { en: 'Bear', emoji: '🐻', palette: 7 },
+            '熊': { en: 'Bear', emoji: '🐻', palette: 7 },
+            '企鹅': { en: 'Penguin', emoji: '🐧', palette: 0 },
+            '小兔': { en: 'Rabbit', emoji: '🐰', palette: 9 },
+            '兔子': { en: 'Rabbit', emoji: '🐰', palette: 9 },
+            '小兔子': { en: 'Rabbit', emoji: '🐰', palette: 9 },
+
+            // Extended 65+ dictionary
+            '猫': { en: 'Cat', emoji: '🐱', palette: 1 },
+            '小猫': { en: 'Cat', emoji: '🐱', palette: 1 },
+            '猫咪': { en: 'Cat', emoji: '🐱', palette: 1 },
+            '猴子': { en: 'Monkey', emoji: '🐒', palette: 7 },
+            '猴': { en: 'Monkey', emoji: '🐒', palette: 7 },
+            '小猴': { en: 'Monkey', emoji: '🐒', palette: 7 },
+            '鸭子': { en: 'Duck', emoji: '🦆', palette: 2 },
+            '小鸭': { en: 'Duck', emoji: '🦆', palette: 2 },
+            '小鸭子': { en: 'Duck', emoji: '🦆', palette: 2 },
+            '奶牛': { en: 'Cow', emoji: '🐄', palette: 3 },
+            '牛': { en: 'Cow', emoji: '🐮', palette: 3 },
+            '绵羊': { en: 'Sheep', emoji: '🐑', palette: 5 },
+            '小羊': { en: 'Sheep', emoji: '🐑', palette: 5 },
+            '羊': { en: 'Sheep', emoji: '🐑', palette: 5 },
+            '山羊': { en: 'Goat', emoji: '🐐', palette: 7 },
+            '小马': { en: 'Horse', emoji: '🐴', palette: 7 },
+            '马': { en: 'Horse', emoji: '🐴', palette: 7 },
+            '斑马': { en: 'Zebra', emoji: '🦓', palette: 0 },
+            '河马': { en: 'Hippo', emoji: '🦛', palette: 5 },
+            '犀牛': { en: 'Rhino', emoji: '🦏', palette: 0 },
+            '袋鼠': { en: 'Kangaroo', emoji: '🦘', palette: 1 },
+            '考拉': { en: 'Koala', emoji: '🐨', palette: 0 },
+            '狐狸': { en: 'Fox', emoji: '🦊', palette: 1 },
+            '狼': { en: 'Wolf', emoji: '🐺', palette: 0 },
+            '鹿': { en: 'Deer', emoji: '🦌', palette: 7 },
+            '梅花鹿': { en: 'Deer', emoji: '🦌', palette: 7 },
+            '松鼠': { en: 'Squirrel', emoji: '🐿️', palette: 7 },
+            '刺猬': { en: 'Hedgehog', emoji: '🦔', palette: 7 },
+            '老鼠': { en: 'Mouse', emoji: '🐭', palette: 5 },
+            '小老鼠': { en: 'Mouse', emoji: '🐭', palette: 5 },
+            '乌龟': { en: 'Turtle', emoji: '🐢', palette: 3 },
+            '海龟': { en: 'Turtle', emoji: '🐢', palette: 3 },
+            '蛇': { en: 'Snake', emoji: '🐍', palette: 8 },
+            '恐龙': { en: 'Dinosaur', emoji: '🦖', palette: 3 },
+            '鲸鱼': { en: 'Whale', emoji: '🐳', palette: 6 },
+            '海豚': { en: 'Dolphin', emoji: '🐬', palette: 6 },
+            '鲨鱼': { en: 'Shark', emoji: '🦈', palette: 0 },
+            '章鱼': { en: 'Octopus', emoji: '🐙', palette: 4 },
+            '螃蟹': { en: 'Crab', emoji: '🦀', palette: 9 },
+            '虾': { en: 'Shrimp', emoji: '🦐', palette: 1 },
+            '龙虾': { en: 'Lobster', emoji: '🦞', palette: 9 },
+            '水母': { en: 'Jellyfish', emoji: '🪼', palette: 5 },
+            '海豹': { en: 'Seal', emoji: '🦭', palette: 0 },
+            '蝴蝶': { en: 'Butterfly', emoji: '🦋', palette: 5 },
+            '蜜蜂': { en: 'Bee', emoji: '🐝', palette: 2 },
+            '蚂蚁': { en: 'Ant', emoji: '🐜', palette: 7 },
+            '瓢虫': { en: 'Ladybug', emoji: '🐞', palette: 9 },
+            '蜗牛': { en: 'Snail', emoji: '🐌', palette: 8 },
+            '猫头鹰': { en: 'Owl', emoji: '🦉', palette: 7 },
+            '鹦鹉': { en: 'Parrot', emoji: '🦜', palette: 3 },
+            '孔雀': { en: 'Peacock', emoji: '🦚', palette: 6 },
+            '天鹅': { en: 'Swan', emoji: '🦢', palette: 0 },
+            '火烈鸟': { en: 'Flamingo', emoji: '🦩', palette: 4 },
+            '鸽子': { en: 'Dove', emoji: '🕊️', palette: 0 },
+            '老鹰': { en: 'Eagle', emoji: '🦅', palette: 7 },
+            '鹅': { en: 'Goose', emoji: '🪿', palette: 0 },
+            '公鸡': { en: 'Rooster', emoji: '🐓', palette: 1 },
+            '母鸡': { en: 'Hen', emoji: '🐔', palette: 2 },
+            '鸡': { en: 'Chicken', emoji: '🐔', palette: 2 },
+            '骆驼': { en: 'Camel', emoji: '🐪', palette: 2 },
+            '大猩猩': { en: 'Gorilla', emoji: '🦍', palette: 7 },
+            '猩猩': { en: 'Gorilla', emoji: '🦍', palette: 7 },
+            '树懒': { en: 'Sloth', emoji: '🦥', palette: 7 },
+            '浣熊': { en: 'Raccoon', emoji: '🦝', palette: 0 },
+            '水獭': { en: 'Otter', emoji: '🦦', palette: 6 },
+            '羊驼': { en: 'Llama', emoji: '🦙', palette: 2 },
+            '独角兽': { en: 'Unicorn', emoji: '🦄', palette: 5 },
+            '龙': { en: 'Dragon', emoji: '🐉', palette: 3 },
+            '蝙蝠': { en: 'Bat', emoji: '🦇', palette: 5 },
+            '蚊子': { en: 'Mosquito', emoji: '🦟', palette: 0 },
+            '蜘蛛': { en: 'Spider', emoji: '🕷️', palette: 7 },
+            '蝎子': { en: 'Scorpion', emoji: '🦂', palette: 1 },
+            '蜥蜴': { en: 'Lizard', emoji: '🦎', palette: 8 },
+            '变色龙': { en: 'Chameleon', emoji: '🦎', palette: 8 },
+            '北极熊': { en: 'Polar bear', emoji: '🐻‍❄️', palette: 0 },
+            '豹子': { en: 'Leopard', emoji: '🐆', palette: 2 },
+            '猎豹': { en: 'Cheetah', emoji: '🐆', palette: 1 },
+            '驴': { en: 'Donkey', emoji: '🫏', palette: 7 },
+            '仓鼠': { en: 'Hamster', emoji: '🐹', palette: 1 },
+            '豚鼠': { en: 'Guinea pig', emoji: '🐹', palette: 1 },
+            '金鱼': { en: 'Goldfish', emoji: '🐠', palette: 1 },
+            '热带鱼': { en: 'Tropical fish', emoji: '🐠', palette: 6 },
+            '河豚': { en: 'Blowfish', emoji: '🐡', palette: 2 },
+            '海星': { en: 'Starfish', emoji: '⭐', palette: 2 },
+            '贝壳': { en: 'Shell', emoji: '🐚', palette: 4 }
+        };
+
+        // Exact 15 Initial Deduplicated Animals
+        const DEFAULT_ANIMALS = [
+            { id: 'elephant', zh: '大象', en: 'Elephant', emoji: '🐘', palette: 0 },
+            { id: 'tiger', zh: '老虎', en: 'Tiger', emoji: '🐯', palette: 1 },
+            { id: 'lion', zh: '狮子', en: 'Lion', emoji: '🦁', palette: 2 },
+            { id: 'giraffe', zh: '长颈鹿', en: 'Giraffe', emoji: '🦒', palette: 2 },
+            { id: 'panda', zh: '熊猫', en: 'Panda', emoji: '🐼', palette: 3 },
+            { id: 'chick', zh: '小鸡', en: 'Chick', emoji: '🐥', palette: 2 },
+            { id: 'pig', zh: '小猪', en: 'Pig', emoji: '🐷', palette: 4 },
+            { id: 'dog', zh: '小狗', en: 'Dog', emoji: '🐶', palette: 7 },
+            { id: 'bird', zh: '小鸟', en: 'Bird', emoji: '🐦', palette: 0 },
+            { id: 'fish', zh: '小鱼', en: 'Fish', emoji: '🐟', palette: 6 },
+            { id: 'crocodile', zh: '鳄鱼', en: 'Crocodile', emoji: '🐊', palette: 3 },
+            { id: 'frog', zh: '青蛙', en: 'Frog', emoji: '🐸', palette: 8 },
+            { id: 'bear', zh: '小熊', en: 'Bear', emoji: '🐻', palette: 7 },
+            { id: 'penguin', zh: '企鹅', en: 'Penguin', emoji: '🐧', palette: 0 },
+            { id: 'rabbit', zh: '小兔', en: 'Rabbit', emoji: '🐰', palette: 9 }
+        ];
+
+        const STORAGE_KEY_ANIMALS = 'baby_animal_park_animals_v1';
+        const STORAGE_KEY_EYE_ROUNDS = 'baby_animal_park_eye_rounds_v1';
+
+        /**
+         * =====================================================================
+         * 2. GLOBAL APPLICATION STATE
+         * =====================================================================
+         */
+        let activeAnimals = [];
+        let currentMode = 'tap'; // 'tap' | 'rollcall' | 'bubble'
+        let repeatTwiceEnabled = false;
+        let totalStars = 0;
+        let lastCompletedMode = 'rollcall';
+
+        // Mode 2: 动物点名 (Listen & Find) State
+        const ROLLCALL_GOAL = 10;
+        let rollCallDuration = 30;
+        let rollCallTimeLeft = 30;
+        let rollCallScore = 0;
+        let rollCallTarget = null;
+        let lastRollCallId = null;
+        let isRollCallActive = false;
+        let isRollCallBusy = false;
+        let rollCallTimerId = null;
+
+        // Mode 3: 戳泡泡 (Bubble Pop) State
+        const BUBBLE_GOAL = 8;
+        let bubbleScore = 0;
+        let bubbleTarget = null;
+        let lastBubbleTargetId = null;
+        let isBubbleRoundActive = false;
+        let isBubbleTransitioning = false;
+        let bubbleMissStreak = 0;
+        let bubbleSpawnIntervalId = null;
+        let lastBubbleLane = -1;
+
+        // Audio & Speech Engine
+        let audioCtx = null;
+        let preferredVoice = null;
+
+        /**
+         * =====================================================================
+         * 3. STORAGE HELPERS (Custom Animals & Eye-Care Counter)
+         * =====================================================================
+         */
+        function loadAnimals() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY_ANIMALS);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed) && parsed.length > 0) {
+                        activeAnimals = parsed;
+                        return;
+                    }
+                }
+            } catch (e) {}
+            activeAnimals = JSON.parse(JSON.stringify(DEFAULT_ANIMALS));
+        }
+
+        function saveAnimals() {
+            try {
+                localStorage.setItem(STORAGE_KEY_ANIMALS, JSON.stringify(activeAnimals));
+            } catch (e) {}
+        }
+
+        function getEyeRoundCount() {
+            try {
+                const val = parseInt(localStorage.getItem(STORAGE_KEY_EYE_ROUNDS), 10);
+                return isNaN(val) ? 0 : val;
+            } catch (e) {
+                return 0;
+            }
+        }
+
+        function setEyeRoundCount(val) {
+            try {
+                localStorage.setItem(STORAGE_KEY_EYE_ROUNDS, String(val));
+            } catch (e) {}
+        }
+
+        /**
+         * =====================================================================
+         * 4. WEB AUDIO API SOUND EFFECTS & SPEECH SYNTHESIS
+         * =====================================================================
+         */
+        function ensureAudio() {
+            try {
+                if (!audioCtx) {
+                    const Ctx = window.AudioContext || window.webkitAudioContext;
+                    if (Ctx) audioCtx = new Ctx();
+                }
+                if (audioCtx && audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+            } catch (e) {}
+        }
+
+        function playSound(type) {
+            try {
+                ensureAudio();
+                if (!audioCtx) return;
+                const now = audioCtx.currentTime;
+
+                if (type === 'pop') {
+                    // Crisp joyful pop
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(360, now);
+                    osc.frequency.exponentialRampToValueAtTime(940, now + 0.09);
+                    gain.gain.setValueAtTime(0.28, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.1);
+
+                } else if (type === 'softPop') {
+                    // Gentle bubble pop for non-target bubbles
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(280, now);
+                    osc.frequency.exponentialRampToValueAtTime(520, now + 0.08);
+                    gain.gain.setValueAtTime(0.18, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.09);
+
+                } else if (type === 'chime') {
+                    // Bright success chime
+                    [587.33, 880, 1174.66].forEach((freq, idx) => {
+                        const osc = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+                        osc.type = 'triangle';
+                        const t = now + idx * 0.065;
+                        osc.frequency.setValueAtTime(freq, t);
+                        gain.gain.setValueAtTime(0.22, t);
+                        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.25);
+                        osc.connect(gain);
+                        gain.connect(audioCtx.destination);
+                        osc.start(t);
+                        osc.stop(t + 0.25);
+                    });
+
+                } else if (type === 'boing') {
+                    // Gentle soft boing for wrong tap
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(290, now);
+                    osc.frequency.exponentialRampToValueAtTime(205, now + 0.16);
+                    gain.gain.setValueAtTime(0.16, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.18);
+
+                } else if (type === 'fanfare') {
+                    // Happy round completion fanfare
+                    const notes = [523.25, 659.25, 783.99, 1046.50, 783.99, 1046.50];
+                    notes.forEach((freq, idx) => {
+                        const osc = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+                        osc.type = 'triangle';
+                        const t = now + idx * 0.1;
+                        osc.frequency.setValueAtTime(freq, t);
+                        gain.gain.setValueAtTime(0.24, t);
+                        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.24);
+                        osc.connect(gain);
+                        gain.connect(audioCtx.destination);
+                        osc.start(t);
+                        osc.stop(t + 0.24);
+                    });
+                }
+            } catch (e) {}
+        }
+
+        function initSpeechVoice() {
+            if (!('speechSynthesis' in window)) return;
+            const voices = window.speechSynthesis.getVoices();
+            if (!voices.length) return;
+            preferredVoice =
+                voices.find(v => v.lang === 'en-US' && (v.name.includes('Samantha') || v.name.includes('Google US English') || v.name.includes('Jenny') || v.name.includes('Aria'))) ||
+                voices.find(v => v.lang === 'en-US') ||
+                voices.find(v => v.lang.startsWith('en'));
+        }
+
+        if ('speechSynthesis' in window) {
+            initSpeechVoice();
+            window.speechSynthesis.onvoiceschanged = initSpeechVoice;
+        }
+
+        /**
+         * Pronounces PURE English animal word (en-US, rate = 0.8, pitch = 1.1)
+         */
+        let speechToken = 0;
+        function speakWord(word, options = {}) {
+            const { repeatTwice = false, onEnd = null } = options;
+            const myToken = ++speechToken;
+
+            const speakOnce = (done) => {
+                if (myToken !== speechToken) return;
+                if (!('speechSynthesis' in window)) {
+                    setTimeout(() => done && done(), 850);
+                    return;
+                }
+                window.speechSynthesis.cancel();
+                const utter = new SpeechSynthesisUtterance(word);
+                utter.lang = 'en-US';
+                if (preferredVoice) utter.voice = preferredVoice;
+                utter.rate = 0.8;
+                utter.pitch = 1.1;
+                utter.volume = 1.0;
+
+                let settled = false;
+                const finish = () => {
+                    if (settled) return;
+                    settled = true;
+                    clearTimeout(fallbackTimer);
+                    if (myToken === speechToken && done) done();
+                };
+
+                utter.onend = finish;
+                utter.onerror = finish;
+                window.speechSynthesis.speak(utter);
+
+                // Fallback timer for iOS Safari reliability
+                const fallbackTimer = setTimeout(finish, 2400);
+            };
+
+            if (repeatTwice) {
+                speakOnce(() => {
+                    setTimeout(() => {
+                        if (myToken === speechToken) {
+                            speakOnce(onEnd);
+                        }
+                    }, 1000); // 1-second pause between repetitions
+                });
+            } else {
+                speakOnce(onEnd);
+            }
+        }
+
+        function unlockAndStart() {
+            ensureAudio();
+            const overlay = document.getElementById('splashOverlay');
+            overlay.classList.add('opacity-0', 'pointer-events-none', 'transition-opacity', 'duration-300');
+            setTimeout(() => overlay.remove(), 320);
+
+            playSound('fanfare');
+            if (activeAnimals.length > 0) {
+                speakWord(activeAnimals[0].en);
+            }
+        }
+
+        /**
+         * =====================================================================
+         * 5. MODE SWITCHING (tap | rollcall | bubble)
+         * =====================================================================
+         */
+        function switchMode(mode) {
+            ensureAudio();
+            currentMode = mode;
+
+            stopRollCallRound();
+            stopBubbleRound();
+
+            const tabs = {
+                tap: { el: document.getElementById('tabTap'), ring: 'ring-emerald-300' },
+                rollcall: { el: document.getElementById('tabRollCall'), ring: 'ring-amber-300' },
+                bubble: { el: document.getElementById('tabBubble'), ring: 'ring-sky-300' }
+            };
+            Object.keys(tabs).forEach(k => {
+                const { el, ring } = tabs[k];
+                if (k === mode) {
+                    el.classList.add('ring-4', ring, 'scale-105');
+                } else {
+                    el.classList.remove('ring-4', ring, 'scale-105');
+                }
+            });
+
+            document.getElementById('tapModeView').classList.toggle('hidden', mode !== 'tap');
+            document.getElementById('rollCallModeView').classList.toggle('hidden', mode !== 'rollcall');
+            document.getElementById('bubbleModeView').classList.toggle('hidden', mode !== 'bubble');
+
+            if (mode === 'tap') {
+                renderTapCards();
+                playSound('chime');
+            } else if (mode === 'rollcall') {
+                startNewRollCallRound();
+            } else if (mode === 'bubble') {
+                startNewBubbleRound();
+            }
+        }
+
+        /**
+         * =====================================================================
+         * 6. MODE 1: 👆 点一点 (Tap & Learn)
+         * =====================================================================
+         */
+        function toggleRepeatTwice() {
+            repeatTwiceEnabled = !repeatTwiceEnabled;
+            const btn = document.getElementById('repeatTwiceBtn');
+            const label = document.getElementById('repeatTwiceText');
+            if (repeatTwiceEnabled) {
+                btn.classList.remove('bg-white', 'text-emerald-600');
+                btn.classList.add('bg-emerald-500', 'text-white');
+                label.textContent = '慢速跟读（自动读2遍）：开';
+            } else {
+                btn.classList.add('bg-white', 'text-emerald-600');
+                btn.classList.remove('bg-emerald-500', 'text-white');
+                label.textContent = '慢速跟读（自动读2遍）：关';
+            }
+            playSound('chime');
+        }
+
+        function renderTapCards() {
+            document.getElementById('activeAnimalCount').textContent = activeAnimals.length;
+            const grid = document.getElementById('tapAnimalGrid');
+            grid.innerHTML = '';
+
+            activeAnimals.forEach(animal => {
+                const pal = PASTEL_PALETTES[animal.palette % PASTEL_PALETTES.length];
+                const card = document.createElement('button');
+                card.type = 'button';
+                card.className = 'animal-card flex flex-col items-center justify-center p-3 sm:p-4 border-4 cursor-pointer focus:outline-none min-h-[144px] sm:min-h-[168px]';
+                card.style.backgroundColor = pal.bg;
+                card.style.borderColor = pal.border;
+                card.style.setProperty('--card-shadow', pal.shadow);
+
+                card.innerHTML = `
+                    <div class="animal-emoji pointer-events-none text-6xl sm:text-7xl leading-none drop-shadow-sm mb-2">
+                        ${animal.emoji}
+                    </div>
+                    <span class="pointer-events-none text-lg sm:text-xl font-bold text-slate-800 tracking-wide bg-white/85 px-3.5 py-0.5 rounded-full shadow-xs">
+                        ${animal.en}
+                    </span>
+                    <span class="pointer-events-none text-[11px] font-semibold text-slate-400 mt-1">
+                        ${animal.zh}
+                    </span>
+                `;
+
+                card.addEventListener('click', (e) => {
+                    ensureAudio();
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX || (rect.left + rect.width / 2);
+                    const y = e.clientY || (rect.top + rect.height / 2);
+
+                    // Random playful animation: jelly bounce, happy spin, or wiggle dance
+                    const anims = ['anim-jelly', 'anim-spin', 'anim-wiggle'];
+                    const chosenAnim = anims[Math.floor(Math.random() * anims.length)];
+                    const emojiEl = card.querySelector('.animal-emoji');
+                    emojiEl.classList.remove('anim-jelly', 'anim-spin', 'anim-wiggle');
+                    triggerCssAnim(emojiEl, chosenAnim);
+
+                    playSound('pop');
+                    burstParticles(x, y, [animal.emoji, '⭐', '💖', '✨'], 8);
+                    speakWord(animal.en, { repeatTwice: repeatTwiceEnabled });
+                });
+
+                grid.appendChild(card);
+            });
+        }
+
+        /**
+         * =====================================================================
+         * 7. MODE 2: 🎪 动物点名 (Listen & Find — Pure Listening 4-Choice + Timer)
+         * =====================================================================
+         */
+        function changeRollCallDuration(val) {
+            rollCallDuration = parseInt(val, 10) || 30;
+            if (currentMode === 'rollcall') {
+                startNewRollCallRound();
+            }
+        }
+
+        function startNewRollCallRound() {
+            stopRollCallRound();
+            document.getElementById('roundSummaryModal').classList.add('hidden');
+            document.getElementById('eyeRestModal').classList.add('hidden');
+
+            rollCallScore = 0;
+            rollCallTimeLeft = rollCallDuration;
+            isRollCallActive = true;
+            isRollCallBusy = false;
+
+            updateRollCallHud();
+            nextRollCallQuestion();
+
+            rollCallTimerId = setInterval(() => {
+                if (!isRollCallActive || currentMode !== 'rollcall') return;
+                rollCallTimeLeft--;
+                updateRollCallHud();
+
+                if (rollCallTimeLeft <= 0) {
+                    finishRound('rollcall', rollCallScore, ROLLCALL_GOAL);
+                }
+            }, 1000);
+        }
+
+        function stopRollCallRound() {
+            isRollCallActive = false;
+            if (rollCallTimerId) {
+                clearInterval(rollCallTimerId);
+                rollCallTimerId = null;
+            }
+        }
+
+        function updateRollCallHud() {
+            document.getElementById('rollCallProgressText').textContent = `${rollCallScore} / ${ROLLCALL_GOAL}`;
+            document.getElementById('rollCallTimerText').textContent = `${Math.max(0, rollCallTimeLeft)}s`;
+
+            const pct = Math.max(0, Math.min(100, (rollCallTimeLeft / rollCallDuration) * 100));
+            const bar = document.getElementById('rollCallTimerBar');
+            const badge = document.getElementById('rollCallTimerBadge');
+            const text = document.getElementById('rollCallTimerText');
+
+            bar.style.width = pct + '%';
+
+            if (pct > 50) {
+                bar.className = 'h-full bg-emerald-400 transition-all duration-300 rounded-full';
+                badge.className = 'flex items-center gap-1.5 bg-emerald-50 px-3.5 py-1 rounded-full border border-emerald-200 transition-colors';
+                text.className = 'text-base sm:text-lg font-bold text-emerald-600';
+            } else if (pct > 25) {
+                bar.className = 'h-full bg-amber-400 transition-all duration-300 rounded-full';
+                badge.className = 'flex items-center gap-1.5 bg-amber-50 px-3.5 py-1 rounded-full border border-amber-200 transition-colors';
+                text.className = 'text-base sm:text-lg font-bold text-amber-600';
+            } else {
+                bar.className = 'h-full bg-rose-500 transition-all duration-300 rounded-full';
+                badge.className = 'flex items-center gap-1.5 bg-rose-50 px-3.5 py-1 rounded-full border border-rose-200 transition-colors';
+                text.className = 'text-base sm:text-lg font-bold text-rose-600';
+            }
+        }
+
+        function resetSafariStage() {
+            document.getElementById('stageWaitingIcon').classList.remove('hidden');
+            const animalIcon = document.getElementById('stageAnimalIcon');
+            animalIcon.classList.add('hidden');
+            animalIcon.textContent = '';
+        }
+
+        function showAnimalOnStage(emoji) {
+            document.getElementById('stageWaitingIcon').classList.add('hidden');
+            const animalIcon = document.getElementById('stageAnimalIcon');
+            animalIcon.textContent = emoji;
+            animalIcon.classList.remove('hidden');
+            triggerCssAnim(animalIcon, 'anim-stage-hop');
+        }
+
+        function nextRollCallQuestion() {
+            if (!isRollCallActive) return;
+            isRollCallBusy = false;
+            resetSafariStage();
+
+            // Choose target animal avoiding immediate repeat
+            const pool = activeAnimals.length > 1
+                ? activeAnimals.filter(a => a.id !== lastRollCallId)
+                : activeAnimals;
+            rollCallTarget = pool[Math.floor(Math.random() * pool.length)];
+            lastRollCallId = rollCallTarget.id;
+
+            // Build 4 image-only cards (1 target + up to 3 distractors)
+            const distractors = activeAnimals.filter(a => a.id !== rollCallTarget.id);
+            shuffleArray(distractors);
+            const choices = [rollCallTarget, ...distractors.slice(0, 3)];
+            shuffleArray(choices);
+
+            const grid = document.getElementById('rollCallChoicesGrid');
+            grid.innerHTML = '';
+
+            choices.forEach(animal => {
+                const pal = PASTEL_PALETTES[animal.palette % PASTEL_PALETTES.length];
+                const card = document.createElement('button');
+                card.type = 'button';
+                // STRICT IMAGE-ONLY CARD (No English or Chinese text!)
+                card.className = 'animal-card flex items-center justify-center p-4 sm:p-6 border-4 cursor-pointer focus:outline-none min-h-[145px] sm:min-h-[185px]';
+                card.style.backgroundColor = pal.bg;
+                card.style.borderColor = pal.border;
+                card.style.setProperty('--card-shadow', pal.shadow);
+
+                card.innerHTML = `
+                    <span class="pointer-events-none text-7xl sm:text-8xl leading-none drop-shadow-sm">
+                        ${animal.emoji}
+                    </span>
+                `;
+
+                card.addEventListener('click', () => handleRollCallChoice(animal, card));
+                grid.appendChild(card);
+            });
+
+            // Speak target animal pure English word
+            speakWord(rollCallTarget.en);
+        }
+
+        function replayRollCallTarget() {
+            ensureAudio();
+            if (currentMode === 'rollcall' && rollCallTarget && isRollCallActive) {
+                playSound('chime');
+                speakWord(rollCallTarget.en);
+            }
+        }
+
+        function handleRollCallChoice(animal, cardEl) {
+            if (!isRollCallActive || isRollCallBusy || !rollCallTarget) return;
+            ensureAudio();
+
+            if (animal.id === rollCallTarget.id) {
+                isRollCallBusy = true;
+                hopAnimalToStage(animal, cardEl, () => {
+                    if (!isRollCallActive) return;
+                    playSound('chime');
+                    showAnimalOnStage(animal.emoji);
+
+                    const stageRect = document.getElementById('safariSpotlightBox').getBoundingClientRect();
+                    burstParticles(
+                        stageRect.left + stageRect.width / 2,
+                        stageRect.top + stageRect.height / 2,
+                        ['🎉', '⭐', '✨', '💖', animal.emoji],
+                        14
+                    );
+
+                    earnStar();
+                    rollCallScore++;
+                    updateRollCallHud();
+
+                    speakWord(animal.en, {
+                        onEnd: () => {
+                            if (!isRollCallActive) return;
+                            if (rollCallScore >= ROLLCALL_GOAL) {
+                                finishRound('rollcall', rollCallScore, ROLLCALL_GOAL);
+                            } else {
+                                setTimeout(nextRollCallQuestion, 380);
+                            }
+                        }
+                    });
+                });
+            } else {
+                // Wrong tap: gentle wobble + soft boing + speak tapped animal's English word
+                playSound('boing');
+                triggerCssAnim(cardEl, 'anim-wobble');
+                speakWord(animal.en);
+            }
+        }
+
+        /**
+         * Animates the correctly tapped animal hopping onto the Safari Spotlight Stage
+         */
+        function hopAnimalToStage(animal, sourceCard, onArrived) {
+            const srcRect = sourceCard.getBoundingClientRect();
+            const dstRect = document.getElementById('safariSpotlightBox').getBoundingClientRect();
+
+            const hopper = document.createElement('div');
+            hopper.textContent = animal.emoji;
+            hopper.style.position = 'fixed';
+            hopper.style.fontSize = '4.5rem';
+            hopper.style.left = (srcRect.left + srcRect.width / 2) + 'px';
+            hopper.style.top = (srcRect.top + srcRect.height / 2) + 'px';
+            hopper.style.transform = 'translate(-50%, -50%) scale(1.12)';
+            hopper.style.zIndex = '9999';
+            hopper.style.pointerEvents = 'none';
+            hopper.style.transition = 'all 0.42s cubic-bezier(0.34, 1.45, 0.64, 1)';
+            document.body.appendChild(hopper);
+
+            requestAnimationFrame(() => {
+                hopper.style.left = (dstRect.left + dstRect.width / 2) + 'px';
+                hopper.style.top = (dstRect.top + dstRect.height / 2) + 'px';
+                hopper.style.transform = 'translate(-50%, -50%) scale(1.0)';
+            });
+
+            setTimeout(() => {
+                hopper.remove();
+                if (onArrived) onArrived();
+            }, 430);
+        }
+
+        /**
+         * =====================================================================
+         * 8. MODE 3: 🎈 戳泡泡 (Listen & Pop Target among Floating Bubbles)
+         * =====================================================================
+         */
+        function startNewBubbleRound() {
+            stopBubbleRound();
+            document.getElementById('roundSummaryModal').classList.add('hidden');
+            document.getElementById('eyeRestModal').classList.add('hidden');
+
+            bubbleScore = 0;
+            bubbleMissStreak = 0;
+            isBubbleRoundActive = true;
+            isBubbleTransitioning = false;
+            lastBubbleLane = -1;
+
+            document.getElementById('bubbleProgressText').textContent = `0 / ${BUBBLE_GOAL}`;
+
+            // Pick and announce first target animal
+            pickNextBubbleTarget(true);
+
+            // Spawn initial wave of staggered bubbles (guaranteeing target appears immediately)
+            spawnFloatingBubble(true);
+            setTimeout(() => { if (isBubbleRoundActive) spawnFloatingBubble(false); }, 480);
+            setTimeout(() => { if (isBubbleRoundActive) spawnFloatingBubble(false); }, 980);
+            setTimeout(() => { if (isBubbleRoundActive) spawnFloatingBubble(false); }, 1480);
+
+            // Continuous gentle spawning loop
+            bubbleSpawnIntervalId = setInterval(() => {
+                if (!isBubbleRoundActive || currentMode !== 'bubble') return;
+                const layer = document.getElementById('bubbleLayer');
+                const currentBubbles = layer.querySelectorAll('.bubble-wrapper');
+                const stageRect = document.getElementById('bubbleStage').getBoundingClientRect();
+
+                // Guarantee target animal appears frequently on screen
+                let hasTargetVisible = false;
+                if (bubbleTarget) {
+                    currentBubbles.forEach(el => {
+                        if (el.dataset.animalId === bubbleTarget.id && el.dataset.popped !== '1') {
+                            const r = el.getBoundingClientRect();
+                            if (r.top > stageRect.top + 65) {
+                                hasTargetVisible = true;
+                            }
+                        }
+                    });
+                }
+
+                if (!hasTargetVisible && bubbleTarget) {
+                    spawnFloatingBubble(true);
+                } else if (currentBubbles.length < 6) {
+                    spawnFloatingBubble(false);
+                }
+            }, 1050);
+        }
+
+        function stopBubbleRound() {
+            isBubbleRoundActive = false;
+            isBubbleTransitioning = false;
+            if (bubbleSpawnIntervalId) {
+                clearInterval(bubbleSpawnIntervalId);
+                bubbleSpawnIntervalId = null;
+            }
+            const layer = document.getElementById('bubbleLayer');
+            if (layer) layer.innerHTML = '';
+        }
+
+        function pickNextBubbleTarget(announceNow = true) {
+            const pool = activeAnimals.length > 1
+                ? activeAnimals.filter(a => a.id !== lastBubbleTargetId)
+                : activeAnimals;
+            bubbleTarget = pool[Math.floor(Math.random() * pool.length)];
+            lastBubbleTargetId = bubbleTarget.id;
+            bubbleMissStreak = 0;
+
+            if (announceNow && isBubbleRoundActive) {
+                speakWord(bubbleTarget.en);
+            }
+        }
+
+        function replayBubbleTarget() {
+            ensureAudio();
+            if (currentMode === 'bubble' && bubbleTarget && isBubbleRoundActive) {
+                playSound('chime');
+                speakWord(bubbleTarget.en);
+            }
+        }
+
+        function spawnFloatingBubble(forceTarget = false) {
+            if (!isBubbleRoundActive) return;
+            const stage = document.getElementById('bubbleStage');
+            const layer = document.getElementById('bubbleLayer');
+            if (!stage || !layer) return;
+
+            const animal = (forceTarget && bubbleTarget)
+                ? bubbleTarget
+                : activeAnimals[Math.floor(Math.random() * activeAnimals.length)];
+
+            const pal = PASTEL_PALETTES[animal.palette % PASTEL_PALETTES.length];
+            const stageHeight = stage.clientHeight || 440;
+            const size = 90 + Math.floor(Math.random() * 20);  // Large 90px - 110px toddler tap target
+            const duration = 8.4 + Math.random() * 2.6;        // Gentle toddler-friendly float pace
+            const swayDur = 2.6 + Math.random() * 1.4;
+            const swayAmp = 10 + Math.floor(Math.random() * 12);
+
+            const lanes = [7, 23, 40, 57, 73];
+            let laneIdx = Math.floor(Math.random() * lanes.length);
+            if (laneIdx === lastBubbleLane) {
+                laneIdx = (laneIdx + 1 + Math.floor(Math.random() * 3)) % lanes.length;
+            }
+            lastBubbleLane = laneIdx;
+            const leftPct = Math.max(4, Math.min(78, lanes[laneIdx] + (Math.random() * 6 - 3)));
+
+            const wrapper = document.createElement('div');
+            wrapper.className = 'bubble-wrapper';
+            wrapper.dataset.animalId = animal.id;
+            wrapper.dataset.popped = '0';
+            wrapper.style.left = leftPct + '%';
+            wrapper.style.setProperty('--float-duration', duration + 's');
+            wrapper.style.setProperty('--travel-dist', (stageHeight + size + 160) + 'px');
+
+            const bubble = document.createElement('button');
+            bubble.type = 'button';
+            bubble.className = 'soap-bubble focus:outline-none';
+            bubble.style.setProperty('--bubble-size', size + 'px');
+            bubble.style.setProperty('--bubble-tint', pal.border + '77');
+            bubble.style.setProperty('--sway-duration', swayDur + 's');
+            bubble.style.setProperty('--sway-amp', swayAmp + 'px');
+
+            bubble.innerHTML = `
+                <span class="pointer-events-none text-5xl sm:text-6xl leading-none drop-shadow-sm">
+                    ${animal.emoji}
+                </span>
+            `;
+
+            bubble.addEventListener('pointerdown', (e) => {
+                e.stopPropagation();
+                if (wrapper.dataset.popped === '1' || !isBubbleRoundActive) return;
+                wrapper.dataset.popped = '1';
+                ensureAudio();
+
+                const rect = bubble.getBoundingClientRect();
+                const bx = rect.left + rect.width / 2;
+                const by = rect.top + rect.height / 2;
+                wrapper.remove();
+
+                handleBubblePopped(animal, bx, by);
+            });
+
+            wrapper.appendChild(bubble);
+            layer.appendChild(wrapper);
+
+            setTimeout(() => {
+                if (wrapper.parentNode) wrapper.remove();
+            }, duration * 1000 + 150);
+        }
+
+        function handleBubblePopped(animal, bx, by) {
+            if (!bubbleTarget) return;
+
+            if (animal.id === bubbleTarget.id && !isBubbleTransitioning) {
+                // TARGET HIT!
+                isBubbleTransitioning = true;
+                bubbleMissStreak = 0;
+
+                playSound('pop');
+                setTimeout(() => playSound('chime'), 60);
+                burstParticles(bx, by, [animal.emoji, '⭐', '✨', '🎉', '🫧'], 13);
+                showFloatingWordTag(bx, by, `${animal.en}!`, true);
+
+                earnStar();
+                bubbleScore++;
+                document.getElementById('bubbleProgressText').textContent = `${bubbleScore} / ${BUBBLE_GOAL}`;
+
+                speakWord(animal.en, {
+                    onEnd: () => {
+                        if (!isBubbleRoundActive) return;
+                        if (bubbleScore >= BUBBLE_GOAL) {
+                            finishRound('bubble', bubbleScore, BUBBLE_GOAL);
+                        } else {
+                            setTimeout(() => {
+                                if (!isBubbleRoundActive) return;
+                                isBubbleTransitioning = false;
+                                pickNextBubbleTarget(true);
+                            }, 550);
+                        }
+                    }
+                });
+            } else {
+                // NON-TARGET POP: gentle pop + read tapped animal word
+                playSound('softPop');
+                spawnPopRipple(bx, by);
+                showFloatingWordTag(bx, by, animal.en, false);
+
+                bubbleMissStreak++;
+                const shouldRepeatTarget = bubbleMissStreak >= 2;
+                if (shouldRepeatTarget) bubbleMissStreak = 0;
+
+                if (!isBubbleTransitioning) {
+                    speakWord(animal.en, {
+                        onEnd: () => {
+                            if (shouldRepeatTarget && isBubbleRoundActive && !isBubbleTransitioning && bubbleTarget) {
+                                setTimeout(() => {
+                                    if (isBubbleRoundActive && !isBubbleTransitioning && bubbleTarget) {
+                                        speakWord(bubbleTarget.en);
+                                    }
+                                }, 450);
+                            }
+                        }
+                    });
+                }
+            }
+        }
+
+        function spawnPopRipple(x, y) {
+            const ripple = document.createElement('div');
+            ripple.className = 'pop-ripple';
+            ripple.style.left = x + 'px';
+            ripple.style.top = y + 'px';
+            document.body.appendChild(ripple);
+            setTimeout(() => ripple.remove(), 500);
+        }
+
+        function showFloatingWordTag(x, y, text, isSuccess) {
+            const tag = document.createElement('div');
+            tag.className = `float-word-tag font-bold px-3.5 py-1 rounded-full shadow-md border-2 border-white ${
+                isSuccess
+                    ? 'bg-emerald-500 text-white text-lg sm:text-xl'
+                    : 'bg-white/90 text-sky-700 text-sm sm:text-base'
+            }`;
+            tag.textContent = text;
+            tag.style.left = x + 'px';
+            tag.style.top = y + 'px';
+            document.body.appendChild(tag);
+            setTimeout(() => tag.remove(), 960);
+        }
+
+        /**
+         * =====================================================================
+         * 9. ROUND SUMMARY & 👀 EYE-CARE BREAK REMINDER (Every 3 Rounds)
+         * =====================================================================
+         */
+        function finishRound(mode, score, goal) {
+            lastCompletedMode = mode;
+            if (mode === 'rollcall') stopRollCallRound();
+            if (mode === 'bubble') stopBubbleRound();
+
+            playSound('fanfare');
+            celebrateBalloons();
+
+            const eyeCount = getEyeRoundCount() + 1;
+            setEyeRoundCount(eyeCount);
+
+            // Every 3 completed rounds -> show Eye-Care Break Reminder
+            if (eyeCount >= 3) {
+                document.getElementById('eyeRestModal').classList.remove('hidden');
+                return;
+            }
+
+            if (mode === 'bubble') {
+                document.getElementById('summaryEmoji').textContent = '🫧🎉🎈';
+                document.getElementById('summaryTitle').textContent = `太棒啦！戳中 ${score} 个动物泡泡！`;
+                document.getElementById('summarySubtitle').textContent = 'Bubble Pop Round Complete!';
+                document.getElementById('summaryScoreLabel').textContent = '🫧 戳中目标泡泡：';
+            } else {
+                document.getElementById('summaryEmoji').textContent = '🎪🏆🎉';
+                document.getElementById('summaryTitle').textContent = score >= goal ? '动物点名全对啦！太棒了！' : '时间到，宝宝真棒！';
+                document.getElementById('summarySubtitle').textContent = 'Animal Roll Call Complete!';
+                document.getElementById('summaryScoreLabel').textContent = '🎯 本局答对数量：';
+            }
+
+            document.getElementById('summaryScoreValue').textContent = `${score} / ${goal}`;
+            document.getElementById('summaryStarsValue').textContent = `+${score} ⭐`;
+            document.getElementById('summaryRoundsCycle').textContent = `${eyeCount} / 3 局`;
+            document.getElementById('roundSummaryModal').classList.remove('hidden');
+        }
+
+        function playAgainFromSummary() {
+            ensureAudio();
+            document.getElementById('roundSummaryModal').classList.add('hidden');
+            if (lastCompletedMode === 'bubble') {
+                startNewBubbleRound();
+            } else {
+                startNewRollCallRound();
+            }
+        }
+
+        function closeSummaryToTap() {
+            document.getElementById('roundSummaryModal').classList.add('hidden');
+            switchMode('tap');
+        }
+
+        function acknowledgeEyeRest() {
+            setEyeRoundCount(0);
+            document.getElementById('eyeRestModal').classList.add('hidden');
+            switchMode('tap');
+        }
+
+        function parentResetAndContinue() {
+            ensureAudio();
+            setEyeRoundCount(0);
+            document.getElementById('eyeRestModal').classList.add('hidden');
+            if (lastCompletedMode === 'bubble') {
+                startNewBubbleRound();
+            } else {
+                startNewRollCallRound();
+            }
+        }
+
+        /**
+         * =====================================================================
+         * 10. PARENT CUSTOM CHINESE ANIMAL MANAGER (➕ 添加动物)
+         * =====================================================================
+         */
+        function openAnimalManager() {
+            stopRollCallRound();
+            stopBubbleRound();
+            document.getElementById('managerFeedback').textContent = '';
+            renderAnimalChips();
+            document.getElementById('animalManagerModal').classList.remove('hidden');
+        }
+
+        function closeAnimalManager() {
+            document.getElementById('animalManagerModal').classList.add('hidden');
+            switchMode(currentMode);
+        }
+
+        function pickManualEmoji(emoji) {
+            document.getElementById('manualEmojiInput').value = emoji;
+        }
+
+        function handleBatchAddAnimals() {
+            ensureAudio();
+            const raw = document.getElementById('batchAnimalInput').value.trim();
+            const feedback = document.getElementById('managerFeedback');
+
+            if (!raw) {
+                feedback.className = 'text-xs sm:text-sm font-bold text-rose-500 min-h-[20px] mb-1';
+                feedback.textContent = '请输入至少一个中文动物名称，例如：猴子、斑马、海豚';
+                return;
+            }
+
+            const names = raw
+                .split(/[\s,，、;；\n\r]+/)
+                .map(s => s.trim())
+                .filter(Boolean);
+
+            const added = [];
+            const alreadyExists = [];
+            const unknown = [];
+
+            names.forEach((zh, idx) => {
+                const entry = ANIMAL_DICTIONARY[zh];
+                if (entry) {
+                    const dup = activeAnimals.some(a => a.zh === zh || a.en.toLowerCase() === entry.en.toLowerCase());
+                    if (dup) {
+                        alreadyExists.push(zh);
+                    } else {
+                        const newAnimal = {
+                            id: 'custom_' + Date.now() + '_' + idx,
+                            zh: zh,
+                            en: entry.en,
+                            emoji: entry.emoji,
+                            palette: entry.palette
+                        };
+                        activeAnimals.unshift(newAnimal);
+                        added.push(newAnimal);
+                    }
+                } else {
+                    unknown.push(zh);
+                }
+            });
+
+            if (added.length > 0) {
+                saveAnimals();
+                renderAnimalChips();
+                document.getElementById('batchAnimalInput').value = '';
+                playSound('chime');
+                speakWord(added[0].en);
+            }
+
+            const msgs = [];
+            if (added.length > 0) {
+                msgs.push(`✅ 已添加：${added.map(a => `${a.emoji}${a.zh}(${a.en})`).join('、')}`);
+            }
+            if (alreadyExists.length > 0) {
+                msgs.push(`已在列表中：${alreadyExists.join('、')}`);
+            }
+            if (unknown.length > 0) {
+                msgs.push(`⚠️ 词库暂未收录“${unknown.join('、')}”，可在下方手动添加`);
+            }
+
+            feedback.className = `text-xs sm:text-sm font-bold min-h-[20px] mb-1 ${unknown.length > 0 ? 'text-amber-600' : 'text-emerald-600'}`;
+            feedback.textContent = msgs.join('；');
+        }
+
+        function handleManualAddAnimal() {
+            ensureAudio();
+            const zh = document.getElementById('manualZhInput').value.trim();
+            const en = document.getElementById('manualEnInput').value.trim();
+            const emoji = document.getElementById('manualEmojiInput').value.trim() || '🐾';
+            const feedback = document.getElementById('managerFeedback');
+
+            if (!zh || !en) {
+                feedback.className = 'text-xs sm:text-sm font-bold text-rose-500 min-h-[20px] mb-1';
+                feedback.textContent = '请同时填写中文名和对应的英文名哦！';
+                return;
+            }
+
+            const formattedEn = en.charAt(0).toUpperCase() + en.slice(1);
+            const newAnimal = {
+                id: 'manual_' + Date.now(),
+                zh: zh,
+                en: formattedEn,
+                emoji: emoji,
+                palette: Math.floor(Math.random() * PASTEL_PALETTES.length)
+            };
+
+            activeAnimals.unshift(newAnimal);
+            saveAnimals();
+            renderAnimalChips();
+
+            document.getElementById('manualZhInput').value = '';
+            document.getElementById('manualEnInput').value = '';
+
+            playSound('chime');
+            speakWord(newAnimal.en);
+            feedback.className = 'text-xs sm:text-sm font-bold text-emerald-600 min-h-[20px] mb-1';
+            feedback.textContent = `✅ 已手动添加：${newAnimal.emoji} ${newAnimal.zh} (${newAnimal.en})`;
+        }
+
+        function removeAnimalById(id) {
+            const feedback = document.getElementById('managerFeedback');
+            if (activeAnimals.length <= 2) {
+                feedback.className = 'text-xs sm:text-sm font-bold text-rose-500 min-h-[20px] mb-1';
+                feedback.textContent = '至少保留 2 种动物才能愉快玩耍哦！';
+                return;
+            }
+            activeAnimals = activeAnimals.filter(a => a.id !== id);
+            saveAnimals();
+            renderAnimalChips();
+        }
+
+        function resetDefaultAnimals() {
+            activeAnimals = JSON.parse(JSON.stringify(DEFAULT_ANIMALS));
+            saveAnimals();
+            renderAnimalChips();
+            playSound('chime');
+            const feedback = document.getElementById('managerFeedback');
+            feedback.className = 'text-xs sm:text-sm font-bold text-emerald-600 min-h-[20px] mb-1';
+            feedback.textContent = '✅ 已恢复默认的 15 种小动物！';
+        }
+
+        function renderAnimalChips() {
+            document.getElementById('managerDeckCount').textContent = activeAnimals.length;
+            const container = document.getElementById('animalChipsContainer');
+            container.innerHTML = '';
+
+            activeAnimals.forEach(animal => {
+                const pal = PASTEL_PALETTES[animal.palette % PASTEL_PALETTES.length];
+                const chip = document.createElement('div');
+                chip.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full border-2 text-xs sm:text-sm font-bold text-slate-700 shadow-xs';
+                chip.style.backgroundColor = pal.bg;
+                chip.style.borderColor = pal.border;
+
+                chip.innerHTML = `
+                    <span>${animal.emoji}</span>
+                    <span>${animal.zh}</span>
+                    <span class="text-slate-500 font-semibold">(${animal.en})</span>
+                    <button type="button" onclick="removeAnimalById('${animal.id}')" class="ml-0.5 w-5 h-5 rounded-full bg-white/80 hover:bg-rose-500 hover:text-white text-slate-500 flex items-center justify-center text-xs cursor-pointer transition-colors" title="移除">
+                        ✕
+                    </button>
+                `;
+                container.appendChild(chip);
+            });
+        }
+
+        /**
+         * =====================================================================
+         * 11. REWARD STARS & VISUAL EFFECT HELPERS
+         * =====================================================================
+         */
+        function earnStar() {
+            totalStars++;
+            document.getElementById('starCountText').textContent = totalStars;
+
+            const filled = totalStars % 5 === 0 ? 5 : totalStars % 5;
+            const slots = document.getElementById('starSlots');
+            let html = '';
+            for (let i = 1; i <= 5; i++) {
+                html += i <= filled
+                    ? '<span class="inline-block transform scale-110">⭐</span>'
+                    : '<span class="text-amber-300">☆</span>';
+            }
+            slots.innerHTML = html;
+
+            if (totalStars % 5 === 0) {
+                celebrateBalloons();
+            }
+        }
+
+        function celebrateBalloons() {
+            const icons = ['🎈', '🎉', '🎊', '🌟', '🌿'];
+            for (let i = 0; i < 10; i++) {
+                const b = document.createElement('div');
+                b.className = 'party-balloon';
+                b.textContent = icons[i % icons.length];
+                b.style.left = (6 + Math.random() * 86) + 'vw';
+                b.style.animationDelay = (Math.random() * 0.4) + 's';
+                document.body.appendChild(b);
+                setTimeout(() => b.remove(), 2500);
+            }
+        }
+
+        function triggerCssAnim(el, className) {
+            if (!el) return;
+            el.classList.remove(className);
+            void el.offsetWidth;
+            el.classList.add(className);
+        }
+
+        function burstParticles(x, y, symbols, count) {
+            for (let i = 0; i < count; i++) {
+                const p = document.createElement('div');
+                p.className = 'burst-item';
+                p.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+
+                const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.45;
+                const dist = 55 + Math.random() * 80;
+                p.style.left = x + 'px';
+                p.style.top = y + 'px';
+                p.style.setProperty('--tx', Math.cos(angle) * dist + 'px');
+                p.style.setProperty('--ty', (Math.sin(angle) * dist - 35) + 'px');
+                p.style.setProperty('--rot', ((Math.random() - 0.5) * 200) + 'deg');
+
+                document.body.appendChild(p);
+                setTimeout(() => p.remove(), 860);
+            }
+        }
+
+        function shuffleArray(arr) {
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+        }
+
+        // Initialize on page load
+        window.addEventListener('DOMContentLoaded', () => {
+            loadAnimals();
+            renderTapCards();
+        });
+    </script>
+</body>
+</html>
