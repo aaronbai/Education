@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <g transform="rotate(34 120 120)">
+    <!-- Orange-yellow flame -->
+    <path d="M98 174 C88 198 102 214 120 226 C138 214 152 198 142 174 Z" fill="#FF922B" stroke="#4A2C1D" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M108 176 C104 192 112 202 120 210 C128 202 136 192 132 176 Z" fill="#FFD43B"/>
+    <!-- Left & right red fins -->
+    <path d="M84 126 C60 138 56 164 64 176 L88 164 Z" fill="#FF4D4F" stroke="#4A2C1D" stroke-width="5.5" stroke-linejoin="round"/>
+    <path d="M156 126 C180 138 184 164 176 176 L152 164 Z" fill="#FF4D4F" stroke="#4A2C1D" stroke-width="5.5" stroke-linejoin="round"/>
+    <!-- Thruster nozzle -->
+    <rect x="98" y="162" width="44" height="16" rx="5" fill="#ADB5BD" stroke="#4A2C1D" stroke-width="5"/>
+    <!-- Rocket body -->
+    <path d="M120 24 C154 50 162 106 154 164 H86 C78 106 86 50 120 24 Z" fill="#FFFFFF" stroke="#4A2C1D" stroke-width="6" stroke-linejoin="round"/>
+    <!-- Purple nose cone & lower band -->
+    <path d="M120 24 C138 38 148 56 152 74 H88 C92 56 102 38 120 24 Z" fill="#9775FA" stroke="#4A2C1D" stroke-width="5.5" stroke-linejoin="round"/>
+    <path d="M84 134 H156 L154 164 H86 Z" fill="#9775FA" stroke="#4A2C1D" stroke-width="5.5" stroke-linejoin="round"/>
+    <!-- Porthole window -->
+    <circle cx="120" cy="104" r="20" fill="#74C0FC" stroke="#4A2C1D" stroke-width="5.5"/>
+    <circle cx="114" cy="98" r="5" fill="#E7F5FF"/>
+    <!-- Center red fin -->
+    <path d="M114 136 H126 L124 172 H116 Z" fill="#FF4D4F" stroke="#4A2C1D" stroke-width="4.5" stroke-linejoin="round"/>
+  </g>
+</svg>

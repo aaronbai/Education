@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <!-- Icy blue snow base (instant visual cue for Penguin!) -->
+  <ellipse cx="120" cy="204" rx="78" ry="15" fill="#D0EBFF" stroke="#74C0FC" stroke-width="4"/>
+  <!-- Orange webbed feet -->
+  <ellipse cx="94" cy="196" rx="20" ry="11" fill="#FF922B" stroke="#4A2C1D" stroke-width="5"/>
+  <ellipse cx="146" cy="196" rx="20" ry="11" fill="#FF922B" stroke="#4A2C1D" stroke-width="5"/>
+  <!-- Flippers flapping out -->
+  <ellipse cx="52" cy="136" rx="18" ry="38" transform="rotate(24 52 136)" fill="#2B2D42" stroke="#4A2C1D" stroke-width="5.5"/>
+  <ellipse cx="188" cy="136" rx="18" ry="38" transform="rotate(-24 188 136)" fill="#2B2D42" stroke="#4A2C1D" stroke-width="5.5"/>
+  <!-- Chubby black upright penguin body -->
+  <ellipse cx="120" cy="124" rx="62" ry="74" fill="#2B2D42" stroke="#4A2C1D" stroke-width="6"/>
+  <!-- Giant snowy-white front belly & heart-shaped face mask -->
+  <path d="M120 74 C100 62 74 78 78 108 C72 138 82 184 120 184 C158 184 168 138 162 108 C166 78 140 62 120 74 Z" fill="#FFFFFF"/>
+  <!-- Red cozy scarf -->
+  <path d="M76 122 Q120 136 164 122 L160 136 Q120 150 80 136 Z" fill="#FF4D4F" stroke="#4A2C1D" stroke-width="4.5" stroke-linejoin="round"/>
+  <rect x="134" y="130" width="16" height="28" rx="6" fill="#FF4D4F" stroke="#4A2C1D" stroke-width="4.5"/>
+  <!-- Eyes & rosy cheeks -->
+  <circle cx="98" cy="96" r="6" fill="#2B2D42"/>
+  <circle cx="142" cy="96" r="6" fill="#2B2D42"/>
+  <circle cx="96" cy="94" r="2" fill="#FFFFFF"/>
+  <circle cx="140" cy="94" r="2" fill="#FFFFFF"/>
+  <ellipse cx="86" cy="108" rx="7" ry="4" fill="#FFA8A8" opacity="0.75"/>
+  <ellipse cx="154" cy="108" rx="7" ry="4" fill="#FFA8A8" opacity="0.75"/>
+  <!-- Bright orange diamond beak -->
+  <path d="M108 104 L120 118 L132 104 Q120 98 108 104 Z" fill="#FF922B" stroke="#4A2C1D" stroke-width="4.5" stroke-linejoin="round"/>
+</svg>

@@ -2,47 +2,111 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Education Games - 宝宝英语小游戏乐园</title>
   <style>
     * {
       box-sizing: border-box;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
       -webkit-tap-highlight-color: transparent;
     }
-    body {
+    html, body {
       margin: 0;
-      min-height: 100vh;
+      min-height: 100dvh;
       font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
       background: linear-gradient(180deg, #FFFDF5 0%, #EFFAF5 100%);
       color: #1E293B;
+      overscroll-behavior: none;
+    }
+    body {
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 32px 20px 48px;
+      padding: 24px 18px 110px;
     }
+    body.locked-mode {
+      position: fixed;
+      inset: 0;
+      height: 100dvh;
+      overflow: hidden;
+      padding: 20px 18px 28px;
+      justify-content: center;
+      touch-action: none;
+    }
+
     header {
       text-align: center;
-      max-width: 720px;
-      margin-bottom: 32px;
+      max-width: 780px;
+      width: 100%;
+      margin-bottom: 22px;
+      position: relative;
     }
     h1 {
-      font-size: clamp(1.75rem, 4vw, 2.5rem);
-      margin: 0 0 8px;
+      font-size: clamp(1.6rem, 3.8vw, 2.35rem);
+      margin: 0 0 6px;
       color: #0F766E;
     }
     p.subtitle {
       margin: 0;
-      font-size: 1.05rem;
+      font-size: 1rem;
       color: #475569;
+      font-weight: 600;
     }
+
+    /* Parent 3-Second Long-Press Unlock Button (Locked Mode Only) */
+    .unlock-btn {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.85);
+      border: 2px solid #CBD5E1;
+      color: #64748B;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 9999px;
+      cursor: pointer;
+      overflow: hidden;
+      touch-action: none;
+      display: none;
+    }
+    body.locked-mode .unlock-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .unlock-progress {
+      position: absolute;
+      inset: 0;
+      width: 0%;
+      background: rgba(16, 185, 129, 0.25);
+      pointer-events: none;
+      transition: width 0.05s linear;
+    }
+    .unlock-label {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Game Grid */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
       width: 100%;
-      max-width: 760px;
+      max-width: 860px;
     }
+    body.locked-mode .grid {
+      max-width: 920px;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
     .card {
+      position: relative;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -51,81 +115,459 @@
       color: inherit;
       background: #FFFFFF;
       border-radius: 28px;
-      padding: 28px 22px;
+      padding: 24px 18px;
       border: 4px solid #E2E8F0;
-      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
-      transition: transform 0.16s ease, box-shadow 0.16s ease;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.07);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+      cursor: pointer;
+      touch-action: pan-y;
+    }
+    body.locked-mode .card {
+      touch-action: none;
+      padding: 30px 20px;
     }
     .card:active {
       transform: scale(0.97);
     }
-    .card.fruit {
-      background: linear-gradient(180deg, #FFFDF5 0%, #FFF3D1 100%);
-      border-color: #FCD34D;
+    .card.selected {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 26px rgba(16, 185, 129, 0.22);
+      border-color: #10B981 !important;
     }
-    .card.animal {
-      background: linear-gradient(180deg, #F6FEF9 0%, #DCFCE7 100%);
-      border-color: #86EFAC;
+
+    .card.fruit { background: linear-gradient(180deg, #FFFDF5 0%, #FFF3D1 100%); border-color: #FCD34D; }
+    .card.animal { background: linear-gradient(180deg, #F6FEF9 0%, #DCFCE7 100%); border-color: #86EFAC; }
+    .card.vehicle { background: linear-gradient(180deg, #F0F9FF 0%, #E0F2FE 100%); border-color: #7DD3FC; }
+
+    /* Selection Check Badge */
+    .pick-badge {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 34px;
+      height: 34px;
+      border-radius: 9999px;
+      border: 3px solid #CBD5E1;
+      background: rgba(255, 255, 255, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: transparent;
+      transition: all 0.16s ease;
     }
-    .card.vehicle {
-      background: linear-gradient(180deg, #F0F9FF 0%, #E0F2FE 100%);
-      border-color: #7DD3FC;
+    .card.selected .pick-badge {
+      background: #10B981;
+      border-color: #FFFFFF;
+      color: #FFFFFF;
+      box-shadow: 0 3px 8px rgba(16, 185, 129, 0.35);
+    }
+    body.locked-mode .pick-badge {
+      display: none;
+    }
+
+    .thumb-wrap {
+      height: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .thumb-wrap img {
+      width: 58px;
+      height: 58px;
+      object-fit: contain;
+      pointer-events: none;
     }
     .emoji {
-      font-size: 4rem;
+      font-size: 3.5rem;
       line-height: 1;
-      margin-bottom: 14px;
     }
     .title {
-      font-size: 1.35rem;
-      font-weight: 700;
-      margin: 0 0 6px;
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin: 0 0 4px;
     }
     .en-title {
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       font-weight: 600;
       color: #64748B;
-      margin: 0 0 16px;
+      margin: 0 0 14px;
     }
-    .play-btn {
+    .action-pill {
       display: inline-block;
       background: #10B981;
       color: #FFFFFF;
       font-weight: 700;
-      font-size: 1rem;
-      padding: 10px 24px;
+      font-size: 0.95rem;
+      padding: 9px 22px;
       border-radius: 9999px;
       box-shadow: 0 4px 0 #059669;
+    }
+    .card:not(.selected) .action-pill.pick-pill {
+      background: #FFFFFF;
+      color: #0F766E;
+      border: 2px solid #99F6E4;
+      box-shadow: 0 3px 0 #CCFBF1;
+    }
+
+    /* Sticky Bottom Basket Bar (Pick Mode Only) */
+    .basket-bar {
+      position: fixed;
+      left: 50%;
+      bottom: 16px;
+      transform: translateX(-50%);
+      width: min(92vw, 680px);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border: 3px solid #A7F3D0;
+      border-radius: 9999px;
+      padding: 10px 14px 10px 20px;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      z-index: 30;
+    }
+    body.locked-mode .basket-bar {
+      display: none;
+    }
+    .basket-slots {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: #0F766E;
+    }
+    .slot-dot {
+      width: 34px;
+      height: 34px;
+      border-radius: 9999px;
+      background: #F1F5F9;
+      border: 2px dashed #CBD5E1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+    }
+    .slot-dot.filled {
+      background: #ECFDF5;
+      border: 2px solid #10B981;
+    }
+    .start-locked-btn {
+      border: none;
+      border-radius: 9999px;
+      padding: 11px 22px;
+      font-size: 1rem;
+      font-weight: 800;
+      color: #FFFFFF;
+      background: #CBD5E1;
+      cursor: not-allowed;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+      touch-action: none;
+    }
+    .start-locked-btn.ready {
+      background: linear-gradient(90deg, #10B981, #0EA5E9);
+      box-shadow: 0 4px 0 #0284C7;
+      cursor: pointer;
+    }
+    .start-locked-btn.ready:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #0284C7;
     }
   </style>
 </head>
 <body>
+  <!-- Parent 3-Second Long-Press Unlock Button -->
+  <button id="unlockBtn" type="button" class="unlock-btn" aria-label="家长长按3秒重选游戏">
+    <span id="unlockProgress" class="unlock-progress"></span>
+    <span class="unlock-label">🔒 家长长按 3 秒重选</span>
+  </button>
+
   <header>
-    <h1>🌟 宝宝英语小游戏乐园</h1>
-    <p class="subtitle">选择一个主题开始玩耍吧</p>
+    <h1 id="pageTitle">🌟 宝宝英语小游戏乐园</h1>
+    <p id="pageSubtitle" class="subtitle">先挑出今天想玩的 3 个小游戏，锁定后就开始玩吧！</p>
   </header>
 
-  <main class="grid">
-    <a class="card fruit" href="English/Games/baby_s_yummy_fruit_party.html">
-      <div class="emoji">🍎🍓🍌</div>
-      <h2 class="title">宝宝水果英语乐园</h2>
-      <p class="en-title">Baby's Yummy Fruit Party</p>
-      <span class="play-btn">▶️ 开始玩耍</span>
-    </a>
+  <main id="gameGrid" class="grid"></main>
 
-    <a class="card animal" href="English/Games/baby_s_happy_animal_park.html">
-      <div class="emoji">🐘🦁🐼</div>
-      <h2 class="title">宝宝动物英语乐园</h2>
-      <p class="en-title">Baby's Happy Animal Park</p>
-      <span class="play-btn">▶️ 开始玩耍</span>
-    </a>
+  <!-- Sticky Pick-3 Basket -->
+  <div class="basket-bar">
+    <div class="basket-slots">
+      <span>今日自选</span>
+      <div id="slot0" class="slot-dot">1</div>
+      <div id="slot1" class="slot-dot">2</div>
+      <div id="slot2" class="slot-dot">3</div>
+    </div>
+    <button id="startLockedBtn" type="button" class="start-locked-btn" disabled>
+      还差 3 个
+    </button>
+  </div>
 
-    <a class="card vehicle" href="English/Games/baby_s_vroom_vehicle_town.html">
-      <div class="emoji">🚗🚒✈️</div>
-      <h2 class="title">宝宝交通工具英语乐园</h2>
-      <p class="en-title">Baby's Vroom Vehicle Town</p>
-      <span class="play-btn">▶️ 开始玩耍</span>
-    </a>
-  </main>
+  <script>
+    /**
+     * =====================================================================
+     * GAME CATALOG (Add new weekly games here — Pick-3 & Lock work automatically)
+     * =====================================================================
+     */
+    const GAMES = [
+      {
+        id: 'fruit',
+        title: '宝宝水果英语乐园',
+        enTitle: "Baby's Yummy Fruit Party",
+        href: 'English/Games/baby_s_yummy_fruit_party.html',
+        themeClass: 'fruit',
+        icon: '🍎',
+        previewHtml: '<div class="emoji">🍎🍓🍌</div>'
+      },
+      {
+        id: 'animal',
+        title: '宝宝动物英语乐园',
+        enTitle: "Baby's Happy Animal Park",
+        href: 'English/Games/baby_s_happy_animal_park.html',
+        themeClass: 'animal',
+        icon: '🦁',
+        previewHtml: `
+          <img src="English/Games/assets/animals/lion.svg" alt="Lion" />
+          <img src="English/Games/assets/animals/penguin.svg" alt="Penguin" />
+          <img src="English/Games/assets/animals/bird.svg" alt="Bird" />
+        `
+      },
+      {
+        id: 'vehicle',
+        title: '宝宝交通工具乐园',
+        enTitle: "Baby's Vroom Vehicle Town",
+        href: 'English/Games/baby_s_vroom_vehicle_town.html',
+        themeClass: 'vehicle',
+        icon: '🚌',
+        previewHtml: `
+          <img src="English/Games/assets/vehicles/bus.svg" alt="Bus" />
+          <img src="English/Games/assets/vehicles/firetruck.svg" alt="Fire truck" />
+          <img src="English/Games/assets/vehicles/plane.svg" alt="Plane" />
+        `
+      }
+    ];
+
+    const LOCK_LIMIT = Math.min(3, GAMES.length);
+    const SESSION_KEY = 'baby_locked_games_v1';
+
+    let selectedIds = [];
+    let lockedIds = loadLockedIds();
+
+    function loadLockedIds() {
+      try {
+        const raw = sessionStorage.getItem(SESSION_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          const valid = parsed.filter(id => GAMES.some(g => g.id === id));
+          return valid.length > 0 ? valid : null;
+        }
+      } catch (e) {}
+      return null;
+    }
+
+    function saveLockedIds(ids) {
+      try {
+        if (ids && ids.length) {
+          sessionStorage.setItem(SESSION_KEY, JSON.stringify(ids));
+        } else {
+          sessionStorage.removeItem(SESSION_KEY);
+        }
+      } catch (e) {}
+    }
+
+    // Generous 28px tap tolerance so toddler micro-drags still count as taps
+    function bindForgivingTap(el, onTap) {
+      let startX = 0, startY = 0, tracking = false;
+      el.addEventListener('pointerdown', (e) => {
+        if (e.isPrimary === false) return;
+        startX = e.clientX;
+        startY = e.clientY;
+        tracking = true;
+      });
+      el.addEventListener('pointerup', (e) => {
+        if (!tracking) return;
+        tracking = false;
+        const dist = Math.hypot(e.clientX - startX, e.clientY - startY);
+        if (dist <= 28) {
+          e.preventDefault();
+          onTap(e);
+        }
+      });
+      el.addEventListener('pointercancel', () => { tracking = false; });
+    }
+
+    function render() {
+      const isLocked = Array.isArray(lockedIds) && lockedIds.length > 0;
+      document.body.classList.toggle('locked-mode', isLocked);
+
+      const titleEl = document.getElementById('pageTitle');
+      const subEl = document.getElementById('pageSubtitle');
+      const grid = document.getElementById('gameGrid');
+      grid.innerHTML = '';
+
+      if (isLocked) {
+        titleEl.textContent = '🎉 今日专属 3 款小游戏';
+        subEl.textContent = '选一个开始玩吧！玩完点左上角“主页”可切回这里';
+
+        const activeGames = lockedIds
+          .map(id => GAMES.find(g => g.id === id))
+          .filter(Boolean);
+
+        activeGames.forEach(game => {
+          const card = document.createElement('a');
+          card.className = `card ${game.themeClass}`;
+          card.href = game.href;
+          card.innerHTML = `
+            <div class="thumb-wrap">${game.previewHtml}</div>
+            <h2 class="title">${game.title}</h2>
+            <p class="en-title">${game.enTitle}</p>
+            <span class="action-pill">▶️ 开始玩耍</span>
+          `;
+          // Instant pointerdown navigation in locked mode (zero scroll interference)
+          card.addEventListener('pointerdown', (e) => {
+            if (e.isPrimary === false) return;
+            e.preventDefault();
+            window.location.href = game.href;
+          }, { passive: false });
+          grid.appendChild(card);
+        });
+      } else {
+        titleEl.textContent = '🌟 宝宝英语小游戏乐园';
+        subEl.textContent = `先挑出今天想玩的 ${LOCK_LIMIT} 个小游戏，决定后就只玩这 ${LOCK_LIMIT} 个哦`;
+
+        GAMES.forEach(game => {
+          const idx = selectedIds.indexOf(game.id);
+          const isSelected = idx !== -1;
+
+          const card = document.createElement('div');
+          card.className = `card ${game.themeClass} ${isSelected ? 'selected' : ''}`;
+          card.innerHTML = `
+            <span class="pick-badge">${isSelected ? (idx + 1) : ''}</span>
+            <div class="thumb-wrap">${game.previewHtml}</div>
+            <h2 class="title">${game.title}</h2>
+            <p class="en-title">${game.enTitle}</p>
+            <span class="action-pill pick-pill">${isSelected ? '✓ 已选入今日游乐篮' : '＋ 点击加入'}</span>
+          `;
+
+          bindForgivingTap(card, () => toggleSelect(game.id));
+          grid.appendChild(card);
+        });
+
+        updateBasketBar();
+      }
+    }
+
+    function toggleSelect(id) {
+      const idx = selectedIds.indexOf(id);
+      if (idx !== -1) {
+        selectedIds.splice(idx, 1);
+      } else {
+        if (selectedIds.length >= LOCK_LIMIT) {
+          // Replace oldest pick so tapping always feels responsive
+          selectedIds.shift();
+        }
+        selectedIds.push(id);
+      }
+      render();
+    }
+
+    function updateBasketBar() {
+      for (let i = 0; i < 3; i++) {
+        const slot = document.getElementById(`slot${i}`);
+        if (i >= LOCK_LIMIT) {
+          slot.style.display = 'none';
+          continue;
+        }
+        slot.style.display = 'flex';
+        const game = GAMES.find(g => g.id === selectedIds[i]);
+        if (game) {
+          slot.classList.add('filled');
+          slot.textContent = game.icon;
+        } else {
+          slot.classList.remove('filled');
+          slot.textContent = String(i + 1);
+        }
+      }
+
+      const btn = document.getElementById('startLockedBtn');
+      const remaining = LOCK_LIMIT - selectedIds.length;
+      if (remaining <= 0) {
+        btn.disabled = false;
+        btn.classList.add('ready');
+        btn.textContent = `🚀 锁定这 ${LOCK_LIMIT} 个，出发！`;
+      } else {
+        btn.disabled = true;
+        btn.classList.remove('ready');
+        btn.textContent = `还差 ${remaining} 个`;
+      }
+    }
+
+    // Lock-in button
+    document.getElementById('startLockedBtn').addEventListener('pointerdown', (e) => {
+      if (e.isPrimary === false) return;
+      if (selectedIds.length < LOCK_LIMIT) return;
+      e.preventDefault();
+      lockedIds = [...selectedIds];
+      saveLockedIds(lockedIds);
+      render();
+    }, { passive: false });
+
+    // Parent 3-second hold-to-unlock logic
+    (() => {
+      const unlockBtn = document.getElementById('unlockBtn');
+      const progressEl = document.getElementById('unlockProgress');
+      const HOLD_MS = 3000;
+      let startTime = 0;
+      let rafId = null;
+
+      function cancelHold() {
+        if (rafId) cancelAnimationFrame(rafId);
+        rafId = null;
+        progressEl.style.width = '0%';
+      }
+
+      function tick() {
+        const elapsed = Date.now() - startTime;
+        const pct = Math.min(100, (elapsed / HOLD_MS) * 100);
+        progressEl.style.width = pct + '%';
+        if (elapsed >= HOLD_MS) {
+          cancelHold();
+          lockedIds = null;
+          selectedIds = [];
+          saveLockedIds(null);
+          render();
+          return;
+        }
+        rafId = requestAnimationFrame(tick);
+      }
+
+      unlockBtn.addEventListener('pointerdown', (e) => {
+        if (e.isPrimary === false) return;
+        e.preventDefault();
+        startTime = Date.now();
+        rafId = requestAnimationFrame(tick);
+      }, { passive: false });
+
+      ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => {
+        unlockBtn.addEventListener(ev, cancelHold);
+      });
+    })();
+
+    // Prevent bounce-scrolling while in locked mode
+    document.addEventListener('touchmove', (e) => {
+      if (document.body.classList.contains('locked-mode')) {
+        e.preventDefault();
+      }
+    }, { passive: false });
+
+    render();
+  </script>
 </body>
 </html>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <!-- Mast -->
+  <line x1="120" y1="36" x2="120" y2="152" stroke="#7950F2" stroke-width="7" stroke-linecap="round"/>
+  <line x1="120" y1="36" x2="120" y2="152" stroke="#4A2C1D" stroke-width="6" stroke-linecap="round"/>
+  <!-- Top yellow flag -->
+  <path d="M120 38 L92 48 L120 58 Z" fill="#FFD43B" stroke="#4A2C1D" stroke-width="4.5" stroke-linejoin="round"/>
+  <!-- Left striped sail -->
+  <path d="M114 54 L46 138 H114 Z" fill="#FF6B6B" stroke="#4A2C1D" stroke-width="5.5" stroke-linejoin="round"/>
+  <path d="M84 91 L114 91 L114 110 L69 110 Z" fill="#339AF0" stroke="#4A2C1D" stroke-width="3.5"/>
+  <!-- Right striped sail -->
+  <path d="M126 62 L188 138 H126 Z" fill="#339AF0" stroke="#4A2C1D" stroke-width="5.5" stroke-linejoin="round"/>
+  <path d="M126 94 L152 94 L167 112 L126 112 Z" fill="#FF6B6B" stroke="#4A2C1D" stroke-width="3.5"/>
+  <!-- Cabin -->
+  <path d="M84 148 L92 134 H146 L154 148 Z" fill="#FFFFFF" stroke="#4A2C1D" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Wooden hull -->
+  <path d="M36 148 H204 L182 188 H58 Z" fill="#E69F4E" stroke="#4A2C1D" stroke-width="6" stroke-linejoin="round"/>
+  <!-- Cute smiling hull face -->
+  <circle cx="146" cy="166" r="4" fill="#4A2C1D"/>
+  <circle cx="170" cy="166" r="4" fill="#4A2C1D"/>
+  <path d="M153 170 Q158 176 163 170" fill="none" stroke="#4A2C1D" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Gentle blue waves -->
+  <path d="M22 190 Q46 174 70 190 T118 190 T166 190 T216 190 L216 208 H22 Z" fill="#74C0FC" stroke="#339AF0" stroke-width="4.5" stroke-linejoin="round"/>
+</svg>

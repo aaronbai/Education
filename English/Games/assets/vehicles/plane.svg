@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <!-- Puffy white cloud -->
+  <path d="M156 176 H206 A16 16 0 0 0 206 144 A22 22 0 0 0 166 138 A18 18 0 0 0 156 176 Z" fill="#FFFFFF" stroke="#74C0FC" stroke-width="4.5" stroke-linejoin="round"/>
+  <g transform="rotate(-10 120 120)">
+    <!-- Back wing -->
+    <path d="M84 96 L48 64 Q36 56 48 48 L96 76 Z" fill="#339AF0" stroke="#4A2C1D" stroke-width="5.5" stroke-linejoin="round"/>
+    <!-- Tail fin -->
+    <path d="M168 92 L198 48 Q210 42 210 58 L196 104 Z" fill="#4DABF7" stroke="#4A2C1D" stroke-width="5.5" stroke-linejoin="round"/>
+    <path d="M188 106 L216 96 Q222 104 210 116 L184 122 Z" fill="#339AF0" stroke="#4A2C1D" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Chubby fuselage -->
+    <path d="M26 118 C26 84 74 74 132 78 C176 82 204 96 204 114 C204 134 172 150 124 152 C68 154 26 144 26 118 Z" fill="#74C0FC" stroke="#4A2C1D" stroke-width="6" stroke-linejoin="round"/>
+    <!-- Sunny yellow nose & stripe -->
+    <path d="M28 118 C28 104 42 94 58 92 L58 144 C40 140 28 130 28 118 Z" fill="#FFD43B" stroke="#4A2C1D" stroke-width="5"/>
+    <path d="M56 126 Q128 134 196 118" fill="none" stroke="#FFD43B" stroke-width="10" stroke-linecap="round"/>
+    <!-- Cockpit window with cute eyes -->
+    <path d="M62 88 Q88 86 98 102 L94 116 Q72 118 60 110 Z" fill="#E7F5FF" stroke="#4A2C1D" stroke-width="4.5" stroke-linejoin="round"/>
+    <circle cx="72" cy="103" r="4.5" fill="#4A2C1D"/>
+    <circle cx="86" cy="104" r="4.5" fill="#4A2C1D"/>
+    <circle cx="71" cy="101.5" r="1.5" fill="#FFFFFF"/>
+    <circle cx="85" cy="102.5" r="1.5" fill="#FFFFFF"/>
+    <!-- Round cabin windows -->
+    <circle cx="116" cy="106" r="9" fill="#E7F5FF" stroke="#4A2C1D" stroke-width="4.5"/>
+    <circle cx="142" cy="106" r="9" fill="#E7F5FF" stroke="#4A2C1D" stroke-width="4.5"/>
+    <circle cx="168" cy="106" r="8" fill="#E7F5FF" stroke="#4A2C1D" stroke-width="4.5"/>
+    <!-- Front outstretched wing -->
+    <path d="M102 128 L146 178 Q158 188 172 178 Q180 168 166 154 L134 124 Z" fill="#4DABF7" stroke="#4A2C1D" stroke-width="5.5" stroke-linejoin="round"/>
+    <!-- Highlight on body -->
+    <path d="M84 86 Q128 84 162 90" stroke="#D0EBFF" stroke-width="5" stroke-linecap="round"/>
+  </g>
+</svg>

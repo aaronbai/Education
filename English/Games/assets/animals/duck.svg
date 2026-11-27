@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <!-- Blue water ripple -->
+  <ellipse cx="120" cy="196" rx="84" ry="16" fill="#A5D8FF" stroke="#339AF0" stroke-width="4"/>
+  <!-- Chubby yellow duck body -->
+  <path d="M52 142 C48 184 90 198 134 196 C178 194 202 164 198 134 C186 144 166 142 156 132 C140 120 110 124 88 132 C72 136 58 128 52 142 Z" fill="#FFD43B" stroke="#4A2C1D" stroke-width="6" stroke-linejoin="round"/>
+  <!-- Cute wing -->
+  <path d="M114 146 C138 140 162 152 158 172 C142 182 114 176 106 162 Z" fill="#FCC419" stroke="#4A2C1D" stroke-width="4.5" stroke-linejoin="round"/>
+  <!-- Round yellow duck head -->
+  <circle cx="94" cy="96" r="44" fill="#FFD43B" stroke="#4A2C1D" stroke-width="6"/>
+  <!-- Little head tuft -->
+  <path d="M86 52 Q92 36 102 48 Q110 38 108 54" fill="#FFD43B" stroke="#4A2C1D" stroke-width="4.5" stroke-linecap="round"/>
+  <!-- Big orange duck bill -->
+  <path d="M52 96 C26 98 22 114 40 120 C52 124 68 120 72 110 C68 100 60 96 52 96 Z" fill="#FF922B" stroke="#4A2C1D" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Eye & rosy cheek -->
+  <circle cx="80" cy="88" r="6.5" fill="#4A2C1D"/>
+  <circle cx="78" cy="86" r="2.2" fill="#FFFFFF"/>
+  <ellipse cx="92" cy="104" rx="7" ry="4" fill="#FF8787" opacity="0.7"/>
+</svg>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>模板 09：👾 喂小怪兽（渐进 2→3→4 选 1）</title>
+  <style>
+    html, body { position: fixed; inset: 0; margin: 0; height: 100dvh; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; font-family: system-ui, sans-serif; background: #F5F3FF; display: flex; flex-direction: column; align-items: center; padding: 16px; gap: 14px; }
+    .top { width: min(92vw, 600px); background: #FFF; border: 4px solid #DDD6FE; border-radius: 26px; padding: 14px; display: flex; align-items: center; justify-content: space-between; }
+    .grid { width: min(92vw, 600px); flex: 1; display: grid; gap: 14px; }
+    .card { border-radius: 26px; background: #FFF; border: 4px solid #C4B5FD; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+    .card img { width: 120px; height: 120px; object-fit: contain; pointer-events: none; }
+  </style>
+</head>
+<body>
+  <div class="top">
+    <div style="font-size:3rem;">👾 <span id="msg" style="font-size:1rem;font-weight:700;color:#5B21B6;">听声音喂给小怪兽</span></div>
+    <button id="replay" style="border:none;border-radius:999px;background:#8B5CF6;color:#FFF;padding:10px 18px;font-weight:700;">🔊 再听一遍</button>
+  </div>
+  <div class="grid" id="grid"></div>
+  <script>
+    document.addEventListener('touchmove', e => e.preventDefault(), { passive: false });
+    const ITEMS = [
+      { id: 'bus', en: 'Bus', img: '../Games/assets/vehicles/bus.svg' },
+      { id: 'firetruck', en: 'Fire truck', img: '../Games/assets/vehicles/firetruck.svg' },
+      { id: 'plane', en: 'Plane', img: '../Games/assets/vehicles/plane.svg' },
+      { id: 'train', en: 'Train', img: '../Games/assets/vehicles/train.svg' }
+    ];
+    let score = 0, target = ITEMS[0];
+    function speak(t) { if ('speechSynthesis' in window) { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'en-US'; u.rate = 0.8; u.pitch = 1.15; speechSynthesis.speak(u); } }
+    function nextQ() {
+      target = ITEMS[Math.floor(Math.random() * ITEMS.length)];
+      const n = score < 2 ? 2 : (score < 4 ? 3 : 4);
+      const others = ITEMS.filter(i => i.id !== target.id).sort(() => Math.random() - 0.5).slice(0, n - 1);
+      const choices = [target, ...others].sort(() => Math.random() - 0.5);
+      const g = document.getElementById('grid'); g.innerHTML = '';
+      g.style.gridTemplateColumns = n === 3 ? 'repeat(3,1fr)' : 'repeat(2,1fr)';
+      choices.forEach(it => {
+        const b = document.createElement('button'); b.className = 'card';
+        b.innerHTML = `<img src="${it.img}"/>`;
+        b.addEventListener('pointerdown', e => {
+          e.preventDefault();
+          if (it.id === target.id) {
+            score++; document.getElementById('msg').textContent = `😋 啊呜！好吃的 ${it.en}！`;
+            speak(`Yummy! ${it.en}!`); setTimeout(nextQ, 900);
+          } else { speak(it.en); }
+        }, { passive: false });
+        g.appendChild(b);
+      });
+      speak(`I want the ${target.en}!`);
+    }
+    document.getElementById('replay').addEventListener('pointerdown', e => { e.preventDefault(); speak(`I want the ${target.en}!`); }, { passive: false });
+    nextQ();
+  </script>
+</body>
+</html>

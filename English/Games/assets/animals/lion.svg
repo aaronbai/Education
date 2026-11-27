@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <ellipse cx="120" cy="208" rx="72" ry="11" fill="#E2E8F0" opacity="0.7"/>
+  <!-- Big fluffy orange mane petals -->
+  <g fill="#FF922B" stroke="#4A2C1D" stroke-width="5.5">
+    <circle cx="120" cy="52" r="24"/><circle cx="160" cy="64" r="24"/>
+    <circle cx="182" cy="100" r="24"/><circle cx="174" cy="140" r="24"/>
+    <circle cx="144" cy="166" r="24"/><circle cx="96" cy="166" r="24"/>
+    <circle cx="66" cy="140" r="24"/><circle cx="58" cy="100" r="24"/>
+    <circle cx="80" cy="64" r="24"/>
+  </g>
+  <!-- Cute lion body & paws -->
+  <ellipse cx="120" cy="176" rx="44" ry="30" fill="#FFD43B" stroke="#4A2C1D" stroke-width="5.5"/>
+  <circle cx="94" cy="196" r="14" fill="#FFE066" stroke="#4A2C1D" stroke-width="5"/>
+  <circle cx="146" cy="196" r="14" fill="#FFE066" stroke="#4A2C1D" stroke-width="5"/>
+  <!-- Ears -->
+  <circle cx="78" cy="70" r="14" fill="#FFD43B" stroke="#4A2C1D" stroke-width="5"/>
+  <circle cx="162" cy="70" r="14" fill="#FFD43B" stroke="#4A2C1D" stroke-width="5"/>
+  <!-- Round golden face -->
+  <circle cx="120" cy="112" r="48" fill="#FFD43B" stroke="#4A2C1D" stroke-width="5.5"/>
+  <!-- Smiling eyes & cheeks -->
+  <circle cx="102" cy="104" r="6" fill="#4A2C1D"/>
+  <circle cx="138" cy="104" r="6" fill="#4A2C1D"/>
+  <circle cx="100" cy="102" r="2" fill="#FFFFFF"/>
+  <circle cx="136" cy="102" r="2" fill="#FFFFFF"/>
+  <ellipse cx="88" cy="118" rx="8" ry="4.5" fill="#FF8787" opacity="0.65"/>
+  <ellipse cx="152" cy="118" rx="8" ry="4.5" fill="#FF8787" opacity="0.65"/>
+  <!-- Cute triangle nose & mouth -->
+  <path d="M112 114 H128 L120 123 Z" fill="#4A2C1D" stroke="#4A2C1D" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M120 123 V131 M108 130 Q114 137 120 131 Q126 137 132 130" fill="none" stroke="#4A2C1D" stroke-width="4" stroke-linecap="round"/>
+</svg>

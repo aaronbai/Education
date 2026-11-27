@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>模板 10：🌿 草丛捉迷藏</title>
+  <style>
+    html, body { position: fixed; inset: 0; margin: 0; height: 100dvh; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; font-family: system-ui, sans-serif; background: #ECFDF5; display: flex; flex-direction: column; align-items: center; padding: 16px; gap: 14px; }
+    .grid { width: min(92vw, 620px); flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; align-items: center; }
+    .bush { height: 170px; border-radius: 28px; background: #FFF; border: 4px solid #6EE7B7; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 3.5rem; cursor: pointer; }
+    .bush img { width: 104px; height: 104px; object-fit: contain; pointer-events: none; }
+  </style>
+</head>
+<body>
+  <button id="replay" style="border:none;border-radius:999px;background:#10B981;color:#FFF;padding:10px 22px;font-weight:700;">🔊 谁藏起来了？再听一遍</button>
+  <div class="grid" id="grid"></div>
+  <script>
+    document.addEventListener('touchmove', e => e.preventDefault(), { passive: false });
+    const ITEMS = [
+      { id: 'bus', en: 'Bus', phrase: 'Bus! Honk honk!', img: '../Games/assets/vehicles/bus.svg' },
+      { id: 'firetruck', en: 'Fire truck', phrase: 'Fire truck! Wee-ooo!', img: '../Games/assets/vehicles/firetruck.svg' },
+      { id: 'plane', en: 'Plane', phrase: 'Plane! Whoosh!', img: '../Games/assets/vehicles/plane.svg' }
+    ];
+    let target = ITEMS[0];
+    function speak(t) { if ('speechSynthesis' in window) { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'en-US'; u.rate = 0.8; u.pitch = 1.15; speechSynthesis.speak(u); } }
+    function nextQ() {
+      target = ITEMS[Math.floor(Math.random() * ITEMS.length)];
+      const tIdx = Math.floor(Math.random() * 3);
+      const g = document.getElementById('grid'); g.innerHTML = '';
+      for (let i = 0; i < 3; i++) {
+        const b = document.createElement('button'); b.className = 'bush'; b.textContent = '🌿';
+        b.addEventListener('pointerdown', e => {
+          e.preventDefault();
+          if (i === tIdx) { b.innerHTML = `<img src="${target.img}"/>`; speak(target.phrase); setTimeout(nextQ, 1000); }
+          else { b.textContent = '🦋'; }
+        }, { passive: false });
+        g.appendChild(b);
+      }
+      speak(`Where is the ${target.en}?`);
+    }
+    document.getElementById('replay').addEventListener('pointerdown', e => { e.preventDefault(); speak(`Where is the ${target.en}?`); }, { passive: false });
+    nextQ();
+  </script>
+</body>
+</html>

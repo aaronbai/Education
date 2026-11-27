@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <ellipse cx="120" cy="204" rx="88" ry="11" fill="#E2E8F0" opacity="0.7"/>
+  <!-- Wheels -->
+  <g stroke="#4A2C1D" stroke-width="7" fill="none">
+    <circle cx="64" cy="162" r="36" fill="#FFFFFF"/>
+    <circle cx="176" cy="162" r="36" fill="#FFFFFF"/>
+  </g>
+  <!-- Spokes -->
+  <g stroke="#94A3B8" stroke-width="3">
+    <line x1="64" y1="128" x2="64" y2="196"/><line x1="30" y1="162" x2="98" y2="162"/>
+    <line x1="40" y1="138" x2="88" y2="186"/><line x1="88" y1="138" x2="40" y2="186"/>
+    <line x1="176" y1="128" x2="176" y2="196"/><line x1="142" y1="162" x2="210" y2="162"/>
+    <line x1="152" y1="138" x2="200" y2="186"/><line x1="200" y1="138" x2="152" y2="186"/>
+  </g>
+  <!-- Yellow fenders -->
+  <path d="M32 146 A38 38 0 0 1 94 140" fill="none" stroke="#FFD43B" stroke-width="9" stroke-linecap="round"/>
+  <path d="M146 140 A38 38 0 0 1 206 146" fill="none" stroke="#FFD43B" stroke-width="9" stroke-linecap="round"/>
+  <!-- Mint-green frame -->
+  <path d="M64 162 L110 162 L154 102 L94 102 Z" fill="none" stroke="#38D9A9" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M64 162 L110 162 L154 102 L94 102 Z" fill="none" stroke="#4A2C1D" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Fork & handlebars -->
+  <line x1="176" y1="162" x2="150" y2="80" stroke="#38D9A9" stroke-width="10" stroke-linecap="round"/>
+  <line x1="176" y1="162" x2="150" y2="80" stroke="#4A2C1D" stroke-width="4" stroke-linecap="round"/>
+  <path d="M150 80 H130" stroke="#4A2C1D" stroke-width="8" stroke-linecap="round"/>
+  <!-- Cute shiny bell -->
+  <path d="M138 74 A8 8 0 0 1 154 74 Z" fill="#FFD43B" stroke="#4A2C1D" stroke-width="3.5"/>
+  <!-- Woven front basket -->
+  <path d="M162 84 H206 L198 122 H170 Z" fill="#F4A261" stroke="#4A2C1D" stroke-width="5" stroke-linejoin="round"/>
+  <line x1="168" y1="98" x2="202" y2="98" stroke="#4A2C1D" stroke-width="3.5"/>
+  <line x1="170" y1="110" x2="200" y2="110" stroke="#4A2C1D" stroke-width="3.5"/>
+  <!-- Red seat -->
+  <line x1="110" y1="162" x2="92" y2="92" stroke="#4A2C1D" stroke-width="6" stroke-linecap="round"/>
+  <path d="M74 90 Q94 82 110 92 Q108 102 84 100 Z" fill="#FF4D4F" stroke="#4A2C1D" stroke-width="4.5"/>
+  <!-- Pedal hub -->
+  <circle cx="110" cy="162" r="10" fill="#FFD43B" stroke="#4A2C1D" stroke-width="4.5"/>
+</svg>

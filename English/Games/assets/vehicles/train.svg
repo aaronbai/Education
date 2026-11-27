@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <ellipse cx="122" cy="204" rx="88" ry="11" fill="#E2E8F0" opacity="0.7"/>
+  <!-- Cute puffy white steam clouds -->
+  <circle cx="86" cy="54" r="18" fill="#FFFFFF" stroke="#94A3B8" stroke-width="4.5"/>
+  <circle cx="108" cy="46" r="22" fill="#FFFFFF" stroke="#94A3B8" stroke-width="4.5"/>
+  <circle cx="132" cy="54" r="15" fill="#FFFFFF" stroke="#94A3B8" stroke-width="4.5"/>
+  <circle cx="106" cy="52" r="18" fill="#FFFFFF"/>
+  <!-- Tall black smokestack chimney -->
+  <path d="M62 74 H92 L86 112 H68 Z" fill="#3D2B1F" stroke="#4A2C1D" stroke-width="5.5" stroke-linejoin="round"/>
+  <rect x="58" y="68" width="38" height="10" rx="5" fill="#5C4033" stroke="#4A2C1D" stroke-width="4.5"/>
+  <!-- Golden bell -->
+  <path d="M114 96 A12 12 0 0 1 138 96 Z" fill="#FFD43B" stroke="#4A2C1D" stroke-width="4.5"/>
+  <!-- Cab (rear) -->
+  <rect x="142" y="76" width="66" height="96" rx="10" fill="#2F9E44" stroke="#4A2C1D" stroke-width="6"/>
+  <!-- Cab roof -->
+  <rect x="134" y="68" width="82" height="14" rx="7" fill="#2B8A3E" stroke="#4A2C1D" stroke-width="5"/>
+  <!-- Cab window -->
+  <rect x="156" y="92" width="38" height="34" rx="8" fill="#A5D8FF" stroke="#4A2C1D" stroke-width="5"/>
+  <!-- Green boiler body -->
+  <rect x="46" y="106" width="102" height="66" rx="18" fill="#40C057" stroke="#4A2C1D" stroke-width="6"/>
+  <!-- Boiler front face -->
+  <circle cx="58" cy="138" r="22" fill="#69DB7C" stroke="#4A2C1D" stroke-width="5"/>
+  <circle cx="52" cy="134" r="3.5" fill="#4A2C1D"/>
+  <circle cx="66" cy="134" r="3.5" fill="#4A2C1D"/>
+  <path d="M53 144 Q59 150 65 144" fill="none" stroke="#4A2C1D" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Bright yellow front cowcatcher -->
+  <path d="M46 154 L20 184 H56 V154 Z" fill="#FFD43B" stroke="#4A2C1D" stroke-width="5.5" stroke-linejoin="round"/>
+  <line x1="36" y1="168" x2="48" y2="184" stroke="#4A2C1D" stroke-width="4"/>
+  <!-- Base chassis -->
+  <rect x="52" y="166" width="160" height="14" rx="6" fill="#2B8A3E" stroke="#4A2C1D" stroke-width="5"/>
+  <!-- Red wheels -->
+  <circle cx="80" cy="184" r="18" fill="#FA5252" stroke="#4A2C1D" stroke-width="5"/>
+  <circle cx="80" cy="184" r="7" fill="#FFD43B" stroke="#4A2C1D" stroke-width="3.5"/>
+  <circle cx="126" cy="184" r="18" fill="#FA5252" stroke="#4A2C1D" stroke-width="5"/>
+  <circle cx="126" cy="184" r="7" fill="#FFD43B" stroke="#4A2C1D" stroke-width="3.5"/>
+  <circle cx="180" cy="180" r="24" fill="#FA5252" stroke="#4A2C1D" stroke-width="5"/>
+  <circle cx="180" cy="180" r="10" fill="#FFD43B" stroke="#4A2C1D" stroke-width="4"/>
+  <!-- Connecting rod -->
+  <line x1="80" y1="184" x2="180" y2="180" stroke="#FFE066" stroke-width="6" stroke-linecap="round"/>
+</svg>

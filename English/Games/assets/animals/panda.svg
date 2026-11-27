@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <ellipse cx="120" cy="206" rx="74" ry="11" fill="#E2E8F0" opacity="0.7"/>
+  <!-- Cute green bamboo stalk -->
+  <rect x="176" y="64" width="12" height="128" rx="6" fill="#40C057" stroke="#2B8A3E" stroke-width="4"/>
+  <ellipse cx="198" cy="84" rx="16" ry="7" transform="rotate(-25 198 84)" fill="#51CF66" stroke="#2B8A3E" stroke-width="3.5"/>
+  <ellipse cx="164" cy="100" rx="14" ry="6" transform="rotate(25 164 100)" fill="#51CF66" stroke="#2B8A3E" stroke-width="3.5"/>
+  <!-- Round black ears -->
+  <circle cx="72" cy="64" r="22" fill="#2B2D42" stroke="#1E1E24" stroke-width="5"/>
+  <circle cx="168" cy="64" r="22" fill="#2B2D42" stroke="#1E1E24" stroke-width="5"/>
+  <!-- Chubby panda body -->
+  <ellipse cx="120" cy="166" rx="50" ry="38" fill="#FFFFFF" stroke="#2B2D42" stroke-width="6"/>
+  <!-- Black arms & legs -->
+  <ellipse cx="72" cy="156" rx="18" ry="26" transform="rotate(24 72 156)" fill="#2B2D42"/>
+  <ellipse cx="166" cy="154" rx="18" ry="26" transform="rotate(-24 166 154)" fill="#2B2D42"/>
+  <circle cx="92" cy="196" r="18" fill="#2B2D42"/>
+  <circle cx="148" cy="196" r="18" fill="#2B2D42"/>
+  <!-- Big white round head -->
+  <circle cx="120" cy="104" r="54" fill="#FFFFFF" stroke="#2B2D42" stroke-width="6"/>
+  <!-- Classic black eye patches -->
+  <ellipse cx="96" cy="100" rx="16" ry="20" transform="rotate(14 96 100)" fill="#2B2D42"/>
+  <ellipse cx="144" cy="100" rx="16" ry="20" transform="rotate(-14 144 100)" fill="#2B2D42"/>
+  <circle cx="98" cy="96" r="5.5" fill="#FFFFFF"/>
+  <circle cx="142" cy="96" r="5.5" fill="#FFFFFF"/>
+  <circle cx="99" cy="96" r="2.5" fill="#2B2D42"/>
+  <circle cx="141" cy="96" r="2.5" fill="#2B2D42"/>
+  <!-- Rosy cheeks & nose -->
+  <ellipse cx="80" cy="116" rx="7" ry="4" fill="#FFA8A8" opacity="0.75"/>
+  <ellipse cx="160" cy="116" rx="7" ry="4" fill="#FFA8A8" opacity="0.75"/>
+  <ellipse cx="120" cy="114" rx="9" ry="6" fill="#2B2D42"/>
+  <path d="M110 124 Q120 132 130 124" fill="none" stroke="#2B2D42" stroke-width="4" stroke-linecap="round"/>
+</svg>

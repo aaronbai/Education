@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>模板 01：🎨 魔法擦一擦（刮刮乐）</title>
+  <style>
+    html, body { position: fixed; inset: 0; margin: 0; height: 100dvh; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; font-family: system-ui, sans-serif; background: #FDF2F8; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; }
+    .box { position: relative; width: min(86vw, 380px); height: min(86vw, 380px); border-radius: 32px; background: #FFF; border: 6px solid #F9A8D4; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 12px 24px rgba(0,0,0,0.08); }
+    .box img { width: 62%; height: 62%; object-fit: contain; pointer-events: none; }
+    .word { font-size: 2rem; font-weight: 800; color: #1E293B; margin-top: 6px; }
+    canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }
+    button { border: none; border-radius: 999px; background: #EC4899; color: #FFF; font-size: 1rem; font-weight: 700; padding: 10px 24px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div id="tip" style="font-weight:700;color:#BE185D;">🎨 手指在云朵上擦一擦，看看是谁！</div>
+  <div class="box" id="box">
+    <img id="img" src="../Games/assets/animals/lion.svg" alt="Lion" />
+    <div id="word" class="word">Lion</div>
+    <canvas id="cv"></canvas>
+  </div>
+  <button id="nextBtn">➡️ 换一张</button>
+  <script>
+    document.addEventListener('touchmove', e => e.preventDefault(), { passive: false });
+    const ITEMS = [
+      { en: 'Lion', phrase: 'Lion! Roar!', img: '../Games/assets/animals/lion.svg' },
+      { en: 'Penguin', phrase: 'Penguin! Waddle waddle!', img: '../Games/assets/animals/penguin.svg' },
+      { en: 'Bird', phrase: 'Bird! Tweet tweet!', img: '../Games/assets/animals/bird.svg' }
+    ];
+    let idx = 0, drawing = false, revealed = false, strokes = 0;
+    const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+    function speak(t) { if ('speechSynthesis' in window) { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'en-US'; u.rate = 0.8; u.pitch = 1.15; speechSynthesis.speak(u); } }
+    function reset() {
+      const it = ITEMS[idx % ITEMS.length];
+      document.getElementById('img').src = it.img;
+      document.getElementById('word').textContent = it.en;
+      document.getElementById('tip').textContent = '🎨 手指在云朵上擦一擦，看看是谁！';
+      revealed = false; strokes = 0;
+      const box = document.getElementById('box');
+      cv.width = box.clientWidth; cv.height = box.clientHeight;
+      cv.style.transition = 'none'; cv.style.opacity = '1';
+      ctx.globalCompositeOperation = 'source-over';
+      const g = ctx.createLinearGradient(0, 0, cv.width, cv.height);
+      g.addColorStop(0, '#FBCFE8'); g.addColorStop(0.5, '#BAE6FD'); g.addColorStop(1, '#FEF08A');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, cv.width, cv.height);
+    }
+    function rub(e) {
+      if (revealed) return;
+      const r = cv.getBoundingClientRect();
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.beginPath(); ctx.arc(e.clientX - r.left, e.clientY - r.top, 40, 0, Math.PI * 2); ctx.fill();
+      if (++strokes % 6 === 0) {
+        const d = ctx.getImageData(0, 0, cv.width, cv.height).data;
+        let c = 0, t = 0; for (let i = 3; i < d.length; i += 64) { t++; if (d[i] < 40) c++; }
+        if (c / t > 0.36) {
+          revealed = true; cv.style.transition = 'opacity 0.4s'; cv.style.opacity = '0';
+          const it = ITEMS[idx % ITEMS.length];
+          document.getElementById('tip').textContent = `🎉 原来是 ${it.en}！`;
+          speak(it.phrase);
+        }
+      }
+    }
+    cv.addEventListener('pointerdown', e => { e.preventDefault(); drawing = true; rub(e); }, { passive: false });
+    cv.addEventListener('pointermove', e => { if (drawing) { e.preventDefault(); rub(e); } }, { passive: false });
+    ['pointerup', 'pointercancel'].forEach(ev => cv.addEventListener(ev, () => drawing = false));
+    document.getElementById('nextBtn').addEventListener('pointerdown', e => { e.preventDefault(); idx++; reset(); }, { passive: false });
+    reset();
+  </script>
+</body>
+</html>

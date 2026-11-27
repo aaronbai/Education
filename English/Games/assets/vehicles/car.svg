@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <ellipse cx="120" cy="202" rx="84" ry="12" fill="#E2E8F0" opacity="0.7"/>
+  <!-- Bubble roof -->
+  <path d="M58 122 C66 72 104 62 142 66 C174 70 192 92 198 122 Z" fill="#FF8787" stroke="#4A2C1D" stroke-width="6" stroke-linejoin="round"/>
+  <!-- Rounded windows -->
+  <path d="M74 118 C80 86 104 78 124 80 V118 Z" fill="#A5D8FF" stroke="#4A2C1D" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M134 80 C160 82 178 96 184 118 H134 Z" fill="#A5D8FF" stroke="#4A2C1D" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M88 94 L98 106 M146 92 L156 104" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+  <!-- Car lower body -->
+  <rect x="24" y="118" width="192" height="60" rx="28" fill="#FF6B6B" stroke="#4A2C1D" stroke-width="6"/>
+  <!-- Highlight -->
+  <path d="M50 130 H188" stroke="#FFA8A8" stroke-width="6" stroke-linecap="round"/>
+  <!-- Cheerful headlights & smile -->
+  <circle cx="44" cy="146" r="11" fill="#FFF3BF" stroke="#4A2C1D" stroke-width="4.5"/>
+  <circle cx="44" cy="146" r="4" fill="#4A2C1D"/>
+  <path d="M62 152 Q72 162 84 152" fill="none" stroke="#4A2C1D" stroke-width="4.5" stroke-linecap="round"/>
+  <!-- Door handle -->
+  <rect x="132" y="136" width="16" height="6" rx="3" fill="#4A2C1D"/>
+  <!-- Wheels -->
+  <circle cx="72" cy="178" r="25" fill="#3D2B1F" stroke="#4A2C1D" stroke-width="5.5"/>
+  <circle cx="72" cy="178" r="12" fill="#E9ECEF" stroke="#4A2C1D" stroke-width="4"/>
+  <circle cx="168" cy="178" r="25" fill="#3D2B1F" stroke="#4A2C1D" stroke-width="5.5"/>
+  <circle cx="168" cy="178" r="12" fill="#E9ECEF" stroke="#4A2C1D" stroke-width="4"/>
+</svg>

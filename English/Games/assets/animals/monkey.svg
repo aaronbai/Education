@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <ellipse cx="120" cy="206" rx="72" ry="11" fill="#E2E8F0" opacity="0.7"/>
+  <!-- Curled monkey tail -->
+  <path d="M164 176 C198 176 212 146 196 128 C184 116 170 128 178 138" fill="none" stroke="#8D5524" stroke-width="11" stroke-linecap="round"/>
+  <path d="M164 176 C198 176 212 146 196 128 C184 116 170 128 178 138" fill="none" stroke="#4A2C1D" stroke-width="4" stroke-linecap="round"/>
+  <!-- Big round monkey ears -->
+  <circle cx="58" cy="100" r="22" fill="#A06235" stroke="#4A2C1D" stroke-width="5.5"/>
+  <circle cx="58" cy="100" r="12" fill="#FFE0BD"/>
+  <circle cx="182" cy="100" r="22" fill="#A06235" stroke="#4A2C1D" stroke-width="5.5"/>
+  <circle cx="182" cy="100" r="12" fill="#FFE0BD"/>
+  <!-- Body & belly -->
+  <ellipse cx="120" cy="168" rx="44" ry="34" fill="#A06235" stroke="#4A2C1D" stroke-width="5.5"/>
+  <ellipse cx="120" cy="172" rx="26" ry="22" fill="#FFE0BD"/>
+  <!-- Feet -->
+  <ellipse cx="92" cy="196" rx="16" ry="11" fill="#A06235" stroke="#4A2C1D" stroke-width="4.5"/>
+  <ellipse cx="148" cy="196" rx="16" ry="11" fill="#A06235" stroke="#4A2C1D" stroke-width="4.5"/>
+  <!-- Round brown head -->
+  <circle cx="120" cy="100" r="50" fill="#A06235" stroke="#4A2C1D" stroke-width="6"/>
+  <!-- Heart-shaped cream face -->
+  <path d="M120 72 C102 64 82 78 86 102 C78 118 92 142 120 142 C148 142 162 118 154 102 C158 78 138 64 120 72 Z" fill="#FFE0BD"/>
+  <!-- Eyes, cheeks & big grin -->
+  <circle cx="102" cy="96" r="6" fill="#4A2C1D"/>
+  <circle cx="138" cy="96" r="6" fill="#4A2C1D"/>
+  <circle cx="100" cy="94" r="2" fill="#FFFFFF"/>
+  <circle cx="136" cy="94" r="2" fill="#FFFFFF"/>
+  <ellipse cx="88" cy="112" rx="7" ry="4" fill="#FF8787" opacity="0.65"/>
+  <ellipse cx="152" cy="112" rx="7" ry="4" fill="#FF8787" opacity="0.65"/>
+  <path d="M104 118 Q120 132 136 118" fill="none" stroke="#4A2C1D" stroke-width="4.5" stroke-linecap="round"/>
+</svg>

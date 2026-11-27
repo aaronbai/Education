@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <!-- Flying sky-blue bird with wide spread wings (completely distinct from Penguin!) -->
+  <path d="M168 62 H208 A12 12 0 0 0 208 38 A16 16 0 0 0 176 36 A13 13 0 0 0 168 62 Z" fill="#FFFFFF" stroke="#90CAF9" stroke-width="3.5"/>
+  <!-- Musical note -->
+  <text x="34" y="70" font-size="28" fill="#FF922B">🎵</text>
+  <!-- Spread back wing -->
+  <path d="M116 96 C92 48 50 42 40 66 C56 76 74 96 96 112 Z" fill="#339AF0" stroke="#4A2C1D" stroke-width="5.5" stroke-linejoin="round"/>
+  <!-- Cute tail feathers -->
+  <path d="M164 134 L212 114 L204 136 L216 150 L162 150 Z" fill="#228BE6" stroke="#4A2C1D" stroke-width="5.5" stroke-linejoin="round"/>
+  <!-- Round flying sky-blue body -->
+  <ellipse cx="122" cy="128" rx="54" ry="44" fill="#4DABF7" stroke="#4A2C1D" stroke-width="6"/>
+  <!-- Yellow belly patch -->
+  <path d="M84 146 Q120 176 156 146 Q122 156 84 146 Z" fill="#FFE066"/>
+  <!-- Front outstretched flapping wing -->
+  <path d="M114 116 C140 78 192 66 206 94 C188 112 162 132 126 136 Z" fill="#74C0FC" stroke="#4A2C1D" stroke-width="5.5" stroke-linejoin="round"/>
+  <!-- Cute tuft on head -->
+  <path d="M98 84 Q102 64 114 78 Q122 66 124 84" fill="#4DABF7" stroke="#4A2C1D" stroke-width="4.5" stroke-linecap="round"/>
+  <!-- Bright yellow beak pointing left -->
+  <path d="M72 114 L42 124 L74 134 Z" fill="#FFD43B" stroke="#4A2C1D" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Big happy eye -->
+  <circle cx="92" cy="112" r="7" fill="#4A2C1D"/>
+  <circle cx="90" cy="109.5" r="2.5" fill="#FFFFFF"/>
+  <ellipse cx="96" cy="126" rx="7" ry="4" fill="#FF8787" opacity="0.7"/>
+  <!-- Little orange feet tucked in flight -->
+  <path d="M112 172 L106 188 M132 172 L128 188" stroke="#FF922B" stroke-width="5.5" stroke-linecap="round"/>
+</svg>

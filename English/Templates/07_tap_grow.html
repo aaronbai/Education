@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>模板 07：🚀 拍拍放大变身</title>
+  <style>
+    html, body { position: fixed; inset: 0; margin: 0; height: 100dvh; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; font-family: system-ui, sans-serif; background: #FFF1F2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; }
+    .card { width: 240px; height: 260px; border-radius: 32px; background: #FFF; border: 5px solid #FDA4AF; display: flex; flex-direction: column; align-items: center; justify-content: center; transition: transform 0.2s ease; cursor: pointer; }
+    .card img { width: 150px; height: 150px; object-fit: contain; pointer-events: none; }
+    .zoom { animation: fly 0.75s forwards; }
+    @keyframes fly { to { transform: translateX(100vw) scale(1.2); opacity: 0; } }
+  </style>
+</head>
+<body>
+  <div id="dots" style="font-size:1.6rem;">⚪ ⚪ ⚪</div>
+  <button class="card" id="card">
+    <img id="img" src="../Games/assets/vehicles/bus.svg" />
+    <strong id="word" style="font-size:1.6rem;margin-top:8px;">Bus</strong>
+  </button>
+  <script>
+    document.addEventListener('touchmove', e => e.preventDefault(), { passive: false });
+    const ITEMS = [
+      { en: 'Bus', phrase: 'Bus! Honk honk!', img: '../Games/assets/vehicles/bus.svg' },
+      { en: 'Plane', phrase: 'Plane! Whoosh!', img: '../Games/assets/vehicles/plane.svg' },
+      { en: 'Train', phrase: 'Train! Choo choo!', img: '../Games/assets/vehicles/train.svg' }
+    ];
+    let idx = 0, hits = 0, busy = false;
+    function speak(t) { if ('speechSynthesis' in window) { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'en-US'; u.rate = 0.8; u.pitch = 1.15; speechSynthesis.speak(u); } }
+    function draw() {
+      const it = ITEMS[idx % ITEMS.length], c = document.getElementById('card');
+      c.classList.remove('zoom'); c.style.transform = `scale(${[1, 1.18, 1.34][Math.min(hits, 2)]})`;
+      document.getElementById('img').src = it.img; document.getElementById('word').textContent = it.en;
+      document.getElementById('dots').textContent = [0,1,2].map(i => i < hits ? '⭐' : '⚪').join(' ');
+    }
+    document.getElementById('card').addEventListener('pointerdown', e => {
+      e.preventDefault(); if (busy) return;
+      const it = ITEMS[idx % ITEMS.length]; hits++;
+      if (hits < 3) { draw(); speak(it.en); }
+      else {
+        busy = true; document.getElementById('dots').textContent = '⭐ ⭐ ⭐';
+        document.getElementById('card').classList.add('zoom'); speak(it.phrase);
+        setTimeout(() => { idx++; hits = 0; busy = false; draw(); }, 950);
+      }
+    }, { passive: false });
+    draw();
+  </script>
+</body>
+</html>

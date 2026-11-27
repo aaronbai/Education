@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <!-- Lily pad -->
+  <ellipse cx="120" cy="196" rx="86" ry="18" fill="#69DB7C" stroke="#2F9E44" stroke-width="5"/>
+  <!-- Back legs -->
+  <ellipse cx="66" cy="176" rx="22" ry="16" fill="#40C057" stroke="#2B8A3E" stroke-width="5"/>
+  <ellipse cx="174" cy="176" rx="22" ry="16" fill="#40C057" stroke="#2B8A3E" stroke-width="5"/>
+  <!-- Big protruding frog eyes on top -->
+  <circle cx="84" cy="68" r="24" fill="#51CF66" stroke="#2B8A3E" stroke-width="5.5"/>
+  <circle cx="156" cy="68" r="24" fill="#51CF66" stroke="#2B8A3E" stroke-width="5.5"/>
+  <circle cx="84" cy="68" r="15" fill="#FFFFFF" stroke="#2B8A3E" stroke-width="4"/>
+  <circle cx="156" cy="68" r="15" fill="#FFFFFF" stroke="#2B8A3E" stroke-width="4"/>
+  <circle cx="86" cy="68" r="7" fill="#2B2D42"/>
+  <circle cx="154" cy="68" r="7" fill="#2B2D42"/>
+  <circle cx="84" cy="65" r="2.5" fill="#FFFFFF"/>
+  <circle cx="152" cy="65" r="2.5" fill="#FFFFFF"/>
+  <!-- Chubby green body & head -->
+  <ellipse cx="120" cy="136" rx="68" ry="56" fill="#51CF66" stroke="#2B8A3E" stroke-width="6"/>
+  <!-- Cream belly -->
+  <ellipse cx="120" cy="158" rx="44" ry="28" fill="#D3F9D8"/>
+  <!-- Rosy cheeks & huge happy frog smile -->
+  <ellipse cx="74" cy="118" rx="9" ry="5" fill="#FF8787" opacity="0.7"/>
+  <ellipse cx="166" cy="118" rx="9" ry="5" fill="#FF8787" opacity="0.7"/>
+  <path d="M84 114 Q120 144 156 114" fill="none" stroke="#2B8A3E" stroke-width="5.5" stroke-linecap="round"/>
+  <!-- Front little feet -->
+  <path d="M88 186 L82 198 M96 186 L96 200 M144 186 L144 200 M152 186 L158 198" stroke="#2B8A3E" stroke-width="5" stroke-linecap="round"/>
+</svg>

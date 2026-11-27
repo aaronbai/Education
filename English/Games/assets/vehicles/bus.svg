@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <!-- Soft ground shadow -->
+  <ellipse cx="120" cy="204" rx="86" ry="12" fill="#E2E8F0" opacity="0.7"/>
+  <!-- Bus main body -->
+  <rect x="26" y="64" width="188" height="114" rx="28" fill="#FFD43B" stroke="#4A2C1D" stroke-width="6" stroke-linejoin="round"/>
+  <!-- Top roof highlight -->
+  <path d="M52 74 H188" stroke="#FFF3BF" stroke-width="8" stroke-linecap="round"/>
+  <!-- Top destination light box -->
+  <rect x="86" y="54" width="68" height="16" rx="8" fill="#FFF9DB" stroke="#4A2C1D" stroke-width="5"/>
+  <circle cx="72" cy="64" r="5" fill="#FF922B" stroke="#4A2C1D" stroke-width="3"/>
+  <circle cx="168" cy="64" r="5" fill="#FF922B" stroke="#4A2C1D" stroke-width="3"/>
+  <!-- Windows -->
+  <rect x="40" y="84" width="44" height="42" rx="10" fill="#74C0FC" stroke="#4A2C1D" stroke-width="5"/>
+  <rect x="96" y="84" width="46" height="42" rx="10" fill="#74C0FC" stroke="#4A2C1D" stroke-width="5"/>
+  <rect x="154" y="84" width="46" height="42" rx="10" fill="#74C0FC" stroke="#4A2C1D" stroke-width="5"/>
+  <!-- Window shines -->
+  <path d="M48 94 L58 104 M104 94 L114 104 M162 94 L172 104" stroke="#E7F5FF" stroke-width="5" stroke-linecap="round"/>
+  <!-- Side stripe -->
+  <rect x="29" y="138" width="182" height="10" fill="#F59F00"/>
+  <!-- Cute smiling face on front-left -->
+  <circle cx="54" cy="154" r="9" fill="#FFF9DB" stroke="#4A2C1D" stroke-width="4"/>
+  <circle cx="54" cy="154" r="3.5" fill="#4A2C1D"/>
+  <path d="M36 156 Q40 163 45 156" fill="none" stroke="#4A2C1D" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Bumper -->
+  <rect x="20" y="166" width="200" height="14" rx="7" fill="#5C4033" stroke="#4A2C1D" stroke-width="5"/>
+  <!-- Wheels -->
+  <g>
+    <circle cx="72" cy="182" r="24" fill="#3D2B1F" stroke="#4A2C1D" stroke-width="5"/>
+    <circle cx="72" cy="182" r="11" fill="#FFD43B" stroke="#4A2C1D" stroke-width="4"/>
+    <circle cx="72" cy="182" r="4" fill="#4A2C1D"/>
+  </g>
+  <g>
+    <circle cx="168" cy="182" r="24" fill="#3D2B1F" stroke="#4A2C1D" stroke-width="5"/>
+    <circle cx="168" cy="182" r="11" fill="#FFD43B" stroke="#4A2C1D" stroke-width="4"/>
+    <circle cx="168" cy="182" r="4" fill="#4A2C1D"/>
+  </g>
+</svg>
