@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <ellipse cx="120" cy="208" rx="64" ry="11" fill="#E2E8F0" opacity="0.7"/>
+  <!-- Sweet bubblegum-pink flower petals -->
+  <g fill="#F783AC" stroke="#4A2C1D" stroke-width="5.5">
+    <circle cx="120" cy="60" r="34"/>
+    <circle cx="174" cy="98" r="34"/>
+    <circle cx="154" cy="160" r="34"/>
+    <circle cx="86" cy="160" r="34"/>
+    <circle cx="66" cy="98" r="34"/>
+  </g>
+  <!-- Smiling center -->
+  <circle cx="120" cy="116" r="38" fill="#FCC2D7" stroke="#4A2C1D" stroke-width="5.5"/>
+  <circle cx="106" cy="110" r="5.5" fill="#4A2C1D"/>
+  <circle cx="134" cy="110" r="5.5" fill="#4A2C1D"/>
+  <circle cx="104.5" cy="108" r="2" fill="#FFFFFF"/>
+  <circle cx="132.5" cy="108" r="2" fill="#FFFFFF"/>
+  <path d="M110 124 Q120 134 130 124" fill="none" stroke="#4A2C1D" stroke-width="4.5" stroke-linecap="round"/>
+</svg>

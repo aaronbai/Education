@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <ellipse cx="120" cy="208" rx="64" ry="11" fill="#E2E8F0" opacity="0.7"/>
+  <!-- Cheerful tangerine-orange star -->
+  <path d="M120 26 L146 84 L210 92 L162 136 L174 198 L120 168 L66 198 L78 136 L30 92 L94 84 Z" fill="#FF922B" stroke="#4A2C1D" stroke-width="6" stroke-linejoin="round"/>
+  <circle cx="100" cy="118" r="6.5" fill="#4A2C1D"/>
+  <circle cx="140" cy="118" r="6.5" fill="#4A2C1D"/>
+  <circle cx="98" cy="115.5" r="2.2" fill="#FFFFFF"/>
+  <circle cx="138" cy="115.5" r="2.2" fill="#FFFFFF"/>
+  <ellipse cx="86" cy="130" rx="7" ry="4" fill="#FFD8A8" opacity="0.8"/>
+  <ellipse cx="154" cy="130" rx="7" ry="4" fill="#FFD8A8" opacity="0.8"/>
+  <path d="M108 132 Q120 144 132 132" fill="none" stroke="#4A2C1D" stroke-width="4.5" stroke-linecap="round"/>
+</svg>

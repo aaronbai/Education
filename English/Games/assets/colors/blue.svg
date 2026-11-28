@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <ellipse cx="120" cy="208" rx="62" ry="11" fill="#E2E8F0" opacity="0.7"/>
+  <!-- Cute smiling sky-blue water droplet -->
+  <path d="M120 26 C120 26 52 106 52 146 C52 184 82 204 120 204 C158 204 188 184 188 146 C188 106 120 26 120 26 Z" fill="#339AF0" stroke="#4A2C1D" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M76 136 Q78 108 98 84" fill="none" stroke="#A5D8FF" stroke-width="9" stroke-linecap="round"/>
+  <circle cx="98" cy="144" r="7" fill="#4A2C1D"/>
+  <circle cx="142" cy="144" r="7" fill="#4A2C1D"/>
+  <circle cx="96" cy="141.5" r="2.5" fill="#FFFFFF"/>
+  <circle cx="140" cy="141.5" r="2.5" fill="#FFFFFF"/>
+  <ellipse cx="82" cy="158" rx="8" ry="4.5" fill="#FFA8A8" opacity="0.7"/>
+  <ellipse cx="158" cy="158" rx="8" ry="4.5" fill="#FFA8A8" opacity="0.7"/>
+  <path d="M108 158 Q120 172 132 158" fill="none" stroke="#4A2C1D" stroke-width="5" stroke-linecap="round"/>
+</svg>

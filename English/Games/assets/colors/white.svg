@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <!-- Soft sky-blue halo so white cloud pops clearly on white cards -->
+  <circle cx="120" cy="120" r="96" fill="#E0F2FE"/>
+  <!-- Fluffy snowy-white cloud -->
+  <path d="M58 164 H182 A34 34 0 0 0 184 98 A46 46 0 0 0 98 78 A36 36 0 0 0 58 164 Z" fill="#FFFFFF" stroke="#4A2C1D" stroke-width="6" stroke-linejoin="round"/>
+  <circle cx="98" cy="122" r="6.5" fill="#4A2C1D"/>
+  <circle cx="142" cy="122" r="6.5" fill="#4A2C1D"/>
+  <circle cx="96" cy="119.5" r="2.2" fill="#FFFFFF"/>
+  <circle cx="140" cy="119.5" r="2.2" fill="#FFFFFF"/>
+  <ellipse cx="82" cy="136" rx="7" ry="4" fill="#FFA8A8" opacity="0.7"/>
+  <ellipse cx="158" cy="136" rx="7" ry="4" fill="#FFA8A8" opacity="0.7"/>
+  <path d="M108 136 Q120 148 132 136" fill="none" stroke="#4A2C1D" stroke-width="4.5" stroke-linecap="round"/>
+</svg>

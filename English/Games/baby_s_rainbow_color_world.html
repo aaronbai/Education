@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Baby's Rainbow Color World - 宝宝颜色英语乐园</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    html, body {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100dvh;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      overscroll-behavior: none;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      -webkit-tap-highlight-color: transparent;
+      font-family: 'Fredoka', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+      background: linear-gradient(180deg, #FDF2F8 0%, #FFFBEB 55%, #EFF6FF 100%);
+    }
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: none;
+    }
+    img { -webkit-user-drag: none; pointer-events: none; }
+
+    .toy-btn {
+      border-radius: 9999px;
+      transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.12s ease;
+      box-shadow: 0 4px 0 rgba(0,0,0,0.14), 0 6px 12px rgba(0,0,0,0.08);
+    }
+    .toy-btn:active { transform: translateY(3px) scale(0.97); box-shadow: 0 1px 0 rgba(0,0,0,0.14); }
+
+    .sticker-card {
+      position: relative;
+      border-radius: 26px;
+      box-shadow: 0 7px 0 var(--card-shadow, rgba(0,0,0,0.12)), 0 10px 18px rgba(15,23,42,0.08);
+      transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.15s ease;
+    }
+    .sticker-card:active { transform: translateY(4px) scale(0.96); box-shadow: 0 2px 0 var(--card-shadow, rgba(0,0,0,0.12)); }
+    .sticker-img-wrap {
+      background: #FFFFFF;
+      border-radius: 20px;
+      box-shadow: inset 0 2px 6px rgba(15,23,42,0.05);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    /* Mode 1: Tap-Grow Pop Off */
+    @keyframes popFlyUp {
+      0% { transform: scale(1.32) translateY(0) rotate(0deg); opacity: 1; }
+      35% { transform: scale(1.42) translateY(10px) rotate(-6deg); opacity: 1; }
+      100% { transform: scale(1.1) translateY(-100vh) rotate(12deg); opacity: 0; }
+    }
+    .anim-fly-up { animation: popFlyUp 0.78s cubic-bezier(0.45, 0, 0.55, 1) forwards; }
+
+    /* Mode 3: Memory Flip */
+    .flip-card { perspective: 900px; width: 100%; height: 100%; }
+    .flip-inner {
+      position: relative; width: 100%; height: 100%;
+      transition: transform 0.42s cubic-bezier(0.34, 1.4, 0.64, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card.flipped .flip-inner { transform: rotateY(180deg); }
+    .flip-face {
+      position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+      border-radius: 26px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    }
+    .flip-front {
+      background: linear-gradient(135deg, #FEF08A 0%, #FDE047 100%);
+      border: 5px solid #FFFFFF; box-shadow: 0 7px 0 #EAB308, 0 10px 18px rgba(0,0,0,0.08);
+    }
+    .flip-back {
+      transform: rotateY(180deg);
+      border: 5px solid var(--card-border, #7DD3FC);
+      box-shadow: 0 7px 0 var(--card-shadow, #38BDF8), 0 10px 18px rgba(0,0,0,0.08);
+    }
+    .flip-card.matched .flip-back { box-shadow: 0 0 0 5px #34D399, 0 7px 0 #10B981; }
+
+    @keyframes monsterChomp {
+      0%, 100% { transform: scale(1); }
+      30% { transform: scale(1.14, 0.9); }
+      60% { transform: scale(0.94, 1.12); }
+    }
+    .anim-monster-chomp { animation: monsterChomp 0.52s ease-in-out; }
+
+    @keyframes softWobble {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-8px) rotate(-3deg); }
+      60% { transform: translateX(8px) rotate(3deg); }
+    }
+    .anim-wobble { animation: softWobble 0.36s ease-in-out; }
+
+    @keyframes pulseRing {
+      0% { transform: scale(0.94); opacity: 0.78; }
+      75% { transform: scale(1.28); opacity: 0; }
+      100% { transform: scale(1.28); opacity: 0; }
+    }
+    .speaker-pulse::after {
+      content: ''; position: absolute; inset: -6px; border-radius: 9999px;
+      border: 4px solid currentColor; animation: pulseRing 1.5s infinite; pointer-events: none;
+    }
+
+    .burst-item {
+      position: fixed; pointer-events: none; z-index: 9999; font-size: 1.85rem;
+      animation: burstFly 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes burstFly {
+      0% { opacity: 1; transform: translate(-50%, -50%) scale(0.4) rotate(0deg); }
+      100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(1.25) rotate(var(--rot)); }
+    }
+    .party-balloon {
+      position: fixed; bottom: -90px; font-size: 2.8rem; pointer-events: none; z-index: 9998;
+      animation: balloonFloat 2.3s ease-out forwards;
+    }
+    @keyframes balloonFloat {
+      0% { transform: translateY(0) rotate(-6deg); opacity: 1; }
+      50% { transform: translateY(-55vh) rotate(8deg); opacity: 1; }
+      100% { transform: translateY(-115vh) rotate(-6deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body class="flex flex-col items-center justify-between px-3 py-2 sm:px-5 sm:py-3">
+
+  <!-- START OVERLAY (Native click unlocks iPadOS Safari SpeechSynthesis) -->
+  <div id="splashOverlay" class="fixed inset-0 z-50 bg-gradient-to-b from-pink-100/95 via-amber-100/95 to-sky-100/95 backdrop-blur-md flex flex-col items-center justify-center p-5 text-center">
+    <div class="bg-white/95 rounded-[2.5rem] p-7 sm:p-9 shadow-2xl border-8 border-pink-300 max-w-md w-full flex flex-col items-center">
+      <div class="grid grid-cols-4 gap-2 w-full max-w-[280px] mb-4">
+        <img src="assets/colors/red.svg" alt="Red" class="w-16 h-16 object-contain drop-shadow-sm" />
+        <img src="assets/colors/yellow.svg" alt="Yellow" class="w-16 h-16 object-contain drop-shadow-sm" />
+        <img src="assets/colors/blue.svg" alt="Blue" class="w-16 h-16 object-contain drop-shadow-sm" />
+        <img src="assets/colors/green.svg" alt="Green" class="w-16 h-16 object-contain drop-shadow-sm" />
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-bold text-pink-600 mb-1">宝宝颜色英语乐园</h1>
+      <p class="text-sm sm:text-base font-semibold text-amber-500 mb-5">Baby's Rainbow Color World</p>
+      <button id="startPlayBtn" type="button" class="toy-btn bg-gradient-to-r from-pink-400 to-amber-400 text-white font-bold text-xl sm:text-2xl px-8 py-4 border-4 border-white flex items-center gap-3 cursor-pointer">
+        <span>▶️</span>
+        <span>开始玩耍 / Let's Play!</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- TOP HEADER + 3 MODES -->
+  <header class="w-full max-w-4xl flex flex-col items-center gap-2 z-20 flex-shrink-0">
+    <div class="w-full flex items-center justify-between bg-white/92 backdrop-blur-sm px-3 py-1.5 rounded-full shadow-sm border-2 border-pink-200 gap-2">
+      <a href="../../index.html" class="toy-btn bg-slate-100 text-slate-700 font-bold text-xs sm:text-sm px-3 py-1 border-2 border-white flex items-center gap-1 no-underline flex-shrink-0">
+        <span>🏠</span><span>主页</span>
+      </a>
+
+      <div class="flex items-center gap-1.5">
+        <div id="starSlots" class="flex items-center gap-0.5 text-base sm:text-lg">
+          <span class="text-amber-300">☆</span><span class="text-amber-300">☆</span><span class="text-amber-300">☆</span><span class="text-amber-300">☆</span><span class="text-amber-300">☆</span>
+        </div>
+        <span class="bg-amber-100 text-amber-700 font-bold text-xs sm:text-sm px-2.5 py-0.5 rounded-full border border-amber-200">
+          ⭐ <span id="starCountText">0</span>
+        </span>
+      </div>
+
+      <button id="levelToggleBtn" type="button" class="toy-btn bg-emerald-100 text-emerald-700 font-bold text-xs sm:text-sm px-3 py-1 border-2 border-white flex items-center gap-1 cursor-pointer flex-shrink-0">
+        <span id="levelToggleIcon">🌱</span>
+        <span id="levelToggleText">基础 4 词</span>
+      </button>
+    </div>
+
+    <!-- 3 Modes: 🚀 拍拍变身 (Learn) | 👾 喂怪兽 | 🃏 翻翻乐 (3页) -->
+    <nav class="w-full grid grid-cols-3 gap-2 sm:gap-3">
+      <button data-mode="tapGrow" type="button" class="mode-tab toy-btn bg-rose-400 text-white font-bold text-sm sm:text-lg py-2 px-2 border-2 border-white ring-4 ring-slate-900/20 scale-105 cursor-pointer">🚀 拍拍变身</button>
+      <button data-mode="monster" type="button" class="mode-tab toy-btn bg-violet-400 text-white font-bold text-sm sm:text-lg py-2 px-2 border-2 border-white cursor-pointer">👾 喂怪兽</button>
+      <button data-mode="memory" type="button" class="mode-tab toy-btn bg-teal-400 text-white font-bold text-sm sm:text-lg py-2 px-2 border-2 border-white cursor-pointer">🃏 翻翻乐</button>
+    </nav>
+  </header>
+
+  <!-- MODE 1: 🚀 拍拍放大变身 (Word Learning) -->
+  <main id="tapGrowModeView" class="mode-view w-full max-w-3xl flex-1 min-h-0 flex flex-col items-center justify-between my-1.5 gap-2.5">
+    <div class="w-full bg-white/92 rounded-2xl px-4 py-2 border-2 border-rose-200 flex items-center justify-between flex-shrink-0">
+      <span class="text-xs sm:text-base font-bold text-rose-600">🚀 连拍 3 下变超大，放飞彩虹烟花吧！</span>
+      <div id="tapGrowDots" class="flex items-center gap-1.5 text-lg">⚪ ⚪ ⚪</div>
+    </div>
+
+    <div class="relative w-full flex-1 min-h-0 rounded-[2rem] bg-gradient-to-b from-pink-50 via-white to-amber-50 border-4 border-white shadow-inner flex flex-col items-center justify-center overflow-hidden p-4">
+      <button id="tapGrowCard" type="button" class="sticker-card bg-white border-4 border-rose-300 p-5 sm:p-7 flex flex-col items-center justify-center cursor-pointer focus:outline-none transition-transform duration-200">
+        <div class="w-40 h-40 sm:w-52 sm:h-52 flex items-center justify-center">
+          <img id="tapGrowImg" src="assets/colors/red.svg" alt="Red" class="w-full h-full object-contain drop-shadow" />
+        </div>
+        <span id="tapGrowWord" class="mt-2 text-2xl sm:text-3xl font-bold text-slate-800">Red</span>
+        <span id="tapGrowHint" class="mt-1 text-xs sm:text-sm font-bold text-rose-500">👆 拍一拍！(0 / 3)</span>
+      </button>
+
+      <div id="tapGrowSwitchBar" class="mt-4 flex items-center gap-2 z-10 flex-wrap justify-center"></div>
+    </div>
+  </main>
+
+  <!-- MODE 2: 👾 喂小怪兽 (Progressive 2 -> 3 -> 4) -->
+  <section id="monsterModeView" class="mode-view hidden w-full max-w-3xl flex-1 min-h-0 flex flex-col items-center justify-between my-1.5 gap-2.5">
+    <div class="w-full bg-white/95 rounded-[2rem] p-3 shadow-md border-4 border-violet-200 flex items-center justify-between gap-3 flex-shrink-0">
+      <div class="flex items-center gap-3">
+        <div id="monsterAvatar" class="w-20 h-20 flex-shrink-0">
+          <svg viewBox="0 0 120 120" class="w-20 h-20 drop-shadow-sm">
+            <circle cx="32" cy="24" r="12" fill="#F472B6" stroke="#4A2C1D" stroke-width="4"/>
+            <circle cx="88" cy="24" r="12" fill="#F472B6" stroke="#4A2C1D" stroke-width="4"/>
+            <rect x="16" y="24" width="88" height="82" rx="38" fill="#A855F7" stroke="#4A2C1D" stroke-width="4.5"/>
+            <ellipse cx="60" cy="86" rx="26" ry="14" fill="#F3E8FF"/>
+            <circle cx="43" cy="52" r="11" fill="#FFFFFF" stroke="#4A2C1D" stroke-width="3.5"/>
+            <circle cx="77" cy="52" r="11" fill="#FFFFFF" stroke="#4A2C1D" stroke-width="3.5"/>
+            <circle cx="45" cy="52" r="5" fill="#4A2C1D"/>
+            <circle cx="75" cy="52" r="5" fill="#4A2C1D"/>
+            <path d="M40 70 Q60 94 80 70 Q60 76 40 70 Z" fill="#FB7185" stroke="#4A2C1D" stroke-width="3.5" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <span class="text-xs sm:text-sm font-bold text-violet-500">👾 彩虹小怪兽想要：</span>
+          <span id="monsterStatusText" class="text-sm sm:text-base font-bold text-slate-700">听声音点颜色喂给它！</span>
+          <span class="mt-1 bg-violet-50 text-violet-700 font-bold text-xs px-2.5 py-0.5 rounded-full border border-violet-200 w-fit">
+            🎯 进度：<span id="monsterProgressText">0 / 6</span>
+          </span>
+        </div>
+      </div>
+
+      <button id="replayMonsterBtn" type="button" class="toy-btn relative bg-gradient-to-r from-violet-400 to-fuchsia-500 text-white px-4 py-3 border-4 border-white flex items-center gap-2 cursor-pointer flex-shrink-0">
+        <span class="speaker-pulse relative w-9 h-9 rounded-full bg-white/25 flex items-center justify-center text-2xl">🔊</span>
+        <span class="text-base sm:text-lg font-bold">再听一遍</span>
+      </button>
+    </div>
+    <div id="monsterChoicesGrid" class="w-full flex-1 min-h-0 grid gap-3 sm:gap-5 place-items-stretch"></div>
+  </section>
+
+  <!-- MODE 3: 🃏 极简翻翻乐 (3 Pages per Round) -->
+  <section id="memoryModeView" class="mode-view hidden w-full max-w-3xl flex-1 min-h-0 flex flex-col items-center justify-between my-1.5 gap-2">
+    <div class="w-full bg-white/95 rounded-2xl px-4 py-2 border-2 border-teal-200 flex items-center justify-between flex-shrink-0">
+      <span class="text-xs sm:text-base font-bold text-teal-700">🃏 翻开卡片找一模一样的颜色！</span>
+      <div class="flex items-center gap-2">
+        <span class="bg-teal-50 text-teal-700 font-bold text-xs sm:text-sm px-3 py-1 rounded-full border border-teal-200">
+          <span id="memoryProgressText">第 1/3 页 · 0/2</span>
+        </span>
+        <button id="restartMemoryBtn" type="button" class="toy-btn bg-amber-100 text-amber-700 font-bold text-xs px-3 py-1 border-2 border-white cursor-pointer">🔄 洗牌</button>
+      </div>
+    </div>
+    <div id="memoryGrid" class="w-full flex-1 min-h-0 grid gap-3.5 sm:gap-5 place-items-stretch"></div>
+  </section>
+
+  <!-- MODAL 1: Round Summary -->
+  <div id="roundSummaryModal" class="hidden fixed inset-0 z-50 bg-slate-900/55 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-[2.2rem] p-6 sm:p-8 max-w-md w-full border-8 border-amber-300 shadow-2xl text-center flex flex-col items-center">
+      <div class="text-5xl sm:text-6xl mb-2">🌈🏆🎉</div>
+      <h2 class="text-2xl sm:text-3xl font-bold text-amber-600 mb-1">挑战完成！宝宝真棒！</h2>
+      <p class="text-sm font-bold text-slate-500 mb-4">Great job!</p>
+      <div class="w-full bg-amber-50 rounded-2xl p-4 border-2 border-amber-200 mb-5 flex flex-col gap-2">
+        <div class="flex justify-between items-center text-base font-bold text-slate-700">
+          <span>⭐ 本局获得星星：</span>
+          <span id="summaryStarsValue" class="text-amber-500 text-xl">+6 ⭐</span>
+        </div>
+        <div class="flex justify-between items-center text-xs sm:text-sm font-bold text-slate-500 pt-1 border-t border-amber-200/70">
+          <span>👀 护眼进度（每 3 局提醒）：</span>
+          <span id="summaryRoundsCycle" class="text-emerald-600">1 / 3 局</span>
+        </div>
+      </div>
+      <div class="w-full grid grid-cols-2 gap-3">
+        <button id="summaryToLearnBtn" type="button" class="toy-btn bg-slate-200 text-slate-700 font-bold text-base py-3 px-4 border-2 border-white cursor-pointer">🚀 去拍拍变身</button>
+        <button id="summaryAgainBtn" type="button" class="toy-btn bg-gradient-to-r from-pink-400 to-amber-400 text-white font-bold text-base py-3 px-4 border-2 border-white cursor-pointer">🔄 再来一局</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: Eye-Rest Reminder -->
+  <div id="eyeRestModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-[2.2rem] p-6 sm:p-8 max-w-md w-full border-8 border-pink-300 shadow-2xl text-center flex flex-col items-center">
+      <div class="text-6xl mb-3">👀🌿🌈</div>
+      <h2 class="text-2xl sm:text-3xl font-bold text-pink-600 mb-2">👀 护眼休息提醒</h2>
+      <p class="text-sm sm:text-base font-bold text-slate-700 leading-relaxed mb-5">
+        宝宝已经玩了 3 局啦！看看房间里有什么 Red、Yellow 或 Blue 的玩具吧 🌈
+      </p>
+      <button id="eyeRestOkBtn" type="button" class="toy-btn w-full bg-gradient-to-r from-pink-400 to-amber-400 text-white font-bold text-lg py-3.5 px-6 border-3 border-white mb-3 cursor-pointer">🛋️ 好的，休息一下</button>
+      <button id="eyeRestContinueBtn" type="button" class="text-xs sm:text-sm font-bold text-slate-400 underline py-1.5 cursor-pointer">家长点击：重置计数并继续</button>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('touchmove', (e) => { e.preventDefault(); }, { passive: false });
+
+    function bindToddlerTap(el, handler, debounceMs = 220) {
+      if (!el) return;
+      let last = 0;
+      el.addEventListener('pointerdown', (e) => {
+        if (e.isPrimary === false) return;
+        const now = Date.now();
+        if (now - last < debounceMs) return;
+        last = now;
+        handler(e);
+      });
+    }
+
+    const ALL_COLORS = [
+      { id: 'red', level: 1, en: 'Red', zh: '红色', phrase: 'Red! Bright red!', img: 'assets/colors/red.svg', bg: '#FFF0F0', border: '#FF8787', shadow: '#FA5252' },
+      { id: 'yellow', level: 1, en: 'Yellow', zh: '黄色', phrase: 'Yellow! Sunny yellow!', img: 'assets/colors/yellow.svg', bg: '#FFF9DB', border: '#FFD43B', shadow: '#FAB005' },
+      { id: 'blue', level: 1, en: 'Blue', zh: '蓝色', phrase: 'Blue! Ocean blue!', img: 'assets/colors/blue.svg', bg: '#E7F5FF', border: '#74C0FC', shadow: '#339AF0' },
+      { id: 'green', level: 1, en: 'Green', zh: '绿色', phrase: 'Green! Leafy green!', img: 'assets/colors/green.svg', bg: '#EBFBEE', border: '#69DB7C', shadow: '#40C057' },
+      { id: 'orange', level: 2, en: 'Orange', zh: '橙色', phrase: 'Orange! Bright orange!', img: 'assets/colors/orange.svg', bg: '#FFF4E6', border: '#FFA94D', shadow: '#FD7E14' },
+      { id: 'purple', level: 2, en: 'Purple', zh: '紫色', phrase: 'Purple! Magic purple!', img: 'assets/colors/purple.svg', bg: '#F3F0FF', border: '#B197FC', shadow: '#845EF7' },
+      { id: 'pink', level: 2, en: 'Pink', zh: '粉色', phrase: 'Pink! Pretty pink!', img: 'assets/colors/pink.svg', bg: '#FFF0F6', border: '#FAA2C1', shadow: '#E64980' },
+      { id: 'white', level: 2, en: 'White', zh: '白色', phrase: 'White! Fluffy white!', img: 'assets/colors/white.svg', bg: '#F8FAFC', border: '#94A3B8', shadow: '#64748B' }
+    ];
+
+    const STORAGE_KEY_EYE = 'baby_color_world_eye_v1';
+    let includeLevel2 = false, currentMode = 'tapGrow', totalStars = 0, lastCompletedMode = 'monster';
+    function getActiveColors() { return includeLevel2 ? ALL_COLORS : ALL_COLORS.filter(c => c.level === 1); }
+
+    let audioCtx = null, preferredVoice = null;
+    function ensureAudio() {
+      try {
+        if (!audioCtx) { const Ctx = window.AudioContext || window.webkitAudioContext; if (Ctx) audioCtx = new Ctx(); }
+        if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+      } catch (e) {}
+    }
+
+    function playSound(type) {
+      try {
+        ensureAudio(); if (!audioCtx) return;
+        const now = audioCtx.currentTime;
+        const tone = (f1, f2, dur, wave='sine', vol=0.24, delay=0) => {
+          const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+          o.type = wave; const t = now + delay;
+          o.frequency.setValueAtTime(f1, t);
+          if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + dur);
+          g.gain.setValueAtTime(vol, t);
+          g.gain.exponentialRampToValueAtTime(0.001, t + dur + 0.01);
+          o.connect(g); g.connect(audioCtx.destination);
+          o.start(t); o.stop(t + dur + 0.02);
+        };
+        if (type === 'pop') tone(340, 960, 0.1);
+        else if (type === 'boing') tone(290, 200, 0.15, 'sine', 0.16);
+        else if (type === 'chomp') { tone(260, 420, 0.08, 'sine', 0.24, 0); tone(360, 580, 0.09, 'sine', 0.24, 0.11); }
+        else if (type === 'chime') [587.33, 880, 1174.66].forEach((f, i) => tone(f, null, 0.22, 'triangle', 0.2, i * 0.065));
+        else if (type === 'fanfare') [523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5].forEach((f, i) => tone(f, null, 0.22, 'triangle', 0.22, i * 0.09));
+      } catch (e) {}
+    }
+
+    function initSpeechVoice() {
+      if (!('speechSynthesis' in window)) return;
+      const vs = window.speechSynthesis.getVoices();
+      preferredVoice = vs.find(v => v.lang === 'en-US' && (v.name.includes('Samantha') || v.name.includes('Google US English'))) || vs.find(v => v.lang === 'en-US') || vs.find(v => v.lang.startsWith('en'));
+    }
+    if ('speechSynthesis' in window) { initSpeechVoice(); window.speechSynthesis.onvoiceschanged = initSpeechVoice; }
+
+    let speechToken = 0, activeUtterance = null;
+    function speakText(text, onEnd = null) {
+      const tok = ++speechToken;
+      if (!('speechSynthesis' in window)) { setTimeout(() => onEnd && onEnd(), 800); return; }
+      if (!preferredVoice) initSpeechVoice();
+      try {
+        if (window.speechSynthesis.speaking || window.speechSynthesis.pending) window.speechSynthesis.cancel();
+        window.speechSynthesis.resume();
+      } catch (e) {}
+      const u = new SpeechSynthesisUtterance(text);
+      activeUtterance = u;
+      u.lang = 'en-US'; if (preferredVoice) u.voice = preferredVoice;
+      u.rate = 0.8; u.pitch = 1.15; u.volume = 1.0;
+      let done = false;
+      const fin = () => { if (done) return; done = true; clearTimeout(tm); if (tok === speechToken && onEnd) onEnd(); };
+      u.onend = fin; u.onerror = fin;
+      window.speechSynthesis.speak(u);
+      const tm = setTimeout(fin, 2500);
+    }
+
+    function switchMode(mode) {
+      ensureAudio(); currentMode = mode;
+      document.querySelectorAll('.mode-tab').forEach(b => {
+        const on = b.dataset.mode === mode;
+        b.classList.toggle('ring-4', on);
+        b.classList.toggle('ring-slate-900/20', on);
+        b.classList.toggle('scale-105', on);
+      });
+      ['tapGrow', 'monster', 'memory'].forEach(k => {
+        document.getElementById(`${k}ModeView`).classList.toggle('hidden', k !== mode);
+      });
+      if (mode === 'tapGrow') initTapGrow();
+      else if (mode === 'monster') startMonsterRound();
+      else if (mode === 'memory') startMemoryRound();
+    }
+
+    // MODE 1: 🚀 拍拍放大变身
+    let tapGrowIdx = 0, tapGrowCount = 0, tapGrowBusy = false;
+    function initTapGrow() {
+      const list = getActiveColors();
+      tapGrowIdx = tapGrowIdx % list.length;
+      tapGrowCount = 0; tapGrowBusy = false;
+      renderTapGrow();
+    }
+    function renderTapGrow() {
+      const list = getActiveColors();
+      const c = list[tapGrowIdx % list.length];
+      const card = document.getElementById('tapGrowCard');
+      card.classList.remove('anim-fly-up');
+      card.style.backgroundColor = c.bg;
+      card.style.borderColor = c.border;
+      card.style.setProperty('--card-shadow', c.shadow);
+      card.style.transform = `scale(${[1, 1.16, 1.32][Math.min(tapGrowCount, 2)]})`;
+      document.getElementById('tapGrowImg').src = c.img;
+      document.getElementById('tapGrowWord').textContent = c.en;
+      document.getElementById('tapGrowHint').textContent = tapGrowCount === 0 ? '👆 拍一拍！(0 / 3)' : (tapGrowCount === 1 ? '🔥 再拍一下变更大！(1 / 3)' : '🌈 最后一下放飞！(2 / 3)');
+      document.getElementById('tapGrowDots').textContent = [0,1,2].map(i => i < tapGrowCount ? '⭐' : '⚪').join(' ');
+
+      const bar = document.getElementById('tapGrowSwitchBar');
+      bar.innerHTML = '';
+      list.forEach((item, idx) => {
+        const b = document.createElement('button'); b.type = 'button';
+        b.className = `w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-white border-3 p-1 flex items-center justify-center shadow-sm cursor-pointer ${idx === tapGrowIdx ? 'border-rose-400 scale-110 ring-2 ring-rose-200' : 'border-slate-200 opacity-75'}`;
+        b.innerHTML = `<img src="${item.img}" class="w-full h-full object-contain"/>`;
+        bindToddlerTap(b, () => {
+          if (tapGrowBusy) return;
+          tapGrowIdx = idx; tapGrowCount = 0; playSound('pop'); renderTapGrow(); speakText(item.en);
+        });
+        bar.appendChild(b);
+      });
+    }
+    function handleTapGrowHit(e) {
+      if (tapGrowBusy) return;
+      ensureAudio();
+      const list = getActiveColors(), c = list[tapGrowIdx % list.length];
+      const card = document.getElementById('tapGrowCard'), rect = card.getBoundingClientRect();
+      const cx = e.clientX || (rect.left + rect.width / 2), cy = e.clientY || (rect.top + rect.height / 2);
+      tapGrowCount++;
+      if (tapGrowCount < 3) {
+        playSound('pop'); burstParticles(cx, cy, ['⭐', '✨'], 8); renderTapGrow(); speakText(c.en);
+      } else {
+        tapGrowBusy = true;
+        document.getElementById('tapGrowDots').textContent = '⭐ ⭐ ⭐';
+        document.getElementById('tapGrowHint').textContent = `🌈 ${c.phrase}`;
+        playSound('fanfare'); burstParticles(cx, cy, ['🌈', '⭐', '✨', '🎉'], 18); earnStar();
+        card.classList.add('anim-fly-up');
+        speakText(c.phrase, () => {
+          setTimeout(() => {
+            if (currentMode !== 'tapGrow') return;
+            tapGrowIdx = (tapGrowIdx + 1) % list.length; tapGrowCount = 0; tapGrowBusy = false; renderTapGrow();
+          }, 350);
+        });
+      }
+    }
+
+    // MODE 2: 👾 喂小怪兽 (2 -> 3 -> 4)
+    const MONSTER_GOAL = 6;
+    let monsterScore = 0, monsterTarget = null, lastMonsterId = null, isMonsterBusy = false;
+    function startMonsterRound() {
+      monsterScore = 0; isMonsterBusy = false;
+      document.getElementById('monsterProgressText').textContent = `0 / ${MONSTER_GOAL}`;
+      document.getElementById('monsterStatusText').textContent = '听声音点颜色喂给它！';
+      nextMonsterQuestion();
+    }
+    function nextMonsterQuestion() {
+      isMonsterBusy = false;
+      const list = getActiveColors();
+      const pool = list.length > 1 ? list.filter(c => c.id !== lastMonsterId) : list;
+      monsterTarget = pool[Math.floor(Math.random() * pool.length)];
+      lastMonsterId = monsterTarget.id;
+
+      const count = Math.min(list.length, monsterScore < 2 ? 2 : (monsterScore < 4 ? 3 : 4));
+      const distractors = list.filter(c => c.id !== monsterTarget.id);
+      shuffleArray(distractors);
+      const choices = [monsterTarget, ...distractors.slice(0, count - 1)];
+      shuffleArray(choices);
+
+      const grid = document.getElementById('monsterChoicesGrid');
+      grid.innerHTML = '';
+      grid.className = count === 2
+        ? 'w-full flex-1 min-h-0 grid grid-cols-2 gap-4 sm:gap-6'
+        : (count === 3 ? 'w-full flex-1 min-h-0 grid grid-cols-3 gap-3 sm:gap-5' : 'w-full flex-1 min-h-0 grid grid-cols-2 grid-rows-2 gap-3.5 sm:gap-5');
+
+      choices.forEach(c => {
+        const card = document.createElement('button'); card.type = 'button';
+        card.className = 'sticker-card w-full h-full flex items-center justify-center p-3 border-4 cursor-pointer focus:outline-none';
+        card.style.backgroundColor = c.bg; card.style.borderColor = c.border; card.style.setProperty('--card-shadow', c.shadow);
+        card.innerHTML = `<div class="sticker-img-wrap w-28 h-28 sm:w-40 sm:h-40 p-2"><img src="${c.img}" alt="${c.en}" class="w-full h-full object-contain"/></div>`;
+        bindToddlerTap(card, () => {
+          if (isMonsterBusy) return;
+          ensureAudio();
+          if (c.id === monsterTarget.id) {
+            isMonsterBusy = true;
+            flyToMonster(c, card, () => {
+              playSound('chomp'); setTimeout(() => playSound('chime'), 110);
+              const av = document.getElementById('monsterAvatar'); triggerCssAnim(av, 'anim-monster-chomp');
+              const r = av.getBoundingClientRect();
+              burstParticles(r.left + r.width / 2, r.top + r.height / 2, ['⭐', '😋', '🌈'], 14);
+              document.getElementById('monsterStatusText').textContent = `啊呜！好漂亮的 ${c.en}！`;
+              earnStar(); monsterScore++;
+              document.getElementById('monsterProgressText').textContent = `${monsterScore} / ${MONSTER_GOAL}`;
+              speakText(`Yummy! ${c.en}!`, () => {
+                if (currentMode !== 'monster') return;
+                if (monsterScore >= MONSTER_GOAL) finishRound('monster', monsterScore);
+                else setTimeout(nextMonsterQuestion, 400);
+              });
+            });
+          } else {
+            playSound('boing'); triggerCssAnim(card, 'anim-wobble'); speakText(c.en);
+          }
+        });
+        grid.appendChild(card);
+      });
+      speakText(`I want ${monsterTarget.en}!`);
+    }
+    function flyToMonster(c, card, onDone) {
+      const s = card.getBoundingClientRect(), d = document.getElementById('monsterAvatar').getBoundingClientRect();
+      const f = document.createElement('img'); f.src = c.img;
+      Object.assign(f.style, { position: 'fixed', width: '100px', height: '100px', objectFit: 'contain', left: (s.left+s.width/2)+'px', top: (s.top+s.height/2)+'px', transform: 'translate(-50%,-50%)', zIndex: '9999', pointerEvents: 'none', transition: 'all 0.4s cubic-bezier(0.34,1.4,0.64,1)' });
+      document.body.appendChild(f);
+      requestAnimationFrame(() => { f.style.left = (d.left+d.width/2)+'px'; f.style.top = (d.top+d.height/2)+'px'; f.style.transform = 'translate(-50%,-50%) scale(0.3)'; f.style.opacity = '0.2'; });
+      setTimeout(() => { f.remove(); onDone && onDone(); }, 410);
+    }
+
+    // MODE 3: 🃏 极简翻翻乐 (3 Pages per Round)
+    const MEMORY_TOTAL_PAGES = 3;
+    let memoryPage = 1, memoryCards = [], memoryFlipped = [], memoryMatchedPairs = 0, memoryTotalPairs = 2, memoryLocked = false;
+    function startMemoryRound() { memoryPage = 1; startMemoryPage(); }
+    function startMemoryPage() {
+      const list = getActiveColors(), shuffled = [...list]; shuffleArray(shuffled);
+      memoryTotalPairs = includeLevel2 ? 3 : 2;
+      const chosen = shuffled.slice(0, memoryTotalPairs);
+      memoryCards = [...chosen, ...chosen].map((c, idx) => ({ ...c, uid: idx, matched: false }));
+      shuffleArray(memoryCards);
+      memoryFlipped = []; memoryMatchedPairs = 0; memoryLocked = false;
+      document.getElementById('memoryProgressText').textContent = `第 ${memoryPage}/${MEMORY_TOTAL_PAGES} 页 · 0/${memoryTotalPairs}`;
+      renderMemoryGrid();
+    }
+    function renderMemoryGrid() {
+      const grid = document.getElementById('memoryGrid'); grid.innerHTML = '';
+      grid.className = memoryTotalPairs === 2
+        ? 'w-full flex-1 min-h-0 grid grid-cols-2 grid-rows-2 gap-4 sm:gap-6 max-w-xl mx-auto'
+        : 'w-full flex-1 min-h-0 grid grid-cols-3 grid-rows-2 gap-3 sm:gap-5 max-w-3xl mx-auto';
+      memoryCards.forEach((cd) => {
+        const card = document.createElement('div'); card.className = 'flip-card cursor-pointer';
+        card.innerHTML = `
+          <div class="flip-inner">
+            <div class="flip-face flip-front">
+              <span class="text-5xl sm:text-6xl drop-shadow-sm">🌈</span>
+              <span class="mt-1 text-xs sm:text-sm font-bold text-amber-800 bg-white/75 px-3 py-0.5 rounded-full">点我翻开</span>
+            </div>
+            <div class="flip-face flip-back p-3" style="background:${cd.bg}; --card-border:${cd.border}; --card-shadow:${cd.shadow}">
+              <div class="sticker-img-wrap w-24 h-24 sm:w-32 sm:h-32 p-1.5"><img src="${cd.img}" alt="${cd.en}" class="w-full h-full object-contain"/></div>
+              <span class="mt-1.5 text-base sm:text-xl font-bold text-slate-800 bg-white/90 px-3 py-0.5 rounded-full">${cd.en}</span>
+            </div>
+          </div>`;
+        bindToddlerTap(card, () => {
+          if (memoryLocked || cd.matched || card.classList.contains('flipped')) return;
+          ensureAudio(); playSound('pop'); card.classList.add('flipped'); speakText(cd.en);
+          memoryFlipped.push({ el: card, data: cd });
+          if (memoryFlipped.length === 2) {
+            memoryLocked = true; const [a, b] = memoryFlipped;
+            if (a.data.id === b.data.id) {
+              a.data.matched = b.data.matched = true;
+              setTimeout(() => {
+                a.el.classList.add('matched'); b.el.classList.add('matched'); playSound('chime');
+                const r = b.el.getBoundingClientRect(); burstParticles(r.left+r.width/2, r.top+r.height/2, ['⭐','✨','🌈'], 14);
+                earnStar(); memoryMatchedPairs++;
+                document.getElementById('memoryProgressText').textContent = `第 ${memoryPage}/${MEMORY_TOTAL_PAGES} 页 · ${memoryMatchedPairs}/${memoryTotalPairs}`;
+                memoryFlipped = []; memoryLocked = false;
+                if (memoryMatchedPairs >= memoryTotalPairs) {
+                  if (memoryPage < MEMORY_TOTAL_PAGES) {
+                    memoryLocked = true;
+                    setTimeout(() => { if (currentMode !== 'memory') return; memoryPage++; playSound('fanfare'); startMemoryPage(); }, 820);
+                  } else setTimeout(() => finishRound('memory', MEMORY_TOTAL_PAGES * memoryTotalPairs), 650);
+                }
+              }, 320);
+            } else {
+              setTimeout(() => { playSound('boing'); a.el.classList.remove('flipped'); b.el.classList.remove('flipped'); memoryFlipped = []; memoryLocked = false; }, 950);
+            }
+          }
+        });
+        grid.appendChild(card);
+      });
+    }
+
+    // SUMMARY, EYE-REST & FX
+    function getEyeCount() { const v = parseInt(localStorage.getItem(STORAGE_KEY_EYE), 10); return isNaN(v) ? 0 : v; }
+    function setEyeCount(v) { try { localStorage.setItem(STORAGE_KEY_EYE, String(v)); } catch (e) {} }
+    function finishRound(mode, score) {
+      lastCompletedMode = mode; playSound('fanfare'); celebrateBalloons();
+      const eye = getEyeCount() + 1; setEyeCount(eye);
+      if (eye >= 3) { document.getElementById('eyeRestModal').classList.remove('hidden'); return; }
+      document.getElementById('summaryStarsValue').textContent = `+${score} ⭐`;
+      document.getElementById('summaryRoundsCycle').textContent = `${eye} / 3 局`;
+      document.getElementById('roundSummaryModal').classList.remove('hidden');
+    }
+    function earnStar() {
+      totalStars++; document.getElementById('starCountText').textContent = totalStars;
+      const f = totalStars % 5 === 0 ? 5 : totalStars % 5;
+      document.getElementById('starSlots').innerHTML = [1,2,3,4,5].map(i => i <= f ? '<span class="inline-block scale-110">⭐</span>' : '<span class="text-amber-300">☆</span>').join('');
+      if (totalStars % 5 === 0) celebrateBalloons();
+    }
+    function celebrateBalloons() {
+      const icons = ['🎈', '🎉', '🎊', '🌟', '🌈'];
+      for (let i = 0; i < 10; i++) {
+        const b = document.createElement('div'); b.className = 'party-balloon'; b.textContent = icons[i % icons.length];
+        b.style.left = (6 + Math.random() * 86) + 'vw'; b.style.animationDelay = (Math.random() * 0.4) + 's';
+        document.body.appendChild(b); setTimeout(() => b.remove(), 2400);
+      }
+    }
+    function triggerCssAnim(el, cls) { if (!el) return; el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
+    function burstParticles(x, y, symbols, count) {
+      for (let i = 0; i < count; i++) {
+        const p = document.createElement('div'); p.className = 'burst-item';
+        p.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4, dist = 50 + Math.random() * 75;
+        p.style.left = x + 'px'; p.style.top = y + 'px';
+        p.style.setProperty('--tx', Math.cos(angle) * dist + 'px');
+        p.style.setProperty('--ty', (Math.sin(angle) * dist - 30) + 'px');
+        p.style.setProperty('--rot', ((Math.random() - 0.5) * 200) + 'deg');
+        document.body.appendChild(p); setTimeout(() => p.remove(), 820);
+      }
+    }
+    function shuffleArray(arr) { for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; } }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      // Native click unlocks iPadOS Safari SpeechSynthesis & Web Audio
+      document.getElementById('startPlayBtn').addEventListener('click', () => {
+        ensureAudio(); initSpeechVoice();
+        const ov = document.getElementById('splashOverlay');
+        if (ov) { ov.classList.add('opacity-0', 'pointer-events-none', 'transition-opacity', 'duration-300'); setTimeout(() => ov.remove(), 320); }
+        playSound('fanfare'); speakText("Let's play!");
+      });
+
+      bindToddlerTap(document.getElementById('levelToggleBtn'), () => {
+        ensureAudio(); includeLevel2 = !includeLevel2;
+        const btn = document.getElementById('levelToggleBtn');
+        btn.className = includeLevel2
+          ? 'toy-btn bg-amber-400 text-white font-bold text-xs sm:text-sm px-3 py-1 border-2 border-white flex items-center gap-1 cursor-pointer flex-shrink-0'
+          : 'toy-btn bg-emerald-100 text-emerald-700 font-bold text-xs sm:text-sm px-3 py-1 border-2 border-white flex items-center gap-1 cursor-pointer flex-shrink-0';
+        document.getElementById('levelToggleIcon').textContent = includeLevel2 ? '🌟' : '🌱';
+        document.getElementById('levelToggleText').textContent = includeLevel2 ? '全部 8 词' : '基础 4 词';
+        playSound('chime'); switchMode(currentMode);
+      });
+
+      document.querySelectorAll('.mode-tab').forEach(b => bindToddlerTap(b, () => switchMode(b.dataset.mode)));
+      bindToddlerTap(document.getElementById('tapGrowCard'), handleTapGrowHit, 260);
+      // Native click on speaker button for iPadOS Safari
+      document.getElementById('replayMonsterBtn').addEventListener('click', () => { ensureAudio(); if (monsterTarget) { playSound('chime'); speakText(`I want ${monsterTarget.en}!`); } });
+      bindToddlerTap(document.getElementById('restartMemoryBtn'), startMemoryRound);
+
+      bindToddlerTap(document.getElementById('summaryToLearnBtn'), () => { document.getElementById('roundSummaryModal').classList.add('hidden'); switchMode('tapGrow'); });
+      bindToddlerTap(document.getElementById('summaryAgainBtn'), () => { document.getElementById('roundSummaryModal').classList.add('hidden'); switchMode(lastCompletedMode); });
+      bindToddlerTap(document.getElementById('eyeRestOkBtn'), () => { setEyeCount(0); document.getElementById('eyeRestModal').classList.add('hidden'); switchMode('tapGrow'); });
+      bindToddlerTap(document.getElementById('eyeRestContinueBtn'), () => { setEyeCount(0); document.getElementById('eyeRestModal').classList.add('hidden'); switchMode(lastCompletedMode); });
+
+      initTapGrow();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <ellipse cx="120" cy="208" rx="64" ry="11" fill="#E2E8F0" opacity="0.7"/>
+  <!-- Glossy bright red heart -->
+  <path d="M120 192 C120 192 38 142 38 86 C38 52 66 32 94 38 C108 41 116 50 120 58 C124 50 132 41 146 38 C174 32 202 52 202 86 C202 142 120 192 120 192 Z" fill="#FF4D4F" stroke="#4A2C1D" stroke-width="6" stroke-linejoin="round"/>
+  <!-- Gloss highlight -->
+  <path d="M62 74 Q68 54 88 54" fill="none" stroke="#FFA8A8" stroke-width="9" stroke-linecap="round"/>
+  <!-- Cute smiling face -->
+  <circle cx="96" cy="104" r="7" fill="#4A2C1D"/>
+  <circle cx="144" cy="104" r="7" fill="#4A2C1D"/>
+  <circle cx="94" cy="101.5" r="2.5" fill="#FFFFFF"/>
+  <circle cx="142" cy="101.5" r="2.5" fill="#FFFFFF"/>
+  <ellipse cx="80" cy="118" rx="8" ry="4.5" fill="#FFC9C9" opacity="0.8"/>
+  <ellipse cx="160" cy="118" rx="8" ry="4.5" fill="#FFC9C9" opacity="0.8"/>
+  <path d="M106 118 Q120 134 134 118" fill="none" stroke="#4A2C1D" stroke-width="5" stroke-linecap="round"/>
+</svg>
