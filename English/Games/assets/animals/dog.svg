@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <ellipse cx="120" cy="206" rx="74" ry="11" fill="#E2E8F0" opacity="0.7"/>
+  <!-- Floppy brown dog ears -->
+  <ellipse cx="56" cy="112" rx="22" ry="42" transform="rotate(14 56 112)" fill="#A06235" stroke="#4A2C1D" stroke-width="5.5"/>
+  <ellipse cx="184" cy="112" rx="22" ry="42" transform="rotate(-14 184 112)" fill="#A06235" stroke="#4A2C1D" stroke-width="5.5"/>
+  <!-- Cute wagging tail & body -->
+  <path d="M168 176 Q196 164 196 144" fill="none" stroke="#E09F5A" stroke-width="14" stroke-linecap="round"/>
+  <ellipse cx="120" cy="168" rx="46" ry="34" fill="#F4B860" stroke="#4A2C1D" stroke-width="5.5"/>
+  <!-- Red collar with golden tag -->
+  <path d="M84 142 Q120 156 156 142" fill="none" stroke="#FF4D4F" stroke-width="11" stroke-linecap="round"/>
+  <circle cx="120" cy="154" r="8" fill="#FFD43B" stroke="#4A2C1D" stroke-width="3.5"/>
+  <!-- Paws -->
+  <ellipse cx="92" cy="196" rx="16" ry="11" fill="#FFE0B2" stroke="#4A2C1D" stroke-width="4.5"/>
+  <ellipse cx="148" cy="196" rx="16" ry="11" fill="#FFE0B2" stroke="#4A2C1D" stroke-width="4.5"/>
+  <!-- Round friendly puppy head -->
+  <circle cx="120" cy="100" r="52" fill="#F4B860" stroke="#4A2C1D" stroke-width="6"/>
+  <!-- Cute brown spot over left eye -->
+  <circle cx="96" cy="96" r="19" fill="#C67D3B" opacity="0.85"/>
+  <!-- Cream snout -->
+  <ellipse cx="120" cy="118" rx="26" ry="19" fill="#FFF3E0"/>
+  <!-- Eyes & rosy cheeks -->
+  <circle cx="98" cy="94" r="6.5" fill="#4A2C1D"/>
+  <circle cx="142" cy="94" r="6.5" fill="#4A2C1D"/>
+  <circle cx="96" cy="92" r="2.2" fill="#FFFFFF"/>
+  <circle cx="140" cy="92" r="2.2" fill="#FFFFFF"/>
+  <!-- Nose & happy tongue -->
+  <ellipse cx="120" cy="110" rx="10" ry="7" fill="#4A2C1D"/>
+  <path d="M108 122 Q120 132 132 122" fill="none" stroke="#4A2C1D" stroke-width="4" stroke-linecap="round"/>
+  <path d="M114 126 Q120 142 126 126 Z" fill="#FF8787" stroke="#4A2C1D" stroke-width="3"/>
+</svg>

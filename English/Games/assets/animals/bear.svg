@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <ellipse cx="120" cy="206" rx="74" ry="11" fill="#E2E8F0" opacity="0.7"/>
+  <!-- Round teddy bear ears -->
+  <circle cx="72" cy="66" r="22" fill="#9C6644" stroke="#4A2C1D" stroke-width="5.5"/>
+  <circle cx="72" cy="66" r="11" fill="#DDB892"/>
+  <circle cx="168" cy="66" r="22" fill="#9C6644" stroke="#4A2C1D" stroke-width="5.5"/>
+  <circle cx="168" cy="66" r="11" fill="#DDB892"/>
+  <!-- Chubby brown bear body -->
+  <ellipse cx="120" cy="166" rx="50" ry="38" fill="#9C6644" stroke="#4A2C1D" stroke-width="5.5"/>
+  <ellipse cx="120" cy="172" rx="28" ry="24" fill="#E6CCB2"/>
+  <circle cx="92" cy="196" r="16" fill="#7F5539" stroke="#4A2C1D" stroke-width="4.5"/>
+  <circle cx="148" cy="196" r="16" fill="#7F5539" stroke="#4A2C1D" stroke-width="4.5"/>
+  <!-- Round bear head -->
+  <circle cx="120" cy="104" r="52" fill="#9C6644" stroke="#4A2C1D" stroke-width="6"/>
+  <!-- Warm cream muzzle -->
+  <ellipse cx="120" cy="120" rx="25" ry="19" fill="#E6CCB2"/>
+  <circle cx="98" cy="96" r="6.5" fill="#4A2C1D"/>
+  <circle cx="142" cy="96" r="6.5" fill="#4A2C1D"/>
+  <circle cx="96" cy="94" r="2.2" fill="#FFFFFF"/>
+  <circle cx="140" cy="94" r="2.2" fill="#FFFFFF"/>
+  <ellipse cx="82" cy="112" rx="7" ry="4" fill="#FF8787" opacity="0.65"/>
+  <ellipse cx="158" cy="112" rx="7" ry="4" fill="#FF8787" opacity="0.65"/>
+  <ellipse cx="120" cy="113" rx="10" ry="7" fill="#4A2C1D"/>
+  <path d="M110 124 Q120 133 130 124" fill="none" stroke="#4A2C1D" stroke-width="4" stroke-linecap="round"/>
+</svg>

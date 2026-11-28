@@ -36,6 +36,9 @@
     @keyframes jellyBounce { 0%, 100% { transform: scale(1, 1); } 25% { transform: scale(1.18, 0.85) rotate(-5deg); } 55% { transform: scale(0.9, 1.15) rotate(5deg); } }
     .anim-jelly { animation: jellyBounce 0.5s ease-out; }
 
+    @keyframes bushRustle { 0%, 100% { transform: rotate(0deg) scale(1); } 30% { transform: rotate(-3deg) scale(1.03); } 70% { transform: rotate(3deg) scale(1.03); } }
+    .bush-rustle { animation: bushRustle 2.8s ease-in-out infinite; }
+
     @keyframes pulseRing { 0% { transform: scale(0.94); opacity: 0.78; } 75%, 100% { transform: scale(1.28); opacity: 0; } }
     .speaker-pulse::after { content: ''; position: absolute; inset: -6px; border-radius: 9999px; border: 4px solid currentColor; animation: pulseRing 1.5s infinite; pointer-events: none; }
 
@@ -95,7 +98,7 @@
 
     <nav class="w-full grid grid-cols-3 gap-2 sm:gap-3">
       <button data-mode="scratch" type="button" class="mode-tab toy-btn bg-pink-400 text-white font-bold text-sm sm:text-lg py-2 px-2 border-2 border-white ring-4 ring-slate-900/20 scale-105 cursor-pointer">🎨 魔法擦一擦</button>
-      <button data-mode="flashlight" type="button" class="mode-tab toy-btn bg-indigo-500 text-white font-bold text-sm sm:text-lg py-2 px-2 border-2 border-white cursor-pointer">🔦 魔法手电筒</button>
+      <button data-mode="hide" type="button" class="mode-tab toy-btn bg-emerald-500 text-white font-bold text-sm sm:text-lg py-2 px-2 border-2 border-white cursor-pointer">🌿 草丛捉迷藏</button>
       <button data-mode="parachute" type="button" class="mode-tab toy-btn bg-sky-400 text-white font-bold text-sm sm:text-lg py-2 px-2 border-2 border-white cursor-pointer">🪂 降落伞</button>
     </nav>
   </header>
@@ -116,24 +119,23 @@
     </div>
   </main>
 
-  <!-- MODE 2: 🔦 魔法手电筒 -->
-  <section id="flashlightModeView" class="mode-view hidden w-full max-w-4xl flex-1 min-h-0 flex flex-col items-center justify-between my-1.5 gap-2">
-    <div class="w-full bg-white/95 rounded-2xl p-2.5 shadow-sm border-2 border-indigo-200 flex items-center justify-between gap-2 flex-shrink-0">
-      <button id="replayFlashBtn" type="button" class="toy-btn bg-gradient-to-r from-indigo-500 to-purple-500 text-white font-bold text-sm sm:text-base px-4 py-2 border-2 border-white flex items-center gap-2 cursor-pointer">
+  <!-- MODE 2: 🌿 草丛捉迷藏 -->
+  <section id="hideModeView" class="mode-view hidden w-full max-w-4xl flex-1 min-h-0 flex flex-col items-center justify-between my-1.5 gap-2">
+    <div class="w-full bg-white/95 rounded-2xl p-2.5 shadow-sm border-2 border-emerald-200 flex items-center justify-between gap-2 flex-shrink-0">
+      <button id="replayHideBtn" type="button" class="toy-btn bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-bold text-sm sm:text-base px-4 py-2 border-2 border-white flex items-center gap-2 cursor-pointer">
         <span class="speaker-pulse relative w-8 h-8 rounded-full bg-white/25 flex items-center justify-center text-xl">🔊</span>
-        <span>找谁呢？再听一遍</span>
+        <span>谁藏起来了？再听一遍</span>
       </button>
-      <div class="bg-indigo-50 px-3.5 py-1 rounded-full border border-indigo-200 text-sm sm:text-base font-bold text-indigo-700">
-        🔦 找到：<span id="flashProgressText">0 / 6</span>
+      <div class="bg-emerald-50 px-3.5 py-1 rounded-full border border-emerald-200 text-sm sm:text-base font-bold text-emerald-700">
+        🌿 找到：<span id="hideProgressText">0 / 6</span>
       </div>
     </div>
 
-    <div id="flashStage" class="relative w-full flex-1 min-h-0 rounded-[2rem] bg-gradient-to-b from-slate-800 via-indigo-950 to-emerald-950 border-4 border-white shadow-inner overflow-hidden">
-      <div class="pointer-events-none absolute inset-0 opacity-50 text-2xl">
-        <span class="absolute top-6 left-10">✨</span><span class="absolute top-12 right-16">⭐</span><span class="absolute top-24 left-1/2">✨</span>
-      </div>
-      <div id="flashAnimalsLayer" class="absolute inset-0"></div>
-      <div id="flashMask" class="absolute inset-0 pointer-events-none z-20 transition-opacity duration-300" style="background: radial-gradient(circle 105px at 50% 50%, rgba(255,248,200,0.08) 0%, rgba(15,23,42,0.55) 75%, rgba(15,23,42,0.95) 100%);"></div>
+    <div id="hideStage" class="relative w-full flex-1 min-h-0 rounded-[2rem] bg-gradient-to-b from-sky-100 via-emerald-100 to-green-200 border-4 border-white shadow-inner overflow-hidden flex items-center justify-center p-4 sm:p-6">
+      <div class="pointer-events-none absolute top-4 left-8 text-4xl opacity-60">☁️</div>
+      <div class="pointer-events-none absolute top-6 right-10 text-4xl opacity-65">☀️</div>
+      <div class="pointer-events-none absolute bottom-0 left-0 right-0 h-16 bg-emerald-400/50 rounded-t-[50%]"></div>
+      <div id="hideBushGrid" class="relative z-10 w-full max-w-2xl grid grid-cols-3 gap-3 sm:gap-5 items-center justify-items-center"></div>
     </div>
   </section>
 
@@ -195,13 +197,13 @@
       <div class="flex items-center justify-between pb-2.5 border-b-2 border-emerald-100">
         <div>
           <h2 class="text-lg sm:text-xl font-bold text-emerald-700">➕ 添加动物词库</h2>
-          <p class="text-xs text-slate-500 font-semibold">默认 12 种动物，支持批量添加并同步到全部玩法</p>
+          <p class="text-xs text-slate-500 font-semibold">默认 13 种动物，支持批量添加并同步到全部玩法</p>
         </div>
         <button id="closeManagerBtn" type="button" class="w-9 h-9 rounded-full bg-slate-100 text-slate-600 font-bold text-lg cursor-pointer">✕</button>
       </div>
 
       <div class="py-2.5 flex flex-col gap-2">
-        <textarea id="batchWordInput" rows="2" placeholder="批量输入中文动物（如：老虎、长颈鹿、小猪、鲸鱼、海豚）" class="w-full px-3 py-2 rounded-xl border-2 border-emerald-300 text-sm font-bold text-slate-700 bg-emerald-50/40 resize-none focus:outline-none"></textarea>
+        <textarea id="batchWordInput" rows="2" placeholder="批量输入中文动物（如：老虎、小猪、鲸鱼、海豚、斑马）" class="w-full px-3 py-2 rounded-xl border-2 border-emerald-300 text-sm font-bold text-slate-700 bg-emerald-50/40 resize-none focus:outline-none"></textarea>
         <button id="batchAddBtn" type="button" class="toy-btn bg-emerald-500 text-white font-bold text-sm py-2 px-4 border-2 border-white cursor-pointer">✨ 一键匹配并添加</button>
       </div>
 
@@ -218,8 +220,8 @@
       <p id="managerFeedback" class="text-xs font-bold text-emerald-600 min-h-[18px] mb-1"></p>
 
       <div class="flex items-center justify-between pt-1.5 pb-1 border-t border-slate-100">
-        <span class="text-xs font-bold text-slate-600">当前词库（共 <span id="managerDeckCount">12</span> 词）：</span>
-        <button id="resetDeckBtn" type="button" class="text-xs font-bold text-amber-600 underline cursor-pointer">恢复默认 12 词</button>
+        <span class="text-xs font-bold text-slate-600">当前词库（共 <span id="managerDeckCount">13</span> 词）：</span>
+        <button id="resetDeckBtn" type="button" class="text-xs font-bold text-amber-600 underline cursor-pointer">恢复默认 13 词</button>
       </div>
       <div id="wordChipsContainer" class="allow-scroll flex-1 overflow-y-auto flex flex-wrap gap-1.5 py-1.5 max-h-[160px] content-start"></div>
     </div>
@@ -255,15 +257,16 @@
       { id: 'elephant', level: 1, en: 'Elephant', zh: '大象', phrase: 'Elephant! Toot toot!', img: 'assets/animals/elephant.svg', emoji: '🐘', bg: '#E7F5FF', border: '#74C0FC', shadow: '#339AF0' },
       { id: 'penguin', level: 1, en: 'Penguin', zh: '企鹅', phrase: 'Penguin! Waddle waddle!', img: 'assets/animals/penguin.svg', emoji: '🐧', bg: '#E3FAFC', border: '#66D9E8', shadow: '#22B8CF' },
       { id: 'bird', level: 1, en: 'Bird', zh: '小鸟', phrase: 'Bird! Tweet tweet!', img: 'assets/animals/bird.svg', emoji: '🐦', bg: '#EDF2FF', border: '#91A7FF', shadow: '#5C7CFA' },
-      // Level 2: 8 Expansion Words (Total 12!)
+      // Level 2: 9 Expansion Words (Total 13!)
       { id: 'panda', level: 2, en: 'Panda', zh: '熊猫', phrase: 'Panda! Munch munch!', img: 'assets/animals/panda.svg', emoji: '🐼', bg: '#EBFBEE', border: '#69DB7C', shadow: '#40C057' },
       { id: 'frog', level: 2, en: 'Frog', zh: '青蛙', phrase: 'Frog! Ribbit ribbit!', img: 'assets/animals/frog.svg', emoji: '🐸', bg: '#F4FCE3', border: '#A9E34B', shadow: '#74B816' },
       { id: 'duck', level: 2, en: 'Duck', zh: '小鸭', phrase: 'Duck! Quack quack!', img: 'assets/animals/duck.svg', emoji: '🦆', bg: '#FFF4E6', border: '#FFC078', shadow: '#FD7E14' },
       { id: 'monkey', level: 2, en: 'Monkey', zh: '小猴', phrase: 'Monkey! Ooh ooh!', img: 'assets/animals/monkey.svg', emoji: '🐒', bg: '#FFF0F6', border: '#FAA2C1', shadow: '#E64980' },
-      { id: 'dog', level: 2, en: 'Dog', zh: '小狗', phrase: 'Dog! Woof woof!', emoji: '🐶', bg: '#FFF3E0', border: '#FFCC80', shadow: '#FFA726' },
-      { id: 'cat', level: 2, en: 'Cat', zh: '小猫', phrase: 'Cat! Meow meow!', emoji: '🐱', bg: '#FFE8EC', border: '#FFB3C1', shadow: '#F48FB1' },
-      { id: 'rabbit', level: 2, en: 'Rabbit', zh: '小兔', phrase: 'Rabbit! Hop hop!', emoji: '🐰', bg: '#FCE4EC', border: '#F48FB1', shadow: '#EC407A' },
-      { id: 'bear', level: 2, en: 'Bear', zh: '小熊', phrase: 'Bear! Hug hug!', emoji: '🐻', bg: '#EFEBE9', border: '#BCAAA4', shadow: '#8D6E63' }
+      { id: 'dog', level: 2, en: 'Dog', zh: '小狗', phrase: 'Dog! Woof woof!', img: 'assets/animals/dog.svg', emoji: '🐶', bg: '#FFF3E0', border: '#FFCC80', shadow: '#FFA726' },
+      { id: 'cat', level: 2, en: 'Cat', zh: '小猫', phrase: 'Cat! Meow meow!', img: 'assets/animals/cat.svg', emoji: '🐱', bg: '#FFE8EC', border: '#FFB3C1', shadow: '#F48FB1' },
+      { id: 'rabbit', level: 2, en: 'Rabbit', zh: '小兔', phrase: 'Rabbit! Hop hop!', img: 'assets/animals/rabbit.svg', emoji: '🐰', bg: '#FCE4EC', border: '#F48FB1', shadow: '#EC407A' },
+      { id: 'bear', level: 2, en: 'Bear', zh: '小熊', phrase: 'Bear! Hug hug!', img: 'assets/animals/bear.svg', emoji: '🐻', bg: '#EFEBE9', border: '#BCAAA4', shadow: '#8D6E63' },
+      { id: 'giraffe', level: 2, en: 'Giraffe', zh: '长颈鹿', phrase: 'Giraffe! Tall tall!', emoji: '🦒', bg: '#FEF9C3', border: '#FACC15', shadow: '#CA8A04' }
     ];
 
     const ANIMAL_DICT = {
@@ -280,10 +283,10 @@
       '小熊': { en: 'Bear', emoji: '🐻' }, '猴子': { en: 'Monkey', emoji: '🐒' }, '熊猫': { en: 'Panda', emoji: '🐼' }
     };
 
-    const STORAGE_KEY_WORDS = 'baby_animal_park_words_v3';
+    const STORAGE_KEY_WORDS = 'baby_animal_park_words_v4';
     const STORAGE_KEY_EYE = 'baby_animal_park_eye_v2';
     let allAnimals = [];
-    let includeLevel2 = false, currentMode = 'scratch', totalStars = 0, lastCompletedMode = 'flashlight';
+    let includeLevel2 = false, currentMode = 'scratch', totalStars = 0, lastCompletedMode = 'hide';
 
     function loadWords() {
       try {
@@ -361,9 +364,9 @@
         const on = b.dataset.mode === mode;
         b.classList.toggle('ring-4', on); b.classList.toggle('ring-slate-900/20', on); b.classList.toggle('scale-105', on);
       });
-      ['scratch', 'flashlight', 'parachute'].forEach(k => document.getElementById(`${k}ModeView`).classList.toggle('hidden', k !== mode));
+      ['scratch', 'hide', 'parachute'].forEach(k => document.getElementById(`${k}ModeView`).classList.toggle('hidden', k !== mode));
       if (mode === 'scratch') initScratchCard(true);
-      else if (mode === 'flashlight') startFlashRound();
+      else if (mode === 'hide') startHideRound();
       else if (mode === 'parachute') startChuteRound();
     }
 
@@ -422,42 +425,56 @@
       }
     }
 
-    // MODE 2: 🔦 魔法手电筒
-    const FLASH_GOAL = 6;
-    let flashScore = 0, flashTarget = null, lastFlashId = null, flashBusy = false;
-    function startFlashRound() { flashScore = 0; flashBusy = false; document.getElementById('flashProgressText').textContent = `0 / ${FLASH_GOAL}`; nextFlashQuestion(); }
-    function updateFlashlightPos(cx, cy) {
-      const r = document.getElementById('flashStage').getBoundingClientRect();
-      document.getElementById('flashMask').style.background = `radial-gradient(circle 110px at ${cx - r.left}px ${cy - r.top}px, rgba(255,248,200,0.06) 0%, rgba(15,23,42,0.52) 72%, rgba(15,23,42,0.95) 100%)`;
-    }
-    function nextFlashQuestion() {
-      flashBusy = false; document.getElementById('flashMask').style.opacity = '1';
-      const list = getActiveAnimals(), pool = list.length > 1 ? list.filter(a => a.id !== lastFlashId) : list;
-      flashTarget = pool[Math.floor(Math.random() * pool.length)]; lastFlashId = flashTarget.id;
-      const count = Math.min(list.length, flashScore < 3 ? 3 : 4);
-      const distractors = list.filter(a => a.id !== flashTarget.id); shuffleArray(distractors);
-      const items = [flashTarget, ...distractors.slice(0, count - 1)]; shuffleArray(items);
-      const slots = count === 3 ? [{ x: 22, y: 48 }, { x: 52, y: 36 }, { x: 78, y: 58 }] : [{ x: 22, y: 34 }, { x: 74, y: 32 }, { x: 26, y: 68 }, { x: 76, y: 66 }];
-      const layer = document.getElementById('flashAnimalsLayer'); layer.innerHTML = '';
-      items.forEach((a, idx) => {
-        const pos = slots[idx], btn = document.createElement('button');
+    // MODE 2: 🌿 草丛捉迷藏
+    const HIDE_GOAL = 6;
+    const HIDE_DECOYS = ['🦋', '🐞', '🐝', '🌼'];
+    let hideScore = 0, hideTarget = null, lastHideId = null, hideBusy = false;
+    function startHideRound() { hideScore = 0; hideBusy = false; document.getElementById('hideProgressText').textContent = `0 / ${HIDE_GOAL}`; nextHideQuestion(); }
+    function nextHideQuestion() {
+      hideBusy = false;
+      const list = getActiveAnimals(), pool = list.length > 1 ? list.filter(a => a.id !== lastHideId) : list;
+      hideTarget = pool[Math.floor(Math.random() * pool.length)]; lastHideId = hideTarget.id;
+      const count = hideScore < 3 ? 3 : 4;
+      const targetIdx = Math.floor(Math.random() * count);
+      const grid = document.getElementById('hideBushGrid');
+      grid.className = count === 4
+        ? 'relative z-10 w-full max-w-xl grid grid-cols-2 gap-4 sm:gap-6 items-center justify-items-center'
+        : 'relative z-10 w-full max-w-2xl grid grid-cols-3 gap-3 sm:gap-5 items-center justify-items-center';
+      grid.innerHTML = '';
+      for (let i = 0; i < count; i++) {
+        const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'absolute -translate-x-1/2 -translate-y-1/2 w-28 h-28 sm:w-36 sm:h-36 rounded-full bg-white/95 border-4 flex items-center justify-center p-2.5 shadow-xl cursor-pointer z-10';
-        btn.style.left = pos.x + '%'; btn.style.top = pos.y + '%'; btn.style.borderColor = a.border || '#74C0FC';
-        btn.innerHTML = renderVisual(a, 'w-full h-full object-contain', 'text-5xl sm:text-6xl leading-none');
-        bindToddlerTap(btn, (e) => {
-          updateFlashlightPos(e.clientX, e.clientY); if (flashBusy) return; ensureAudio();
+        btn.dataset.opened = '0';
+        btn.className = 'bush-rustle w-full max-w-[180px] h-36 sm:h-44 rounded-[2rem] bg-white/95 border-4 border-emerald-400 shadow-lg flex flex-col items-center justify-center gap-1 p-3 cursor-pointer';
+        btn.style.animationDelay = (i * 0.45) + 's';
+        btn.innerHTML = `<span class="text-6xl sm:text-7xl leading-none pointer-events-none">🌿</span><span class="text-xs sm:text-sm font-bold text-emerald-600 pointer-events-none">点我看看</span>`;
+        bindToddlerTap(btn, () => {
+          if (hideBusy || btn.dataset.opened === '1') return;
+          btn.dataset.opened = '1'; btn.classList.remove('bush-rustle'); ensureAudio();
           const r = btn.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
-          if (a.id === flashTarget.id) {
-            flashBusy = true; document.getElementById('flashMask').style.opacity = '0'; playSound('chime');
-            triggerCssAnim(btn, 'anim-jelly'); burstParticles(cx, cy, ['🌟', '✨', '🎉'], 16); showFloatingTag(cx, cy, `${a.en}!`, true);
-            earnStar(); flashScore++; document.getElementById('flashProgressText').textContent = `${flashScore} / ${FLASH_GOAL}`;
-            setTimeout(() => { if (currentMode !== 'flashlight') return; if (flashScore >= FLASH_GOAL) finishRound('flashlight', flashScore); else nextFlashQuestion(); }, 1100);
-          } else { playSound('boing'); showFloatingTag(cx, cy, a.en, false); }
+          if (i === targetIdx) {
+            hideBusy = true;
+            btn.style.backgroundColor = hideTarget.bg || '#FFF9DB';
+            btn.style.borderColor = hideTarget.border || '#34D399';
+            btn.innerHTML = `<div class="w-24 h-24 sm:w-28 sm:h-28 flex items-center justify-center">${renderVisual(hideTarget, 'w-full h-full object-contain', 'text-6xl sm:text-7xl leading-none')}</div><span class="text-sm sm:text-base font-bold text-slate-700">${hideTarget.en}</span>`;
+            playSound('chime'); triggerCssAnim(btn, 'anim-jelly');
+            burstParticles(cx, cy, ['🌟', '✨', '🎉', '🌿'], 16);
+            showFloatingTag(cx, cy, `${hideTarget.en}!`, true);
+            earnStar(); hideScore++;
+            document.getElementById('hideProgressText').textContent = `${hideScore} / ${HIDE_GOAL}`;
+            speakText(hideTarget.phrase || hideTarget.en, () => {
+              setTimeout(() => { if (currentMode !== 'hide') return; if (hideScore >= HIDE_GOAL) finishRound('hide', hideScore); else nextHideQuestion(); }, 550);
+            });
+          } else {
+            const decoy = HIDE_DECOYS[i % HIDE_DECOYS.length];
+            btn.style.backgroundColor = '#F8FAFC'; btn.style.borderColor = '#CBD5E1';
+            btn.innerHTML = `<span class="text-5xl sm:text-6xl leading-none pointer-events-none">${decoy}</span><span class="text-xs font-bold text-slate-400 pointer-events-none">再找找~</span>`;
+            playSound('softPop'); triggerCssAnim(btn, 'anim-jelly');
+          }
         });
-        layer.appendChild(btn);
-      });
-      speakText(`Where is the ${flashTarget.en}?`);
+        grid.appendChild(btn);
+      }
+      speakText(`Where is the ${hideTarget.en}?`);
     }
 
     // MODE 3: 🪂 降落伞
@@ -530,7 +547,7 @@
     function handleBatchAdd() {
       ensureAudio();
       const raw = document.getElementById('batchWordInput').value.trim(), fb = document.getElementById('managerFeedback');
-      if (!raw) { fb.textContent = '请输入中文动物名，例如：老虎、长颈鹿、海豚'; return; }
+      if (!raw) { fb.textContent = '请输入中文动物名，例如：老虎、小猪、海豚'; return; }
       const names = raw.split(/[\s,，、;；\n\r]+/).map(s => s.trim()).filter(Boolean);
       const added = [], unknown = [];
       names.forEach((zh, i) => {
@@ -606,7 +623,7 @@
       document.getElementById('closeManagerBtn').addEventListener('click', closeWordManager);
       document.getElementById('batchAddBtn').addEventListener('click', handleBatchAdd);
       document.getElementById('manualAddBtn').addEventListener('click', handleManualAdd);
-      document.getElementById('resetDeckBtn').addEventListener('click', () => { allAnimals = JSON.parse(JSON.stringify(DEFAULT_ANIMALS)); saveWords(); renderWordChips(); playSound('chime'); document.getElementById('managerFeedback').textContent = '✅ 已恢复默认 12 种动物！'; });
+      document.getElementById('resetDeckBtn').addEventListener('click', () => { allAnimals = JSON.parse(JSON.stringify(DEFAULT_ANIMALS)); saveWords(); renderWordChips(); playSound('chime'); document.getElementById('managerFeedback').textContent = '✅ 已恢复默认 13 种动物！'; });
 
       document.querySelectorAll('.mode-tab').forEach(b => bindToddlerTap(b, () => switchMode(b.dataset.mode)));
       const sc = document.getElementById('scratchCanvas');
@@ -615,10 +632,7 @@
       ['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => sc.addEventListener(ev, () => { isScratching = false; }));
       bindToddlerTap(document.getElementById('scratchNextBtn'), () => { scratchIdx++; playSound('pop'); initScratchCard(); });
 
-      const fs = document.getElementById('flashStage');
-      fs.addEventListener('pointerdown', (e) => updateFlashlightPos(e.clientX, e.clientY), { passive: true });
-      fs.addEventListener('pointermove', (e) => { if (e.buttons > 0 || e.pointerType === 'touch') updateFlashlightPos(e.clientX, e.clientY); }, { passive: true });
-      document.getElementById('replayFlashBtn').addEventListener('click', () => { ensureAudio(); if (flashTarget) { playSound('chime'); speakText(`Where is the ${flashTarget.en}?`); } });
+      document.getElementById('replayHideBtn').addEventListener('click', () => { ensureAudio(); if (hideTarget) { playSound('chime'); speakText(`Where is the ${hideTarget.en}?`); } });
       document.getElementById('replayChuteBtn').addEventListener('click', () => { ensureAudio(); if (chuteTarget) { playSound('chime'); speakText(chuteTarget.en); } });
 
       bindToddlerTap(document.getElementById('summarySwitchBtn'), () => { document.getElementById('roundSummaryModal').classList.add('hidden'); switchMode('scratch'); });

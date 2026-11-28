@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <ellipse cx="120" cy="208" rx="70" ry="11" fill="#E2E8F0" opacity="0.7"/>
+  <!-- Tall fluffy bunny ears -->
+  <ellipse cx="92" cy="56" rx="18" ry="42" transform="rotate(-10 92 56)" fill="#FFFFFF" stroke="#4A2C1D" stroke-width="5.5"/>
+  <ellipse cx="92" cy="58" rx="9" ry="28" transform="rotate(-10 92 58)" fill="#FCC2D7"/>
+  <ellipse cx="148" cy="56" rx="18" ry="42" transform="rotate(10 148 56)" fill="#FFFFFF" stroke="#4A2C1D" stroke-width="5.5"/>
+  <ellipse cx="148" cy="58" rx="9" ry="28" transform="rotate(10 148 58)" fill="#FCC2D7"/>
+  <!-- Chubby bunny body -->
+  <ellipse cx="120" cy="172" rx="44" ry="32" fill="#FFFFFF" stroke="#4A2C1D" stroke-width="5.5"/>
+  <!-- Cute little carrot held in paws -->
+  <path d="M112 162 L128 162 L120 190 Z" fill="#FF922B" stroke="#4A2C1D" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M120 162 L114 152 M120 162 L126 152" stroke="#40C057" stroke-width="4" stroke-linecap="round"/>
+  <!-- Feet -->
+  <ellipse cx="90" cy="198" rx="17" ry="11" fill="#FFF0F6" stroke="#4A2C1D" stroke-width="4.5"/>
+  <ellipse cx="150" cy="198" rx="17" ry="11" fill="#FFF0F6" stroke="#4A2C1D" stroke-width="4.5"/>
+  <!-- Round white bunny face -->
+  <circle cx="120" cy="118" r="48" fill="#FFFFFF" stroke="#4A2C1D" stroke-width="6"/>
+  <circle cx="100" cy="112" r="6.5" fill="#4A2C1D"/>
+  <circle cx="140" cy="112" r="6.5" fill="#4A2C1D"/>
+  <circle cx="98" cy="110" r="2.2" fill="#FFFFFF"/>
+  <circle cx="138" cy="110" r="2.2" fill="#FFFFFF"/>
+  <ellipse cx="84" cy="124" rx="8" ry="4.5" fill="#FF8787" opacity="0.65"/>
+  <ellipse cx="156" cy="124" rx="8" ry="4.5" fill="#FF8787" opacity="0.65"/>
+  <ellipse cx="120" cy="122" rx="6" ry="4.5" fill="#FF6B6B"/>
+  <path d="M110 130 Q115 136 120 130 Q125 136 130 130" fill="none" stroke="#4A2C1D" stroke-width="4" stroke-linecap="round"/>
+</svg>
