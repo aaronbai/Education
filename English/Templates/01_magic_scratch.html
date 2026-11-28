@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>模板 01：🎨 魔法擦一擦（刮刮乐）</title>
+  <title>模板 01：🎨 魔法擦一擦（读完自动翻页，全部擦完结束）</title>
   <style>
     html, body { position: fixed; inset: 0; margin: 0; height: 100dvh; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; font-family: system-ui, sans-serif; background: #FDF2F8; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; }
     .box { position: relative; width: min(86vw, 380px); height: min(86vw, 380px); border-radius: 32px; background: #FFF; border: 6px solid #F9A8D4; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 12px 24px rgba(0,0,0,0.08); }
@@ -14,13 +14,13 @@
   </style>
 </head>
 <body>
-  <div id="tip" style="font-weight:700;color:#BE185D;">🎨 手指在云朵上擦一擦，看看是谁！</div>
+  <div id="tip" style="font-weight:700;color:#BE185D;">🎨 第 1 / 3 个：手指在云朵上擦一擦！</div>
   <div class="box" id="box">
     <img id="img" src="../Games/assets/animals/lion.svg" alt="Lion" />
     <div id="word" class="word">Lion</div>
     <canvas id="cv"></canvas>
   </div>
-  <button id="nextBtn">➡️ 换一张</button>
+  <button id="restartBtn" style="display:none;">🔄 再玩一轮</button>
   <script>
     document.addEventListener('touchmove', e => e.preventDefault(), { passive: false });
     const ITEMS = [
@@ -28,14 +28,26 @@
       { en: 'Penguin', phrase: 'Penguin! Waddle waddle!', img: '../Games/assets/animals/penguin.svg' },
       { en: 'Bird', phrase: 'Bird! Tweet tweet!', img: '../Games/assets/animals/bird.svg' }
     ];
-    let idx = 0, drawing = false, revealed = false, strokes = 0;
+    let idx = 0, drawing = false, revealed = false, strokes = 0, activeUtter = null;
     const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
-    function speak(t) { if ('speechSynthesis' in window) { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'en-US'; u.rate = 0.8; u.pitch = 1.15; speechSynthesis.speak(u); } }
-    function reset() {
-      const it = ITEMS[idx % ITEMS.length];
+    function speak(t, onEnd) {
+      if (!('speechSynthesis' in window)) { setTimeout(() => onEnd && onEnd(), 800); return; }
+      if (speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel();
+      speechSynthesis.resume();
+      const u = new SpeechSynthesisUtterance(t); activeUtter = u;
+      u.lang = 'en-US'; u.rate = 0.8; u.pitch = 1.15;
+      let done = false;
+      const fin = () => { if (done) return; done = true; clearTimeout(tm); onEnd && onEnd(); };
+      u.onend = fin; u.onerror = fin;
+      speechSynthesis.speak(u);
+      const tm = setTimeout(fin, 2500);
+    }
+    function loadCard() {
+      const it = ITEMS[idx];
       document.getElementById('img').src = it.img;
       document.getElementById('word').textContent = it.en;
-      document.getElementById('tip').textContent = '🎨 手指在云朵上擦一擦，看看是谁！';
+      document.getElementById('tip').textContent = `🎨 第 ${idx + 1} / ${ITEMS.length} 个：手指在云朵上擦一擦！`;
+      document.getElementById('restartBtn').style.display = 'none';
       revealed = false; strokes = 0;
       const box = document.getElementById('box');
       cv.width = box.clientWidth; cv.height = box.clientHeight;
@@ -55,17 +67,25 @@
         let c = 0, t = 0; for (let i = 3; i < d.length; i += 64) { t++; if (d[i] < 40) c++; }
         if (c / t > 0.36) {
           revealed = true; cv.style.transition = 'opacity 0.4s'; cv.style.opacity = '0';
-          const it = ITEMS[idx % ITEMS.length];
+          const it = ITEMS[idx];
           document.getElementById('tip').textContent = `🎉 原来是 ${it.en}！`;
-          speak(it.phrase);
+          speak(it.phrase, () => {
+            setTimeout(() => {
+              if (idx + 1 < ITEMS.length) { idx++; loadCard(); }
+              else {
+                document.getElementById('tip').textContent = '🏆 全部单词都擦完啦！太棒了！';
+                document.getElementById('restartBtn').style.display = 'inline-block';
+              }
+            }, 650);
+          });
         }
       }
     }
-    cv.addEventListener('pointerdown', e => { e.preventDefault(); drawing = true; rub(e); }, { passive: false });
+    cv.addEventListener('pointerdown', e => { drawing = true; rub(e); });
     cv.addEventListener('pointermove', e => { if (drawing) { e.preventDefault(); rub(e); } }, { passive: false });
     ['pointerup', 'pointercancel'].forEach(ev => cv.addEventListener(ev, () => drawing = false));
-    document.getElementById('nextBtn').addEventListener('pointerdown', e => { e.preventDefault(); idx++; reset(); }, { passive: false });
-    reset();
+    document.getElementById('restartBtn').addEventListener('click', () => { idx = 0; loadCard(); });
+    loadCard();
   </script>
 </body>
 </html>

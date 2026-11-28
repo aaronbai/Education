@@ -462,15 +462,17 @@
      */
     let scratchIdx = 0, scratchRevealed = false, isScratching = false, scratchStrokes = 0;
 
-    function initScratchCard() {
+    function initScratchCard(resetToStart = false) {
+      if (resetToStart) scratchIdx = 0;
       const list = getActiveAnimals();
-      const a = list[scratchIdx % list.length];
+      if (scratchIdx >= list.length) scratchIdx = 0;
+      const a = list[scratchIdx];
       scratchRevealed = false;
       scratchStrokes = 0;
 
       document.getElementById('scratchAnimalImg').src = a.img;
       document.getElementById('scratchAnimalWord').textContent = a.en;
-      document.getElementById('scratchHintText').textContent = '🎨 用手指在彩虹云上随便擦一擦，看看谁藏在里面！';
+      document.getElementById('scratchHintText').textContent = `🎨 第 ${scratchIdx + 1} / ${list.length} 只：手指擦一擦彩虹云，看看是谁！`;
 
       const box = document.getElementById('scratchCardBox');
       const canvas = document.getElementById('scratchCanvas');
@@ -532,13 +534,24 @@
         canvas.style.transition = 'opacity 0.45s ease';
         canvas.style.opacity = '0';
         const list = getActiveAnimals();
-        const a = list[scratchIdx % list.length];
+        const a = list[scratchIdx];
         document.getElementById('scratchHintText').textContent = `🎉 哇！原来是 ${a.en} (${a.zh})！`;
         playSound('chime');
         const rect = canvas.getBoundingClientRect();
         burstParticles(rect.left + rect.width / 2, rect.top + rect.height / 2, ['⭐', '✨', '🎉', '💖'], 16);
         earnStar();
-        speakText(a.phrase);
+        speakText(a.phrase, () => {
+          setTimeout(() => {
+            if (currentMode !== 'scratch') return;
+            if (scratchIdx + 1 < list.length) {
+              scratchIdx++;
+              initScratchCard();
+            } else {
+              scratchIdx = 0;
+              finishRound('scratch', list.length);
+            }
+          }, 650);
+        });
       }
     }
 
