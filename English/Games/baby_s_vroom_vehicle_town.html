@@ -10,158 +10,51 @@
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     html, body {
-      position: fixed;
-      inset: 0;
-      width: 100vw;
-      height: 100dvh;
-      margin: 0;
-      padding: 0;
-      overflow: hidden;
-      overscroll-behavior: none;
-      touch-action: none;
-      user-select: none;
-      -webkit-user-select: none;
-      -webkit-touch-callout: none;
-      -webkit-tap-highlight-color: transparent;
+      position: fixed; inset: 0; width: 100vw; height: 100dvh; margin: 0; padding: 0;
+      overflow: hidden; overscroll-behavior: none; touch-action: none;
+      user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent;
       font-family: 'Fredoka', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
       background: linear-gradient(180deg, #E0F2FE 0%, #F0F9FF 55%, #FEF9C3 100%);
     }
-    * {
-      box-sizing: border-box;
-      user-select: none;
-      -webkit-user-select: none;
-      -webkit-touch-callout: none;
-      -webkit-tap-highlight-color: transparent;
-      touch-action: none;
-    }
+    * { box-sizing: border-box; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; touch-action: none; }
+    input, textarea { user-select: text; -webkit-user-select: text; touch-action: auto; }
+    .allow-scroll, .allow-scroll * { touch-action: pan-y; }
     img { -webkit-user-drag: none; pointer-events: none; }
 
-    .toy-btn {
-      border-radius: 9999px;
-      transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.12s ease;
-      box-shadow: 0 4px 0 rgba(0,0,0,0.14), 0 6px 12px rgba(0,0,0,0.08);
-    }
+    .toy-btn { border-radius: 9999px; transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.12s ease; box-shadow: 0 4px 0 rgba(0,0,0,0.14), 0 6px 12px rgba(0,0,0,0.08); }
     .toy-btn:active { transform: translateY(3px) scale(0.97); box-shadow: 0 1px 0 rgba(0,0,0,0.14); }
-
-    .sticker-card {
-      position: relative;
-      border-radius: 26px;
-      box-shadow: 0 7px 0 var(--card-shadow, rgba(0,0,0,0.12)), 0 10px 18px rgba(15,23,42,0.08);
-      transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.15s ease;
-    }
+    .sticker-card { position: relative; border-radius: 26px; box-shadow: 0 7px 0 var(--card-shadow, rgba(0,0,0,0.12)), 0 10px 18px rgba(15,23,42,0.08); transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.15s ease; }
     .sticker-card:active { transform: translateY(4px) scale(0.96); box-shadow: 0 2px 0 var(--card-shadow, rgba(0,0,0,0.12)); }
-    .sticker-img-wrap {
-      background: #FFFFFF;
-      border-radius: 20px;
-      box-shadow: inset 0 2px 6px rgba(15,23,42,0.05);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-    }
+    .sticker-img-wrap { background: #FFFFFF; border-radius: 20px; box-shadow: inset 0 2px 6px rgba(15,23,42,0.05); display: flex; align-items: center; justify-content: center; overflow: hidden; }
 
-    /* Mode 1: Egg Shell */
-    .egg-shape {
-      width: 94px;
-      height: 114px;
-      border-radius: 50% 50% 46% 46% / 60% 60% 40% 40%;
-      position: relative;
-      box-shadow: inset -10px -10px 18px rgba(0,0,0,0.08), inset 10px 10px 18px rgba(255,255,255,0.7), 0 8px 16px rgba(0,0,0,0.1);
-      border: 4px solid #4A2C1D;
-    }
-    @media (min-width: 640px) { .egg-shape { width: 112px; height: 134px; } }
+    .egg-shape { width: 88px; height: 108px; border-radius: 50% 50% 46% 46% / 60% 60% 40% 40%; position: relative; box-shadow: inset -10px -10px 18px rgba(0,0,0,0.08), inset 10px 10px 18px rgba(255,255,255,0.7), 0 8px 16px rgba(0,0,0,0.1); border: 4px solid #4A2C1D; }
+    @media (min-width: 640px) { .egg-shape { width: 104px; height: 126px; } }
 
-    /* Mode 2: Soap Bubbles */
-    .bubble-wrapper {
-      position: absolute;
-      bottom: -130px;
-      will-change: transform;
-      animation: floatUpStage var(--float-duration, 9.5s) linear forwards;
-      z-index: 10;
-    }
-    @keyframes floatUpStage {
-      0% { transform: translateY(0); }
-      100% { transform: translateY(calc(-1 * var(--travel-dist, 680px))); }
-    }
+    .bubble-wrapper { position: absolute; bottom: -130px; will-change: transform; animation: floatUpStage var(--float-duration, 9.5s) linear forwards; z-index: 10; }
+    @keyframes floatUpStage { 0% { transform: translateY(0); } 100% { transform: translateY(calc(-1 * var(--travel-dist, 680px))); } }
     .soap-bubble {
-      width: var(--bubble-size, 108px);
-      height: var(--bubble-size, 108px);
-      border-radius: 9999px;
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      background:
-        radial-gradient(circle at 28% 24%, rgba(255,255,255,0.96) 0%, rgba(255,255,255,0.45) 30%, transparent 58%),
-        radial-gradient(circle at 76% 78%, rgba(56,189,248,0.3) 0%, transparent 55%),
-        radial-gradient(circle at 50% 50%, rgba(255,255,255,0.45) 0%, var(--bubble-tint, rgba(186,230,253,0.52)) 100%);
-      border: 3.5px solid rgba(255,255,255,0.95);
-      box-shadow: inset 0 6px 14px rgba(255,255,255,0.92), inset 0 -8px 16px rgba(125,211,252,0.42), 0 10px 20px rgba(14,116,144,0.14);
+      width: var(--bubble-size, 108px); height: var(--bubble-size, 108px); border-radius: 9999px; position: relative; display: flex; align-items: center; justify-content: center; cursor: pointer;
+      background: radial-gradient(circle at 28% 24%, rgba(255,255,255,0.96) 0%, rgba(255,255,255,0.45) 30%, transparent 58%), radial-gradient(circle at 76% 78%, rgba(56,189,248,0.3) 0%, transparent 55%), radial-gradient(circle at 50% 50%, rgba(255,255,255,0.45) 0%, var(--bubble-tint, rgba(186,230,253,0.52)) 100%);
+      border: 3.5px solid rgba(255,255,255,0.95); box-shadow: inset 0 6px 14px rgba(255,255,255,0.92), inset 0 -8px 16px rgba(125,211,252,0.42), 0 10px 20px rgba(14,116,144,0.14);
       animation: bubbleSway var(--sway-duration, 3.2s) ease-in-out infinite alternate;
     }
-    @keyframes bubbleSway {
-      0% { transform: translateX(calc(-1 * var(--sway-amp, 12px))) rotate(-4deg); }
-      100% { transform: translateX(var(--sway-amp, 12px)) rotate(4deg); }
-    }
+    @keyframes bubbleSway { 0% { transform: translateX(calc(-1 * var(--sway-amp, 12px))) rotate(-4deg); } 100% { transform: translateX(var(--sway-amp, 12px)) rotate(4deg); } }
 
-    @keyframes eggWobble {
-      0%, 100% { transform: rotate(0deg) scale(1); }
-      25% { transform: rotate(-14deg) scale(1.06); }
-      55% { transform: rotate(14deg) scale(1.08); }
-    }
+    @keyframes eggWobble { 0%, 100% { transform: rotate(0deg) scale(1); } 25% { transform: rotate(-14deg) scale(1.06); } 55% { transform: rotate(14deg) scale(1.08); } }
     .anim-egg-wobble { animation: eggWobble 0.45s ease-in-out; }
-
-    @keyframes popReveal {
-      0% { transform: scale(0.35) rotate(-10deg); opacity: 0; }
-      60% { transform: scale(1.16) rotate(4deg); opacity: 1; }
-      100% { transform: scale(1) rotate(0deg); opacity: 1; }
-    }
+    @keyframes popReveal { 0% { transform: scale(0.35) rotate(-10deg); opacity: 0; } 60% { transform: scale(1.16) rotate(4deg); opacity: 1; } 100% { transform: scale(1) rotate(0deg); opacity: 1; } }
     .anim-pop-reveal { animation: popReveal 0.46s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
-
-    @keyframes jellyBounce {
-      0%, 100% { transform: scale(1, 1); }
-      25% { transform: scale(1.18, 0.86) rotate(-5deg); }
-      55% { transform: scale(0.9, 1.15) rotate(5deg); }
-    }
+    @keyframes jellyBounce { 0%, 100% { transform: scale(1, 1); } 25% { transform: scale(1.18, 0.86) rotate(-5deg); } 55% { transform: scale(0.9, 1.15) rotate(5deg); } }
     .anim-jelly { animation: jellyBounce 0.52s ease-out; }
+    @keyframes pulseRing { 0% { transform: scale(0.94); opacity: 0.78; } 75%, 100% { transform: scale(1.28); opacity: 0; } }
+    .speaker-pulse::after { content: ''; position: absolute; inset: -6px; border-radius: 9999px; border: 4px solid currentColor; animation: pulseRing 1.5s infinite; pointer-events: none; }
 
-    @keyframes pulseRing {
-      0% { transform: scale(0.94); opacity: 0.78; }
-      75% { transform: scale(1.28); opacity: 0; }
-      100% { transform: scale(1.28); opacity: 0; }
-    }
-    .speaker-pulse::after {
-      content: ''; position: absolute; inset: -6px; border-radius: 9999px;
-      border: 4px solid currentColor; animation: pulseRing 1.5s infinite; pointer-events: none;
-    }
-
-    .burst-item {
-      position: fixed; pointer-events: none; z-index: 9999; font-size: 1.85rem;
-      animation: burstFly 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-    @keyframes burstFly {
-      0% { opacity: 1; transform: translate(-50%, -50%) scale(0.4) rotate(0deg); }
-      100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(1.25) rotate(var(--rot)); }
-    }
-    .float-word-tag {
-      position: fixed; pointer-events: none; z-index: 9995; transform: translate(-50%, -50%);
-      animation: floatTagUp 0.9s ease-out forwards;
-    }
-    @keyframes floatTagUp {
-      0% { opacity: 1; transform: translate(-50%, -30%) scale(0.8); }
-      30% { opacity: 1; transform: translate(-50%, -80%) scale(1.08); }
-      100% { opacity: 0; transform: translate(-50%, -140%) scale(1); }
-    }
-    .party-balloon {
-      position: fixed; bottom: -90px; font-size: 2.8rem; pointer-events: none; z-index: 9998;
-      animation: balloonFloat 2.3s ease-out forwards;
-    }
-    @keyframes balloonFloat {
-      0% { transform: translateY(0) rotate(-6deg); opacity: 1; }
-      50% { transform: translateY(-55vh) rotate(8deg); opacity: 1; }
-      100% { transform: translateY(-115vh) rotate(-6deg); opacity: 0; }
-    }
+    .burst-item { position: fixed; pointer-events: none; z-index: 9999; font-size: 1.85rem; animation: burstFly 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    @keyframes burstFly { 0% { opacity: 1; transform: translate(-50%, -50%) scale(0.4) rotate(0deg); } 100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(1.25) rotate(var(--rot)); } }
+    .float-word-tag { position: fixed; pointer-events: none; z-index: 9995; transform: translate(-50%, -50%); animation: floatTagUp 0.9s ease-out forwards; }
+    @keyframes floatTagUp { 0% { opacity: 1; transform: translate(-50%, -30%) scale(0.8); } 30% { opacity: 1; transform: translate(-50%, -80%) scale(1.08); } 100% { opacity: 0; transform: translate(-50%, -140%) scale(1); } }
+    .party-balloon { position: fixed; bottom: -90px; font-size: 2.8rem; pointer-events: none; z-index: 9998; animation: balloonFloat 2.3s ease-out forwards; }
+    @keyframes balloonFloat { 0% { transform: translateY(0) rotate(-6deg); opacity: 1; } 50% { transform: translateY(-55vh) rotate(8deg); opacity: 1; } 100% { transform: translateY(-115vh) rotate(-6deg); opacity: 0; } }
   </style>
 </head>
 <body class="flex flex-col items-center justify-between px-3 py-2 sm:px-5 sm:py-3">
@@ -178,21 +71,20 @@
       <h1 class="text-2xl sm:text-3xl font-bold text-sky-700 mb-1">宝宝交通工具乐园</h1>
       <p class="text-sm sm:text-base font-semibold text-amber-500 mb-5">Baby's Vroom Vehicle Town</p>
       <button id="startPlayBtn" type="button" class="toy-btn bg-gradient-to-r from-sky-400 to-blue-500 text-white font-bold text-xl sm:text-2xl px-8 py-4 border-4 border-white flex items-center gap-3 cursor-pointer">
-        <span>▶️</span>
-        <span>开始玩耍 / Let's Play!</span>
+        <span>▶️</span><span>开始玩耍 / Let's Play!</span>
       </button>
     </div>
   </div>
 
-  <!-- TOP HEADER + 3 FORMAL MODES -->
+  <!-- TOP HEADER -->
   <header class="w-full max-w-4xl flex flex-col items-center gap-2 z-20 flex-shrink-0">
-    <div class="w-full flex items-center justify-between bg-white/92 backdrop-blur-sm px-3 py-1.5 rounded-full shadow-sm border-2 border-sky-200 gap-2">
+    <div class="w-full flex items-center justify-between bg-white/92 backdrop-blur-sm px-2.5 sm:px-3 py-1.5 rounded-full shadow-sm border-2 border-sky-200 gap-1.5">
       <a href="../../index.html" class="toy-btn bg-slate-100 text-slate-700 font-bold text-xs sm:text-sm px-3 py-1 border-2 border-white flex items-center gap-1 no-underline flex-shrink-0">
         <span>🏠</span><span>主页</span>
       </a>
 
-      <div class="flex items-center gap-1.5">
-        <div id="starSlots" class="flex items-center gap-0.5 text-base sm:text-lg">
+      <div class="flex items-center gap-1">
+        <div id="starSlots" class="hidden sm:flex items-center gap-0.5 text-base sm:text-lg">
           <span class="text-amber-300">☆</span><span class="text-amber-300">☆</span><span class="text-amber-300">☆</span><span class="text-amber-300">☆</span><span class="text-amber-300">☆</span>
         </div>
         <span class="bg-amber-100 text-amber-700 font-bold text-xs sm:text-sm px-2.5 py-0.5 rounded-full border border-amber-200">
@@ -200,13 +92,17 @@
         </span>
       </div>
 
-      <button id="levelToggleBtn" type="button" class="toy-btn bg-emerald-100 text-emerald-700 font-bold text-xs sm:text-sm px-3 py-1 border-2 border-white flex items-center gap-1 cursor-pointer flex-shrink-0">
-        <span id="levelToggleIcon">🌱</span>
-        <span id="levelToggleText">基础 4 词</span>
-      </button>
+      <div class="flex items-center gap-1.5 flex-shrink-0">
+        <button id="levelToggleBtn" type="button" class="toy-btn bg-emerald-100 text-emerald-700 font-bold text-xs sm:text-sm px-2.5 sm:px-3 py-1 border-2 border-white flex items-center gap-1 cursor-pointer">
+          <span id="levelToggleIcon">🌱</span>
+          <span id="levelToggleText">基础 4 词</span>
+        </button>
+        <button id="openManagerBtn" type="button" class="toy-btn bg-amber-400 text-white font-bold text-xs sm:text-sm px-2.5 sm:px-3 py-1 border-2 border-white flex items-center gap-1 cursor-pointer">
+          <span>➕</span><span>词库</span>
+        </button>
+      </div>
     </div>
 
-    <!-- 3 Formal Modes: 🥚 敲彩蛋 (Learn) | 🫧 戳泡泡 | ⚔️ 划划乐 -->
     <nav class="w-full grid grid-cols-3 gap-2 sm:gap-3">
       <button data-mode="egg" type="button" class="mode-tab toy-btn bg-emerald-400 text-white font-bold text-sm sm:text-lg py-2 px-2 border-2 border-white ring-4 ring-slate-900/20 scale-105 cursor-pointer">🥚 敲彩蛋</button>
       <button data-mode="bubble" type="button" class="mode-tab toy-btn bg-sky-400 text-white font-bold text-sm sm:text-lg py-2 px-2 border-2 border-white cursor-pointer">🫧 戳泡泡</button>
@@ -243,7 +139,7 @@
     </div>
   </section>
 
-  <!-- MODE 3: ⚔️ 彩虹划划乐 (Clean Target Audio Only) -->
+  <!-- MODE 3: ⚔️ 彩虹划划乐 -->
   <section id="sliceModeView" class="mode-view hidden w-full max-w-4xl flex-1 min-h-0 flex flex-col items-center justify-between my-1.5 gap-2">
     <div class="w-full bg-white/95 rounded-2xl p-2.5 shadow-sm border-2 border-orange-200 flex items-center justify-between gap-2 flex-shrink-0">
       <button id="replaySliceBtn" type="button" class="toy-btn bg-gradient-to-r from-orange-400 to-rose-400 text-white font-bold text-sm sm:text-base px-4 py-2 border-2 border-white flex items-center gap-2 cursor-pointer">
@@ -257,9 +153,7 @@
 
     <div id="sliceStage" class="relative w-full flex-1 min-h-0 rounded-[2rem] bg-gradient-to-b from-indigo-900 via-sky-900 to-slate-900 border-4 border-white shadow-inner overflow-hidden">
       <div class="pointer-events-none absolute top-3 left-0 right-0 text-center z-10">
-        <span class="inline-block bg-white/15 text-amber-200 font-bold text-xs sm:text-sm px-4 py-1 rounded-full">
-          ✨ 手指划过（或直接点中）听到的交通工具！
-        </span>
+        <span class="inline-block bg-white/15 text-amber-200 font-bold text-xs sm:text-sm px-4 py-1 rounded-full">✨ 手指划过（或直接点中）听到的交通工具！</span>
       </div>
       <div id="sliceEntityLayer" class="absolute inset-0 pointer-events-none"></div>
       <canvas id="sliceCanvas" class="absolute inset-0 w-full h-full z-20"></canvas>
@@ -273,14 +167,8 @@
       <h2 class="text-2xl sm:text-3xl font-bold text-amber-600 mb-1">挑战完成！宝宝真棒！</h2>
       <p class="text-sm font-bold text-slate-500 mb-4">Great job!</p>
       <div class="w-full bg-amber-50 rounded-2xl p-4 border-2 border-amber-200 mb-5 flex flex-col gap-2">
-        <div class="flex justify-between items-center text-base font-bold text-slate-700">
-          <span>⭐ 本局获得星星：</span>
-          <span id="summaryStarsValue" class="text-amber-500 text-xl">+6 ⭐</span>
-        </div>
-        <div class="flex justify-between items-center text-xs sm:text-sm font-bold text-slate-500 pt-1 border-t border-amber-200/70">
-          <span>👀 护眼进度（每 3 局提醒）：</span>
-          <span id="summaryRoundsCycle" class="text-emerald-600">1 / 3 局</span>
-        </div>
+        <div class="flex justify-between items-center text-base font-bold text-slate-700"><span>⭐ 本局获得星星：</span><span id="summaryStarsValue" class="text-amber-500 text-xl">+6 ⭐</span></div>
+        <div class="flex justify-between items-center text-xs sm:text-sm font-bold text-slate-500 pt-1 border-t border-amber-200/70"><span>👀 护眼进度（每 3 局提醒）：</span><span id="summaryRoundsCycle" class="text-emerald-600">1 / 3 局</span></div>
       </div>
       <div class="w-full grid grid-cols-2 gap-3">
         <button id="summaryToEggBtn" type="button" class="toy-btn bg-slate-200 text-slate-700 font-bold text-base py-3 px-4 border-2 border-white cursor-pointer">🥚 回敲彩蛋</button>
@@ -294,23 +182,59 @@
     <div class="bg-white rounded-[2.2rem] p-6 sm:p-8 max-w-md w-full border-8 border-sky-300 shadow-2xl text-center flex flex-col items-center">
       <div class="text-6xl mb-3">👀🌿🚗</div>
       <h2 class="text-2xl sm:text-3xl font-bold text-sky-600 mb-2">👀 护眼休息提醒</h2>
-      <p class="text-sm sm:text-base font-bold text-slate-700 leading-relaxed mb-5">
-        宝宝已经玩了 3 局啦！让小眼睛休息一下，看看窗外吧 🌿
-      </p>
+      <p class="text-sm sm:text-base font-bold text-slate-700 leading-relaxed mb-5">宝宝已经玩了 3 局啦！让小眼睛休息一下，看看窗外吧 🌿</p>
       <button id="eyeRestOkBtn" type="button" class="toy-btn w-full bg-gradient-to-r from-sky-400 to-blue-500 text-white font-bold text-lg py-3.5 px-6 border-3 border-white mb-3 cursor-pointer">🛋️ 好的，休息一下</button>
       <button id="eyeRestContinueBtn" type="button" class="text-xs sm:text-sm font-bold text-slate-400 underline py-1.5 cursor-pointer">家长点击：重置计数并继续</button>
     </div>
   </div>
 
+  <!-- MODAL 3: ➕ Parent Custom Vehicle Word Manager -->
+  <div id="wordManagerModal" class="hidden fixed inset-0 z-50 bg-slate-900/55 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
+    <div class="bg-white rounded-[2rem] p-5 max-w-lg w-full max-h-[90dvh] border-4 border-sky-300 shadow-2xl flex flex-col">
+      <div class="flex items-center justify-between pb-2.5 border-b-2 border-sky-100">
+        <div>
+          <h2 class="text-lg sm:text-xl font-bold text-sky-700">➕ 添加交通工具词库</h2>
+          <p class="text-xs text-slate-500 font-semibold">默认 12 种交通工具，支持批量添加并同步到全部玩法</p>
+        </div>
+        <button id="closeManagerBtn" type="button" class="w-9 h-9 rounded-full bg-slate-100 text-slate-600 font-bold text-lg cursor-pointer">✕</button>
+      </div>
+
+      <div class="py-2.5 flex flex-col gap-2">
+        <textarea id="batchWordInput" rows="2" placeholder="批量输入中文（如：出租车、挖掘机、地铁、轮船、摩托车）" class="w-full px-3 py-2 rounded-xl border-2 border-sky-300 text-sm font-bold text-slate-700 bg-sky-50/40 resize-none focus:outline-none"></textarea>
+        <button id="batchAddBtn" type="button" class="toy-btn bg-sky-500 text-white font-bold text-sm py-2 px-4 border-2 border-white cursor-pointer">✨ 一键匹配并添加</button>
+      </div>
+
+      <div class="bg-slate-50 rounded-2xl p-2.5 border border-slate-200 flex flex-col gap-1.5 mb-1.5">
+        <span class="text-xs font-bold text-slate-500">🛠️ 手动自定义（词库外补充）：</span>
+        <div class="grid grid-cols-12 gap-1.5">
+          <input id="manualZhInput" type="text" placeholder="中文名" class="col-span-4 px-2 py-1.5 rounded-lg border border-slate-300 text-xs font-bold bg-white" />
+          <input id="manualEnInput" type="text" placeholder="English" class="col-span-5 px-2 py-1.5 rounded-lg border border-slate-300 text-xs font-bold bg-white" />
+          <input id="manualEmojiInput" type="text" value="🚗" maxlength="4" class="col-span-3 px-2 py-1.5 rounded-lg border border-slate-300 text-center text-base bg-white" />
+        </div>
+        <button id="manualAddBtn" type="button" class="self-end bg-amber-400 text-white font-bold text-xs px-3 py-1 rounded-full cursor-pointer">+ 手动添加</button>
+      </div>
+
+      <p id="managerFeedback" class="text-xs font-bold text-emerald-600 min-h-[18px] mb-1"></p>
+
+      <div class="flex items-center justify-between pt-1.5 pb-1 border-t border-slate-100">
+        <span class="text-xs font-bold text-slate-600">当前词库（共 <span id="managerDeckCount">12</span> 词）：</span>
+        <button id="resetDeckBtn" type="button" class="text-xs font-bold text-amber-600 underline cursor-pointer">恢复默认 12 词</button>
+      </div>
+      <div id="wordChipsContainer" class="allow-scroll flex-1 overflow-y-auto flex flex-wrap gap-1.5 py-1.5 max-h-[160px] content-start"></div>
+    </div>
+  </div>
+
   <script>
-    document.addEventListener('touchmove', (e) => { e.preventDefault(); }, { passive: false });
+    document.addEventListener('touchmove', (e) => {
+      if (e.target.closest('.allow-scroll')) return;
+      e.preventDefault();
+    }, { passive: false });
 
     function bindToddlerTap(el, handler, debounceMs = 220) {
       if (!el) return;
       let last = 0;
       el.addEventListener('pointerdown', (e) => {
         if (e.isPrimary === false) return;
-        // Do NOT call e.preventDefault() here so iPadOS Safari preserves trusted click/speech activation
         const now = Date.now();
         if (now - last < debounceMs) return;
         last = now;
@@ -318,42 +242,78 @@
       });
     }
 
-    const ALL_VEHICLES = [
-      { id: 'bus', level: 1, en: 'Bus', zh: '公交车', phrase: 'Bus! Honk honk!', img: 'assets/vehicles/bus.svg', bg: '#FFF9DB', border: '#FFD43B', shadow: '#FAB005', eggBg: 'radial-gradient(circle at 30% 30%, #FFF3BF, #FFD43B)', eggDots: '#F59F00' },
-      { id: 'firetruck', level: 1, en: 'Fire truck', zh: '消防车', phrase: 'Fire truck! Wee-ooo!', img: 'assets/vehicles/firetruck.svg', bg: '#FFF0F0', border: '#FF8787', shadow: '#FA5252', eggBg: 'radial-gradient(circle at 30% 30%, #FFE3E3, #FF8787)', eggDots: '#E03131' },
-      { id: 'plane', level: 1, en: 'Plane', zh: '小飞机', phrase: 'Plane! Whoosh!', img: 'assets/vehicles/plane.svg', bg: '#E7F5FF', border: '#74C0FC', shadow: '#339AF0', eggBg: 'radial-gradient(circle at 30% 30%, #D0EBFF, #74C0FC)', eggDots: '#1C7ED6' },
-      { id: 'train', level: 1, en: 'Train', zh: '小火车', phrase: 'Train! Choo choo!', img: 'assets/vehicles/train.svg', bg: '#EBFBEE', border: '#69DB7C', shadow: '#40C057', eggBg: 'radial-gradient(circle at 30% 30%, #D3F9D8, #69DB7C)', eggDots: '#2F9E44' },
-      { id: 'car', level: 2, en: 'Car', zh: '小汽车', phrase: 'Car! Beep beep!', img: 'assets/vehicles/car.svg', bg: '#FFF4E6', border: '#FFA94D', shadow: '#FD7E14', eggBg: 'radial-gradient(circle at 30% 30%, #FFE8CC, #FFA94D)', eggDots: '#E8590C' },
-      { id: 'boat', level: 2, en: 'Boat', zh: '小帆船', phrase: 'Boat! Splash splash!', img: 'assets/vehicles/boat.svg', bg: '#E3FAFC', border: '#66D9E8', shadow: '#22B8CF', eggBg: 'radial-gradient(circle at 30% 30%, #C5F6FA, #66D9E8)', eggDots: '#0C8599' },
-      { id: 'bike', level: 2, en: 'Bike', zh: '自行车', phrase: 'Bike! Ring ring!', img: 'assets/vehicles/bike.svg', bg: '#E6FCF5', border: '#63E6BE', shadow: '#20C997', eggBg: 'radial-gradient(circle at 30% 30%, #C3FAE8, #63E6BE)', eggDots: '#099268' },
-      { id: 'rocket', level: 2, en: 'Rocket', zh: '小火箭', phrase: 'Rocket! Blast off!', img: 'assets/vehicles/rocket.svg', bg: '#F3F0FF', border: '#B197FC', shadow: '#845EF7', eggBg: 'radial-gradient(circle at 30% 30%, #E5DBFF, #B197FC)', eggDots: '#6741D9' }
+    function renderVisual(item, imgCls = 'w-full h-full object-contain', emojiCls = 'text-5xl sm:text-6xl leading-none') {
+      return item.img
+        ? `<img src="${item.img}" alt="${item.en}" class="${imgCls}" />`
+        : `<span class="${emojiCls} pointer-events-none select-none">${item.emoji || '🚗'}</span>`;
+    }
+
+    const DEFAULT_VEHICLES = [
+      // Level 1: 4 High-Contrast Base Words
+      { id: 'bus', level: 1, en: 'Bus', zh: '公交车', phrase: 'Bus! Honk honk!', img: 'assets/vehicles/bus.svg', emoji: '🚌', bg: '#FFF9DB', border: '#FFD43B', shadow: '#FAB005', eggBg: 'radial-gradient(circle at 30% 30%, #FFF3BF, #FFD43B)', eggDots: '#F59F00' },
+      { id: 'firetruck', level: 1, en: 'Fire truck', zh: '消防车', phrase: 'Fire truck! Wee-ooo!', img: 'assets/vehicles/firetruck.svg', emoji: '🚒', bg: '#FFF0F0', border: '#FF8787', shadow: '#FA5252', eggBg: 'radial-gradient(circle at 30% 30%, #FFE3E3, #FF8787)', eggDots: '#E03131' },
+      { id: 'plane', level: 1, en: 'Plane', zh: '小飞机', phrase: 'Plane! Whoosh!', img: 'assets/vehicles/plane.svg', emoji: '✈️', bg: '#E7F5FF', border: '#74C0FC', shadow: '#339AF0', eggBg: 'radial-gradient(circle at 30% 30%, #D0EBFF, #74C0FC)', eggDots: '#1C7ED6' },
+      { id: 'train', level: 1, en: 'Train', zh: '小火车', phrase: 'Train! Choo choo!', img: 'assets/vehicles/train.svg', emoji: '🚂', bg: '#EBFBEE', border: '#69DB7C', shadow: '#40C057', eggBg: 'radial-gradient(circle at 30% 30%, #D3F9D8, #69DB7C)', eggDots: '#2F9E44' },
+      // Level 2: 8 Expansion Words (Total 12!)
+      { id: 'car', level: 2, en: 'Car', zh: '小汽车', phrase: 'Car! Beep beep!', img: 'assets/vehicles/car.svg', emoji: '🚗', bg: '#FFF4E6', border: '#FFA94D', shadow: '#FD7E14', eggBg: 'radial-gradient(circle at 30% 30%, #FFE8CC, #FFA94D)', eggDots: '#E8590C' },
+      { id: 'boat', level: 2, en: 'Boat', zh: '小帆船', phrase: 'Boat! Splash splash!', img: 'assets/vehicles/boat.svg', emoji: '⛵', bg: '#E3FAFC', border: '#66D9E8', shadow: '#22B8CF', eggBg: 'radial-gradient(circle at 30% 30%, #C5F6FA, #66D9E8)', eggDots: '#0C8599' },
+      { id: 'bike', level: 2, en: 'Bike', zh: '自行车', phrase: 'Bike! Ring ring!', img: 'assets/vehicles/bike.svg', emoji: '🚲', bg: '#E6FCF5', border: '#63E6BE', shadow: '#20C997', eggBg: 'radial-gradient(circle at 30% 30%, #C3FAE8, #63E6BE)', eggDots: '#099268' },
+      { id: 'rocket', level: 2, en: 'Rocket', zh: '小火箭', phrase: 'Rocket! Blast off!', img: 'assets/vehicles/rocket.svg', emoji: '🚀', bg: '#F3F0FF', border: '#B197FC', shadow: '#845EF7', eggBg: 'radial-gradient(circle at 30% 30%, #E5DBFF, #B197FC)', eggDots: '#6741D9' },
+      { id: 'policecar', level: 2, en: 'Police car', zh: '警车', phrase: 'Police car! Wee-ooo!', emoji: '🚓', bg: '#E3F2FD', border: '#90CAF9', shadow: '#64B5F6', eggBg: 'radial-gradient(circle at 30% 30%, #D0EBFF, #90CAF9)', eggDots: '#1971C2' },
+      { id: 'ambulance', level: 2, en: 'Ambulance', zh: '救护车', phrase: 'Ambulance! Nee-naw!', emoji: '🚑', bg: '#FCE4EC', border: '#F48FB1', shadow: '#EC407A', eggBg: 'radial-gradient(circle at 30% 30%, #FFDEEB, #F48FB1)', eggDots: '#D6336C' },
+      { id: 'truck', level: 2, en: 'Truck', zh: '大卡车', phrase: 'Truck! Vroom vroom!', emoji: '🚚', bg: '#FFF3E0', border: '#FFCC80', shadow: '#FFA726', eggBg: 'radial-gradient(circle at 30% 30%, #FFE8CC, #FFCC80)', eggDots: '#F76707' },
+      { id: 'helicopter', level: 2, en: 'Helicopter', zh: '直升机', phrase: 'Helicopter! Whirrr!', emoji: '🚁', bg: '#E0F7FA', border: '#80DEEA', shadow: '#26C6DA', eggBg: 'radial-gradient(circle at 30% 30%, #C5F6FA, #80DEEA)', eggDots: '#0B7285' }
     ];
 
+    const VEHICLE_DICT = {
+      '出租车': { en: 'Taxi', emoji: '🚕' }, '挖掘机': { en: 'Excavator', emoji: '🚜' }, '拖拉机': { en: 'Tractor', emoji: '🚜' },
+      '地铁': { en: 'Subway', emoji: '🚇' }, '高铁': { en: 'High-speed train', emoji: '🚄' }, '轮船': { en: 'Ship', emoji: '🚢' },
+      '大轮船': { en: 'Ship', emoji: '🚢' }, '摩托车': { en: 'Motorcycle', emoji: '🏍️' }, '小摩托': { en: 'Scooter', emoji: '🛵' },
+      '滑板车': { en: 'Scooter', emoji: '🛴' }, '赛车': { en: 'Race car', emoji: '🏎️' }, '热气球': { en: 'Hot air balloon', emoji: '🎈' },
+      '飞船': { en: 'Spaceship', emoji: '🛸' }, '校车': { en: 'School bus', emoji: '🚌' }, '缆车': { en: 'Cable car', emoji: '🚠' }
+    };
+
+    const STORAGE_KEY_WORDS = 'baby_vehicle_town_words_v4';
     const STORAGE_KEY_EYE = 'baby_vehicle_town_eye_v4';
+    let allVehicles = [];
     let includeLevel2 = false, currentMode = 'egg', totalStars = 0, lastCompletedMode = 'bubble';
-    function getActiveVehicles() { return includeLevel2 ? ALL_VEHICLES : ALL_VEHICLES.filter(v => v.level === 1); }
+
+    function loadWords() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_WORDS);
+        if (raw) { const p = JSON.parse(raw); if (Array.isArray(p) && p.length >= 2) { allVehicles = p; return; } }
+      } catch (e) {}
+      allVehicles = JSON.parse(JSON.stringify(DEFAULT_VEHICLES));
+    }
+    function saveWords() { try { localStorage.setItem(STORAGE_KEY_WORDS, JSON.stringify(allVehicles)); } catch (e) {} }
+    function getActiveVehicles() {
+      if (includeLevel2) return allVehicles;
+      const base = allVehicles.filter(v => v.level === 1);
+      return base.length >= 2 ? base : allVehicles.slice(0, 4);
+    }
+    function updateLevelBtnUI() {
+      const btn = document.getElementById('levelToggleBtn');
+      const baseCount = allVehicles.filter(v => v.level === 1).length || Math.min(4, allVehicles.length);
+      btn.className = includeLevel2
+        ? 'toy-btn bg-amber-400 text-white font-bold text-xs sm:text-sm px-2.5 sm:px-3 py-1 border-2 border-white flex items-center gap-1 cursor-pointer'
+        : 'toy-btn bg-emerald-100 text-emerald-700 font-bold text-xs sm:text-sm px-2.5 sm:px-3 py-1 border-2 border-white flex items-center gap-1 cursor-pointer';
+      document.getElementById('levelToggleIcon').textContent = includeLevel2 ? '🌟' : '🌱';
+      document.getElementById('levelToggleText').textContent = includeLevel2 ? `全部 ${allVehicles.length} 词` : `基础 ${baseCount} 词`;
+    }
 
     let audioCtx = null, preferredVoice = null;
     function ensureAudio() {
-      try {
-        if (!audioCtx) { const Ctx = window.AudioContext || window.webkitAudioContext; if (Ctx) audioCtx = new Ctx(); }
-        if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
-      } catch (e) {}
+      try { if (!audioCtx) { const Ctx = window.AudioContext || window.webkitAudioContext; if (Ctx) audioCtx = new Ctx(); } if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume(); } catch (e) {}
     }
-
     function playSound(type) {
       try {
-        ensureAudio(); if (!audioCtx) return;
-        const now = audioCtx.currentTime;
+        ensureAudio(); if (!audioCtx) return; const now = audioCtx.currentTime;
         const tone = (f1, f2, dur, wave='sine', vol=0.24, delay=0) => {
           const o = audioCtx.createOscillator(), g = audioCtx.createGain();
-          o.type = wave; const t = now + delay;
-          o.frequency.setValueAtTime(f1, t);
+          o.type = wave; const t = now + delay; o.frequency.setValueAtTime(f1, t);
           if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + dur);
-          g.gain.setValueAtTime(vol, t);
-          g.gain.exponentialRampToValueAtTime(0.001, t + dur + 0.01);
-          o.connect(g); g.connect(audioCtx.destination);
-          o.start(t); o.stop(t + dur + 0.02);
+          g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur + 0.01);
+          o.connect(g); g.connect(audioCtx.destination); o.start(t); o.stop(t + dur + 0.02);
         };
         if (type === 'knock') tone(240, 140, 0.08, 'triangle', 0.28);
         else if (type === 'pop') tone(340, 980, 0.1);
@@ -363,7 +323,6 @@
         else if (type === 'fanfare') [523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5].forEach((f, i) => tone(f, null, 0.22, 'triangle', 0.22, i * 0.09));
       } catch (e) {}
     }
-
     function initSpeechVoice() {
       if (!('speechSynthesis' in window)) return;
       const vs = window.speechSynthesis.getVoices();
@@ -371,49 +330,28 @@
     }
     if ('speechSynthesis' in window) { initSpeechVoice(); window.speechSynthesis.onvoiceschanged = initSpeechVoice; }
 
-    let speechToken = 0;
-    let activeUtterance = null;
+    let speechToken = 0, activeUtterance = null;
     function speakText(text, onEnd = null) {
       const tok = ++speechToken;
       if (!('speechSynthesis' in window)) { setTimeout(() => onEnd && onEnd(), 800); return; }
       if (!preferredVoice) initSpeechVoice();
-      try {
-        if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
-          window.speechSynthesis.cancel();
-        }
-        window.speechSynthesis.resume();
-      } catch (e) {}
-      const u = new SpeechSynthesisUtterance(text);
-      activeUtterance = u;
-      u.lang = 'en-US';
-      if (preferredVoice) u.voice = preferredVoice;
-      u.rate = 0.8;
-      u.pitch = 1.15;
-      u.volume = 1.0;
+      try { if (window.speechSynthesis.speaking || window.speechSynthesis.pending) window.speechSynthesis.cancel(); window.speechSynthesis.resume(); } catch (e) {}
+      const u = new SpeechSynthesisUtterance(text); activeUtterance = u;
+      u.lang = 'en-US'; if (preferredVoice) u.voice = preferredVoice;
+      u.rate = 0.8; u.pitch = 1.15; u.volume = 1.0;
       let done = false;
       const fin = () => { if (done) return; done = true; clearTimeout(tm); if (tok === speechToken && onEnd) onEnd(); };
-      u.onend = fin; u.onerror = fin;
-      window.speechSynthesis.speak(u);
+      u.onend = fin; u.onerror = fin; window.speechSynthesis.speak(u);
       const tm = setTimeout(fin, 2500);
     }
 
     function switchMode(mode) {
-      ensureAudio();
-      currentMode = mode;
-      stopBubbleRound();
-      stopSliceRound();
-
+      ensureAudio(); currentMode = mode; stopBubbleRound(); stopSliceRound();
       document.querySelectorAll('.mode-tab').forEach(b => {
         const on = b.dataset.mode === mode;
-        b.classList.toggle('ring-4', on);
-        b.classList.toggle('ring-slate-900/20', on);
-        b.classList.toggle('scale-105', on);
+        b.classList.toggle('ring-4', on); b.classList.toggle('ring-slate-900/20', on); b.classList.toggle('scale-105', on);
       });
-
-      ['egg', 'bubble', 'slice'].forEach(k => {
-        document.getElementById(`${k}ModeView`).classList.toggle('hidden', k !== mode);
-      });
-
+      ['egg', 'bubble', 'slice'].forEach(k => document.getElementById(`${k}ModeView`).classList.toggle('hidden', k !== mode));
       if (mode === 'egg') renderEggGrid();
       else if (mode === 'bubble') startBubbleRound();
       else if (mode === 'slice') startSliceRound();
@@ -422,60 +360,30 @@
     // MODE 1: 🥚 敲彩蛋
     let eggStates = {};
     function renderEggGrid() {
-      const list = getActiveVehicles();
-      const grid = document.getElementById('eggGrid');
+      const list = getActiveVehicles(), grid = document.getElementById('eggGrid');
       grid.innerHTML = '';
-      grid.className = list.length <= 4
-        ? 'w-full flex-1 min-h-0 grid grid-cols-2 grid-rows-2 gap-3.5 sm:gap-5'
-        : 'w-full flex-1 min-h-0 grid grid-cols-2 sm:grid-cols-4 grid-rows-4 sm:grid-rows-2 gap-2.5 sm:gap-3.5';
-
+      if (list.length <= 4) {
+        grid.className = 'w-full flex-1 min-h-0 grid grid-cols-2 grid-rows-2 gap-3.5 sm:gap-5';
+      } else {
+        grid.className = 'allow-scroll w-full flex-1 min-h-0 overflow-y-auto grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 pb-2 auto-rows-[165px]';
+      }
       list.forEach(v => {
         const state = eggStates[v.id] || 0;
-        const card = document.createElement('button');
-        card.type = 'button';
+        const card = document.createElement('button'); card.type = 'button';
         card.className = 'sticker-card w-full h-full flex flex-col items-center justify-center p-2.5 border-4 cursor-pointer focus:outline-none';
-        card.style.backgroundColor = v.bg;
-        card.style.borderColor = v.border;
-        card.style.setProperty('--card-shadow', v.shadow);
-
+        card.style.backgroundColor = v.bg || '#E7F5FF'; card.style.borderColor = v.border || '#74C0FC'; card.style.setProperty('--card-shadow', v.shadow || '#339AF0');
         if (state < 2) {
-          card.innerHTML = `
-            <div class="egg-shape flex items-center justify-center" style="background:${v.eggBg}">
-              <div class="w-4 h-4 rounded-full absolute top-5 left-5 opacity-70" style="background:${v.eggDots}"></div>
-              <div class="w-5 h-5 rounded-full absolute bottom-6 right-5 opacity-60" style="background:${v.eggDots}"></div>
-              ${state === 1 ? `<svg viewBox="0 0 100 120" class="absolute inset-0 w-full h-full"><path d="M18 58 L38 48 L52 66 L68 50 L84 62" fill="none" stroke="#4A2C1D" stroke-width="5" stroke-linecap="round"/></svg>` : ''}
-            </div>
-            <span class="mt-1.5 text-xs sm:text-sm font-bold text-slate-500 bg-white/80 px-3 py-0.5 rounded-full">
-              ${state === 0 ? '👆 点我敲一敲' : '💥 再点一下！'}
-            </span>
-          `;
+          card.innerHTML = `<div class="egg-shape flex items-center justify-center" style="background:${v.eggBg || 'radial-gradient(circle at 30% 30%, #D0EBFF, #74C0FC)'}"><div class="w-4 h-4 rounded-full absolute top-5 left-5 opacity-70" style="background:${v.eggDots || '#1C7ED6'}"></div><div class="w-5 h-5 rounded-full absolute bottom-6 right-5 opacity-60" style="background:${v.eggDots || '#1C7ED6'}"></div>${state === 1 ? `<svg viewBox="0 0 100 120" class="absolute inset-0 w-full h-full"><path d="M18 58 L38 48 L52 66 L68 50 L84 62" fill="none" stroke="#4A2C1D" stroke-width="5" stroke-linecap="round"/></svg>` : ''}</div><span class="mt-1.5 text-xs sm:text-sm font-bold text-slate-500 bg-white/80 px-3 py-0.5 rounded-full">${state === 0 ? '👆 点我敲一敲' : '💥 再点一下！'}</span>`;
         } else {
           const imgSize = list.length <= 4 ? 'w-28 h-28 sm:w-36 sm:h-36' : 'w-20 h-20 sm:w-24 sm:h-24';
-          card.innerHTML = `
-            <div class="sticker-img-wrap ${imgSize} p-1.5 anim-pop-reveal">
-              <img src="${v.img}" alt="${v.en}" class="w-full h-full object-contain" />
-            </div>
-            <span class="mt-1 text-lg sm:text-xl font-bold text-slate-800 bg-white/90 px-3 py-0.5 rounded-full">${v.en}</span>
-          `;
+          card.innerHTML = `<div class="sticker-img-wrap ${imgSize} p-1.5 anim-pop-reveal">${renderVisual(v, 'w-full h-full object-contain', 'text-5xl sm:text-6xl leading-none')}</div><span class="mt-1 text-base sm:text-xl font-bold text-slate-800 bg-white/90 px-3 py-0.5 rounded-full">${v.en}</span>`;
         }
-
         bindToddlerTap(card, (e) => {
-          ensureAudio();
-          const rect = card.getBoundingClientRect();
-          const cx = e.clientX || (rect.left + rect.width / 2);
-          const cy = e.clientY || (rect.top + rect.height / 2);
+          ensureAudio(); const rect = card.getBoundingClientRect(), cx = e.clientX || (rect.left + rect.width / 2), cy = e.clientY || (rect.top + rect.height / 2);
           const cur = eggStates[v.id] || 0;
-          if (cur === 0) {
-            eggStates[v.id] = 1; playSound('knock'); renderEggGrid();
-            const c = grid.children[list.indexOf(v)];
-            if (c) triggerCssAnim(c.querySelector('.egg-shape'), 'anim-egg-wobble');
-          } else if (cur === 1) {
-            eggStates[v.id] = 2; playSound('pop'); setTimeout(() => playSound('chime'), 70);
-            burstParticles(cx, cy, ['⭐', '✨', '🎉'], 12); renderEggGrid(); speakText(v.phrase);
-          } else {
-            playSound('pop'); triggerCssAnim(card.querySelector('.sticker-img-wrap'), 'anim-jelly');
-            burstParticles(cx, cy, ['⭐', '✨'], 8); speakText(v.phrase);
-          }
+          if (cur === 0) { eggStates[v.id] = 1; playSound('knock'); renderEggGrid(); const c = grid.children[list.indexOf(v)]; if (c) triggerCssAnim(c.querySelector('.egg-shape'), 'anim-egg-wobble'); }
+          else if (cur === 1) { eggStates[v.id] = 2; playSound('pop'); setTimeout(() => playSound('chime'), 70); burstParticles(cx, cy, ['⭐', '✨', '🎉'], 12); renderEggGrid(); speakText(v.phrase || v.en); }
+          else { playSound('pop'); triggerCssAnim(card.querySelector('.sticker-img-wrap'), 'anim-jelly'); burstParticles(cx, cy, ['⭐', '✨'], 8); speakText(v.phrase || v.en); }
         });
         grid.appendChild(card);
       });
@@ -483,184 +391,105 @@
 
     // MODE 2: 🫧 戳泡泡
     const BUBBLE_GOAL = 6;
-    let bubbleScore = 0, bubbleTarget = null, lastBubbleId = null;
-    let isBubbleActive = false, bubbleSpawnTimer = null, lastBubbleLane = -1;
-
+    let bubbleScore = 0, bubbleTarget = null, lastBubbleId = null, isBubbleActive = false, bubbleSpawnTimer = null, lastBubbleLane = -1;
     function startBubbleRound() {
-      stopBubbleRound();
-      bubbleScore = 0; isBubbleActive = true;
+      stopBubbleRound(); bubbleScore = 0; isBubbleActive = true;
       document.getElementById('bubbleProgressText').textContent = `0 / ${BUBBLE_GOAL}`;
-      pickBubbleTarget(true);
-      spawnBubble(true);
+      pickBubbleTarget(true); spawnBubble(true);
       setTimeout(() => { if (isBubbleActive) spawnBubble(false); }, 550);
       setTimeout(() => { if (isBubbleActive) spawnBubble(false); }, 1100);
       bubbleSpawnTimer = setInterval(() => {
         if (!isBubbleActive || currentMode !== 'bubble') return;
         const nodes = document.getElementById('bubbleLayer').querySelectorAll('.bubble-wrapper');
         const hasTarget = Array.from(nodes).some(n => n.dataset.vid === bubbleTarget?.id && n.dataset.popped !== '1');
-        if (!hasTarget && bubbleTarget) spawnBubble(true);
-        else if (nodes.length < 5) spawnBubble(false);
+        if (!hasTarget && bubbleTarget) spawnBubble(true); else if (nodes.length < 5) spawnBubble(false);
       }, 1150);
     }
-
-    function stopBubbleRound() {
-      isBubbleActive = false;
-      if (bubbleSpawnTimer) { clearInterval(bubbleSpawnTimer); bubbleSpawnTimer = null; }
-      const layer = document.getElementById('bubbleLayer');
-      if (layer) layer.innerHTML = '';
-    }
-
+    function stopBubbleRound() { isBubbleActive = false; if (bubbleSpawnTimer) { clearInterval(bubbleSpawnTimer); bubbleSpawnTimer = null; } const l = document.getElementById('bubbleLayer'); if (l) l.innerHTML = ''; }
     function pickBubbleTarget(announce) {
-      const list = getActiveVehicles();
-      const pool = list.length > 1 ? list.filter(v => v.id !== lastBubbleId) : list;
-      bubbleTarget = pool[Math.floor(Math.random() * pool.length)];
-      lastBubbleId = bubbleTarget.id;
+      const list = getActiveVehicles(), pool = list.length > 1 ? list.filter(v => v.id !== lastBubbleId) : list;
+      bubbleTarget = pool[Math.floor(Math.random() * pool.length)]; lastBubbleId = bubbleTarget.id;
       if (announce && isBubbleActive) speakText(bubbleTarget.en);
     }
-
     function spawnBubble(forceTarget) {
       if (!isBubbleActive) return;
-      const stage = document.getElementById('bubbleStage'), layer = document.getElementById('bubbleLayer');
-      const list = getActiveVehicles();
+      const stage = document.getElementById('bubbleStage'), layer = document.getElementById('bubbleLayer'), list = getActiveVehicles();
       const v = (forceTarget && bubbleTarget) ? bubbleTarget : list[Math.floor(Math.random() * list.length)];
-      const stageH = stage.clientHeight || 420;
-      const size = 104 + Math.floor(Math.random() * 18);
-      const dur = 8.8 + Math.random() * 2.2;
-      const lanes = [8, 26, 44, 62, 76];
-      let lane = Math.floor(Math.random() * lanes.length);
-      if (lane === lastBubbleLane) lane = (lane + 1) % lanes.length;
-      lastBubbleLane = lane;
-
-      const wrap = document.createElement('div');
-      wrap.className = 'bubble-wrapper';
-      wrap.dataset.vid = v.id; wrap.dataset.popped = '0';
-      wrap.style.left = lanes[lane] + '%';
-      wrap.style.setProperty('--float-duration', dur + 's');
-      wrap.style.setProperty('--travel-dist', (stageH + size + 160) + 'px');
-
-      const btn = document.createElement('button');
-      btn.type = 'button'; btn.className = 'soap-bubble p-3 focus:outline-none';
-      btn.style.setProperty('--bubble-size', size + 'px');
-      btn.style.setProperty('--bubble-tint', v.border + '66');
-      btn.innerHTML = `<img src="${v.img}" alt="${v.en}" class="w-full h-full object-contain drop-shadow-sm" />`;
-
+      const stageH = stage.clientHeight || 420, size = 104 + Math.floor(Math.random() * 18), dur = 8.8 + Math.random() * 2.2;
+      const lanes = [8, 26, 44, 62, 76]; let lane = Math.floor(Math.random() * lanes.length);
+      if (lane === lastBubbleLane) lane = (lane + 1) % lanes.length; lastBubbleLane = lane;
+      const wrap = document.createElement('div'); wrap.className = 'bubble-wrapper'; wrap.dataset.vid = v.id; wrap.dataset.popped = '0';
+      wrap.style.left = lanes[lane] + '%'; wrap.style.setProperty('--float-duration', dur + 's'); wrap.style.setProperty('--travel-dist', (stageH + size + 160) + 'px');
+      const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'soap-bubble p-3 focus:outline-none';
+      btn.style.setProperty('--bubble-size', size + 'px'); btn.style.setProperty('--bubble-tint', (v.border || '#74C0FC') + '66');
+      btn.innerHTML = renderVisual(v, 'w-full h-full object-contain drop-shadow-sm', 'text-5xl leading-none');
       btn.addEventListener('pointerdown', (e) => {
-        if (e.isPrimary === false) return;
-        e.preventDefault();
-        if (wrap.dataset.popped === '1' || !isBubbleActive) return;
-        wrap.dataset.popped = '1';
-        ensureAudio();
-        const r = btn.getBoundingClientRect();
-        const bx = r.left + r.width / 2, by = r.top + r.height / 2;
-        wrap.remove();
-
+        if (e.isPrimary === false || wrap.dataset.popped === '1' || !isBubbleActive) return;
+        wrap.dataset.popped = '1'; ensureAudio();
+        const r = btn.getBoundingClientRect(), bx = r.left + r.width / 2, by = r.top + r.height / 2; wrap.remove();
         if (v.id === bubbleTarget?.id) {
-          playSound('pop'); setTimeout(() => playSound('chime'), 60);
-          burstParticles(bx, by, ['⭐', '✨', '🎉', '🫧'], 14);
-          showFloatingTag(bx, by, `${v.en}!`, true);
-          earnStar(); bubbleScore++;
+          playSound('pop'); setTimeout(() => playSound('chime'), 60); burstParticles(bx, by, ['⭐', '✨', '🎉', '🫧'], 14);
+          showFloatingTag(bx, by, `${v.en}!`, true); earnStar(); bubbleScore++;
           document.getElementById('bubbleProgressText').textContent = `${bubbleScore} / ${BUBBLE_GOAL}`;
           if (bubbleScore >= BUBBLE_GOAL) setTimeout(() => { if (isBubbleActive) finishRound('bubble', bubbleScore); }, 420);
           else setTimeout(() => { if (isBubbleActive) pickBubbleTarget(true); }, 500);
-        } else {
-          playSound('softPop');
-          showFloatingTag(bx, by, v.en, false);
-        }
-      }, { passive: false });
-
+        } else { playSound('softPop'); showFloatingTag(bx, by, v.en, false); }
+      });
       wrap.appendChild(btn); layer.appendChild(wrap);
       setTimeout(() => { if (wrap.parentNode) wrap.remove(); }, dur * 1000 + 200);
     }
 
-    // MODE 3: ⚔️ 彩虹划划乐 (Target-Only Clean Audio)
+    // MODE 3: ⚔️ 彩虹划划乐
     const SLICE_GOAL = 6;
-    let sliceActive = false, sliceScore = 0, sliceTarget = null, lastSliceId = null;
-    let sliceItems = [], sliceTrail = [], sliceRafId = null, sliceSpawnId = null, isSlicingPointer = false;
-
+    let sliceActive = false, sliceScore = 0, sliceTarget = null, lastSliceId = null, sliceItems = [], sliceTrail = [], sliceRafId = null, sliceSpawnId = null, isSlicingPointer = false;
     function startSliceRound() {
-      stopSliceRound();
-      sliceActive = true; sliceScore = 0; sliceItems = []; sliceTrail = [];
+      stopSliceRound(); sliceActive = true; sliceScore = 0; sliceItems = []; sliceTrail = [];
       document.getElementById('sliceProgressText').textContent = `0 / ${SLICE_GOAL}`;
-      document.getElementById('sliceEntityLayer').innerHTML = '';
-      resizeSliceCanvas();
-      pickSliceTarget(true);
-      spawnSliceItem(true);
+      document.getElementById('sliceEntityLayer').innerHTML = ''; resizeSliceCanvas(); pickSliceTarget(true); spawnSliceItem(true);
       sliceSpawnId = setInterval(() => {
         if (!sliceActive || currentMode !== 'slice') return;
         const hasTarget = sliceItems.some(it => !it.sliced && it.v.id === sliceTarget?.id);
-        if (!hasTarget && sliceTarget) spawnSliceItem(true);
-        else if (sliceItems.length < 4) spawnSliceItem(false);
+        if (!hasTarget && sliceTarget) spawnSliceItem(true); else if (sliceItems.length < 4) spawnSliceItem(false);
       }, 1450);
       sliceLoop();
     }
-
-    function stopSliceRound() {
-      sliceActive = false; isSlicingPointer = false;
-      if (sliceRafId) { cancelAnimationFrame(sliceRafId); sliceRafId = null; }
-      if (sliceSpawnId) { clearInterval(sliceSpawnId); sliceSpawnId = null; }
-      sliceItems = []; sliceTrail = [];
-      const layer = document.getElementById('sliceEntityLayer');
-      if (layer) layer.innerHTML = '';
-    }
-
-    function resizeSliceCanvas() {
-      const stage = document.getElementById('sliceStage'), canvas = document.getElementById('sliceCanvas');
-      if (!stage || !canvas) return;
-      canvas.width = stage.clientWidth; canvas.height = stage.clientHeight;
-    }
-
+    function stopSliceRound() { sliceActive = false; isSlicingPointer = false; if (sliceRafId) { cancelAnimationFrame(sliceRafId); sliceRafId = null; } if (sliceSpawnId) { clearInterval(sliceSpawnId); sliceSpawnId = null; } sliceItems = []; sliceTrail = []; const l = document.getElementById('sliceEntityLayer'); if (l) l.innerHTML = ''; }
+    function resizeSliceCanvas() { const s = document.getElementById('sliceStage'), c = document.getElementById('sliceCanvas'); if (s && c) { c.width = s.clientWidth; c.height = s.clientHeight; } }
     function pickSliceTarget(announce) {
-      const list = getActiveVehicles();
-      const pool = list.length > 1 ? list.filter(v => v.id !== lastSliceId) : list;
-      sliceTarget = pool[Math.floor(Math.random() * pool.length)];
-      lastSliceId = sliceTarget.id;
+      const list = getActiveVehicles(), pool = list.length > 1 ? list.filter(v => v.id !== lastSliceId) : list;
+      sliceTarget = pool[Math.floor(Math.random() * pool.length)]; lastSliceId = sliceTarget.id;
       if (announce && sliceActive) speakText(`Slice the ${sliceTarget.en}!`);
     }
-
     function spawnSliceItem(forceTarget) {
-      const stage = document.getElementById('sliceStage'), layer = document.getElementById('sliceEntityLayer');
-      if (!stage || !layer) return;
-      const list = getActiveVehicles();
-      const v = (forceTarget && sliceTarget) ? sliceTarget : list[Math.floor(Math.random() * list.length)];
+      const stage = document.getElementById('sliceStage'), layer = document.getElementById('sliceEntityLayer'); if (!stage || !layer) return;
+      const list = getActiveVehicles(), v = (forceTarget && sliceTarget) ? sliceTarget : list[Math.floor(Math.random() * list.length)];
       const W = stage.clientWidth || 600, H = stage.clientHeight || 400, size = 108;
       const x = 90 + Math.random() * Math.max(80, W - 180), y = H + 55;
-      const vy = -(Math.sqrt(2 * 0.14 * (H * 0.72 + 40)));
-      const vx = (x < W / 2 ? 1 : -1) * (0.6 + Math.random() * 1.1);
-
+      const vy = -(Math.sqrt(2 * 0.14 * (H * 0.72 + 40))), vx = (x < W / 2 ? 1 : -1) * (0.6 + Math.random() * 1.1);
       const el = document.createElement('div');
-      Object.assign(el.style, { position: 'absolute', width: size+'px', height: size+'px', borderRadius: '28px', background: v.bg, border: `4px solid ${v.border}`, boxShadow: '0 10px 22px rgba(0,0,0,0.35)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '10px' });
-      el.innerHTML = `<img src="${v.img}" class="w-full h-full object-contain"/>`;
+      Object.assign(el.style, { position: 'absolute', width: size+'px', height: size+'px', borderRadius: '28px', background: v.bg || '#FFF', border: `4px solid ${v.border || '#74C0FC'}`, boxShadow: '0 10px 22px rgba(0,0,0,0.35)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '10px' });
+      el.innerHTML = renderVisual(v, 'w-full h-full object-contain', 'text-5xl leading-none');
       layer.appendChild(el);
       sliceItems.push({ v, el, x, y, vx, vy, size, rot: 0, vrot: (Math.random() - 0.5) * 2.2, sliced: false });
     }
-
     function checkSliceHit(px, py) {
       const stageRect = document.getElementById('sliceStage').getBoundingClientRect();
       sliceItems.forEach(item => {
         if (item.sliced || Math.hypot(px - item.x, py - item.y) > item.size * 0.62) return;
-        item.sliced = true; item.el.remove();
-        ensureAudio();
+        item.sliced = true; item.el.remove(); ensureAudio();
         const gx = stageRect.left + item.x, gy = stageRect.top + item.y;
         if (sliceTarget && item.v.id === sliceTarget.id) {
-          playSound('slash'); setTimeout(() => playSound('chime'), 60);
-          burstParticles(gx, gy, ['⭐', '✨', '💥', '🎉'], 16);
-          showFloatingTag(gx, gy, `${item.v.en}!`, true);
-          earnStar(); sliceScore++;
+          playSound('slash'); setTimeout(() => playSound('chime'), 60); burstParticles(gx, gy, ['⭐', '✨', '💥', '🎉'], 16);
+          showFloatingTag(gx, gy, `${item.v.en}!`, true); earnStar(); sliceScore++;
           document.getElementById('sliceProgressText').textContent = `${sliceScore} / ${SLICE_GOAL}`;
           if (sliceScore >= SLICE_GOAL) setTimeout(() => { if (sliceActive) finishRound('slice', sliceScore); }, 420);
           else setTimeout(() => { if (sliceActive) pickSliceTarget(true); }, 520);
-        } else {
-          playSound('softPop');
-          burstParticles(gx, gy, ['✨', '💨'], 6);
-          showFloatingTag(gx, gy, item.v.en, false);
-        }
+        } else { playSound('softPop'); burstParticles(gx, gy, ['✨', '💨'], 6); showFloatingTag(gx, gy, item.v.en, false); }
       });
     }
-
     function sliceLoop() {
       if (!sliceActive) return;
-      const stage = document.getElementById('sliceStage'), canvas = document.getElementById('sliceCanvas'), ctx = canvas.getContext('2d');
-      const H = stage.clientHeight || 400;
+      const stage = document.getElementById('sliceStage'), canvas = document.getElementById('sliceCanvas'), ctx = canvas.getContext('2d'), H = stage.clientHeight || 400;
       sliceItems = sliceItems.filter(it => {
         if (it.sliced) return false;
         it.x += it.vx; it.y += it.vy; it.vy += 0.14; it.rot += it.vrot;
@@ -669,105 +498,122 @@
         return true;
       });
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      const now = Date.now();
-      sliceTrail = sliceTrail.filter(pt => now - pt.t < 240);
+      const now = Date.now(); sliceTrail = sliceTrail.filter(pt => now - pt.t < 240);
       for (let i = 1; i < sliceTrail.length; i++) {
         const p0 = sliceTrail[i - 1], p1 = sliceTrail[i], alpha = Math.max(0, 1 - (now - p1.t) / 240);
         ctx.beginPath(); ctx.moveTo(p0.x, p0.y); ctx.lineTo(p1.x, p1.y);
-        ctx.strokeStyle = `hsla(${(i * 18 + now * 0.25) % 360}, 95%, 65%, ${alpha})`;
-        ctx.lineWidth = 10 * alpha + 3; ctx.lineCap = 'round'; ctx.stroke();
+        ctx.strokeStyle = `hsla(${(i * 18 + now * 0.25) % 360}, 95%, 65%, ${alpha})`; ctx.lineWidth = 10 * alpha + 3; ctx.lineCap = 'round'; ctx.stroke();
       }
       sliceRafId = requestAnimationFrame(sliceLoop);
+    }
+
+    // PARENT WORD MANAGER
+    function openWordManager() { stopBubbleRound(); stopSliceRound(); document.getElementById('managerFeedback').textContent = ''; renderWordChips(); document.getElementById('wordManagerModal').classList.remove('hidden'); }
+    function closeWordManager() { document.getElementById('wordManagerModal').classList.add('hidden'); updateLevelBtnUI(); switchMode(currentMode); }
+    function renderWordChips() {
+      document.getElementById('managerDeckCount').textContent = allVehicles.length;
+      const box = document.getElementById('wordChipsContainer'); box.innerHTML = '';
+      allVehicles.forEach(v => {
+        const chip = document.createElement('div');
+        chip.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-full border-2 text-xs font-bold text-slate-700';
+        chip.style.backgroundColor = v.bg || '#E7F5FF'; chip.style.borderColor = v.border || '#74C0FC';
+        chip.innerHTML = `<span>${v.emoji || '🚗'}</span><span>${v.zh}</span><span class="text-slate-500">(${v.en})</span><button type="button" data-del="${v.id}" class="ml-0.5 w-4 h-4 rounded-full bg-white text-slate-500 flex items-center justify-center cursor-pointer">✕</button>`;
+        chip.querySelector('[data-del]').addEventListener('click', () => {
+          if (allVehicles.length <= 2) { document.getElementById('managerFeedback').textContent = '至少保留 2 个单词哦！'; return; }
+          allVehicles = allVehicles.filter(x => x.id !== v.id); saveWords(); renderWordChips();
+        });
+        box.appendChild(chip);
+      });
+    }
+    function handleBatchAdd() {
+      ensureAudio();
+      const raw = document.getElementById('batchWordInput').value.trim(), fb = document.getElementById('managerFeedback');
+      if (!raw) { fb.textContent = '请输入中文交通工具名，例如：出租车、挖掘机、地铁'; return; }
+      const names = raw.split(/[\s,，、;；\n\r]+/).map(s => s.trim()).filter(Boolean);
+      const added = [], unknown = [];
+      names.forEach((zh, i) => {
+        const d = VEHICLE_DICT[zh];
+        if (!d) { unknown.push(zh); return; }
+        if (allVehicles.some(x => x.zh === zh || x.en.toLowerCase() === d.en.toLowerCase())) return;
+        allVehicles.push({ id: 'custom_' + Date.now() + '_' + i, level: 2, zh, en: d.en, phrase: `${d.en}!`, emoji: d.emoji, bg: '#E7F5FF', border: '#74C0FC', shadow: '#339AF0' });
+        added.push(`${d.emoji}${zh}(${d.en})`);
+      });
+      if (added.length) { includeLevel2 = true; saveWords(); renderWordChips(); document.getElementById('batchWordInput').value = ''; playSound('chime'); }
+      fb.textContent = [added.length ? `✅ 已添加：${added.join('、')}` : '', unknown.length ? `⚠️ 未收录“${unknown.join('、')}”，可下方手动添加` : ''].filter(Boolean).join('；') || '已在词库中啦！';
+    }
+    function handleManualAdd() {
+      ensureAudio();
+      const zh = document.getElementById('manualZhInput').value.trim(), en = document.getElementById('manualEnInput').value.trim(), emoji = document.getElementById('manualEmojiInput').value.trim() || '🚗';
+      const fb = document.getElementById('managerFeedback');
+      if (!zh || !en) { fb.textContent = '请同时填写中文名和英文名！'; return; }
+      const cap = en.charAt(0).toUpperCase() + en.slice(1);
+      allVehicles.push({ id: 'manual_' + Date.now(), level: 2, zh, en: cap, phrase: `${cap}!`, emoji, bg: '#FFF9DB', border: '#FFD43B', shadow: '#FAB005' });
+      includeLevel2 = true; saveWords(); renderWordChips();
+      document.getElementById('manualZhInput').value = ''; document.getElementById('manualEnInput').value = '';
+      playSound('chime'); speakText(cap); fb.textContent = `✅ 已添加：${emoji} ${zh} (${cap})`;
     }
 
     // SUMMARY, EYE-REST & FX
     function getEyeCount() { const v = parseInt(localStorage.getItem(STORAGE_KEY_EYE), 10); return isNaN(v) ? 0 : v; }
     function setEyeCount(v) { try { localStorage.setItem(STORAGE_KEY_EYE, String(v)); } catch (e) {} }
-
     function finishRound(mode, score) {
-      lastCompletedMode = mode; stopBubbleRound(); stopSliceRound();
-      playSound('fanfare'); celebrateBalloons();
+      lastCompletedMode = mode; stopBubbleRound(); stopSliceRound(); playSound('fanfare'); celebrateBalloons();
       const eye = getEyeCount() + 1; setEyeCount(eye);
       if (eye >= 3) { document.getElementById('eyeRestModal').classList.remove('hidden'); return; }
       document.getElementById('summaryStarsValue').textContent = `+${score} ⭐`;
       document.getElementById('summaryRoundsCycle').textContent = `${eye} / 3 局`;
       document.getElementById('roundSummaryModal').classList.remove('hidden');
     }
-
     function earnStar() {
-      totalStars++;
-      document.getElementById('starCountText').textContent = totalStars;
-      const filled = totalStars % 5 === 0 ? 5 : totalStars % 5;
-      document.getElementById('starSlots').innerHTML = [1,2,3,4,5].map(i => i <= filled ? '<span class="inline-block scale-110">⭐</span>' : '<span class="text-amber-300">☆</span>').join('');
+      totalStars++; document.getElementById('starCountText').textContent = totalStars;
+      const f = totalStars % 5 === 0 ? 5 : totalStars % 5;
+      document.getElementById('starSlots').innerHTML = [1,2,3,4,5].map(i => i <= f ? '<span class="inline-block scale-110">⭐</span>' : '<span class="text-amber-300">☆</span>').join('');
       if (totalStars % 5 === 0) celebrateBalloons();
     }
-
     function celebrateBalloons() {
       const icons = ['🎈', '🎉', '🎊', '🌟', '🚀'];
-      for (let i = 0; i < 10; i++) {
-        const b = document.createElement('div'); b.className = 'party-balloon'; b.textContent = icons[i % icons.length];
-        b.style.left = (6 + Math.random() * 86) + 'vw'; b.style.animationDelay = (Math.random() * 0.4) + 's';
-        document.body.appendChild(b); setTimeout(() => b.remove(), 2400);
-      }
+      for (let i = 0; i < 10; i++) { const b = document.createElement('div'); b.className = 'party-balloon'; b.textContent = icons[i % icons.length]; b.style.left = (6 + Math.random() * 86) + 'vw'; b.style.animationDelay = (Math.random() * 0.4) + 's'; document.body.appendChild(b); setTimeout(() => b.remove(), 2400); }
     }
-
     function showFloatingTag(x, y, text, ok) {
-      const t = document.createElement('div');
-      t.className = `float-word-tag font-bold px-3.5 py-1 rounded-full shadow-md border-2 border-white ${ok ? 'bg-emerald-500 text-white text-lg' : 'bg-white/90 text-sky-700 text-sm'}`;
-      t.textContent = text; t.style.left = x + 'px'; t.style.top = y + 'px';
-      document.body.appendChild(t); setTimeout(() => t.remove(), 900);
+      const t = document.createElement('div'); t.className = `float-word-tag font-bold px-3.5 py-1 rounded-full shadow-md border-2 border-white ${ok ? 'bg-emerald-500 text-white text-lg' : 'bg-white/90 text-sky-700 text-sm'}`;
+      t.textContent = text; t.style.left = x + 'px'; t.style.top = y + 'px'; document.body.appendChild(t); setTimeout(() => t.remove(), 900);
     }
-
     function triggerCssAnim(el, cls) { if (!el) return; el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
-
     function burstParticles(x, y, symbols, count) {
       for (let i = 0; i < count; i++) {
-        const p = document.createElement('div'); p.className = 'burst-item';
-        p.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        const p = document.createElement('div'); p.className = 'burst-item'; p.textContent = symbols[Math.floor(Math.random() * symbols.length)];
         const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4, dist = 50 + Math.random() * 75;
-        p.style.left = x + 'px'; p.style.top = y + 'px';
-        p.style.setProperty('--tx', Math.cos(angle) * dist + 'px');
-        p.style.setProperty('--ty', (Math.sin(angle) * dist - 30) + 'px');
-        p.style.setProperty('--rot', ((Math.random() - 0.5) * 200) + 'deg');
+        p.style.left = x + 'px'; p.style.top = y + 'px'; p.style.setProperty('--tx', Math.cos(angle) * dist + 'px'); p.style.setProperty('--ty', (Math.sin(angle) * dist - 30) + 'px'); p.style.setProperty('--rot', ((Math.random() - 0.5) * 200) + 'deg');
         document.body.appendChild(p); setTimeout(() => p.remove(), 820);
       }
     }
 
     window.addEventListener('DOMContentLoaded', () => {
-      // MUST use native click on iPadOS Safari to unlock SpeechSynthesis & Web Audio
+      loadWords(); updateLevelBtnUI();
+
       document.getElementById('startPlayBtn').addEventListener('click', () => {
-        ensureAudio();
-        initSpeechVoice();
+        ensureAudio(); initSpeechVoice();
         const ov = document.getElementById('splashOverlay');
-        if (ov) {
-          ov.classList.add('opacity-0', 'pointer-events-none', 'transition-opacity', 'duration-300');
-          setTimeout(() => ov.remove(), 320);
-        }
-        playSound('fanfare');
-        speakText("Let's play!");
+        if (ov) { ov.classList.add('opacity-0', 'pointer-events-none', 'transition-opacity', 'duration-300'); setTimeout(() => ov.remove(), 320); }
+        playSound('fanfare'); speakText("Let's play!");
       });
 
-      bindToddlerTap(document.getElementById('levelToggleBtn'), () => {
-        ensureAudio(); includeLevel2 = !includeLevel2;
-        const btn = document.getElementById('levelToggleBtn');
-        btn.className = includeLevel2
-          ? 'toy-btn bg-amber-400 text-white font-bold text-xs sm:text-sm px-3 py-1 border-2 border-white flex items-center gap-1 cursor-pointer flex-shrink-0'
-          : 'toy-btn bg-emerald-100 text-emerald-700 font-bold text-xs sm:text-sm px-3 py-1 border-2 border-white flex items-center gap-1 cursor-pointer flex-shrink-0';
-        document.getElementById('levelToggleIcon').textContent = includeLevel2 ? '🌟' : '🌱';
-        document.getElementById('levelToggleText').textContent = includeLevel2 ? '全部 8 词' : '基础 4 词';
-        playSound('chime'); switchMode(currentMode);
-      });
+      bindToddlerTap(document.getElementById('levelToggleBtn'), () => { ensureAudio(); includeLevel2 = !includeLevel2; updateLevelBtnUI(); playSound('chime'); switchMode(currentMode); });
+      document.getElementById('openManagerBtn').addEventListener('click', openWordManager);
+      document.getElementById('closeManagerBtn').addEventListener('click', closeWordManager);
+      document.getElementById('batchAddBtn').addEventListener('click', handleBatchAdd);
+      document.getElementById('manualAddBtn').addEventListener('click', handleManualAdd);
+      document.getElementById('resetDeckBtn').addEventListener('click', () => { allVehicles = JSON.parse(JSON.stringify(DEFAULT_VEHICLES)); saveWords(); renderWordChips(); playSound('chime'); document.getElementById('managerFeedback').textContent = '✅ 已恢复默认 12 种交通工具！'; });
 
       document.querySelectorAll('.mode-tab').forEach(b => bindToddlerTap(b, () => switchMode(b.dataset.mode)));
       bindToddlerTap(document.getElementById('resetEggsBtn'), () => { eggStates = {}; playSound('pop'); renderEggGrid(); });
-      // Speaker replay buttons use native click so iPadOS Safari always treats them as trusted speech gestures
       document.getElementById('replayBubbleBtn').addEventListener('click', () => { ensureAudio(); if (bubbleTarget) { playSound('chime'); speakText(bubbleTarget.en); } });
       bindToddlerTap(document.getElementById('restartBubbleBtn'), startBubbleRound);
       document.getElementById('replaySliceBtn').addEventListener('click', () => { ensureAudio(); if (sliceTarget) { playSound('chime'); speakText(`Slice the ${sliceTarget.en}!`); } });
 
       const sliceCanvas = document.getElementById('sliceCanvas');
       const getPos = (e) => { const r = sliceCanvas.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
-      sliceCanvas.addEventListener('pointerdown', (e) => { if (!sliceActive) return; e.preventDefault(); isSlicingPointer = true; const p = getPos(e); sliceTrail.push({ ...p, t: Date.now() }); checkSliceHit(p.x, p.y); }, { passive: false });
+      sliceCanvas.addEventListener('pointerdown', (e) => { if (!sliceActive) return; isSlicingPointer = true; const p = getPos(e); sliceTrail.push({ ...p, t: Date.now() }); checkSliceHit(p.x, p.y); });
       sliceCanvas.addEventListener('pointermove', (e) => { if (!sliceActive || !isSlicingPointer) return; e.preventDefault(); const p = getPos(e); sliceTrail.push({ ...p, t: Date.now() }); checkSliceHit(p.x, p.y); }, { passive: false });
       ['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => sliceCanvas.addEventListener(ev, () => { isSlicingPointer = false; }));
 
