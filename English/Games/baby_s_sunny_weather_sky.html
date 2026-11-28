@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Baby's Sunny Weather Sky - 宝宝天气英语乐园</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    html, body {
+      position: fixed; inset: 0; width: 100vw; height: 100dvh; margin: 0; padding: 0;
+      overflow: hidden; overscroll-behavior: none; touch-action: none;
+      user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent;
+      font-family: 'Fredoka', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+      background: linear-gradient(180deg, #E0F2FE 0%, #FEF9C3 58%, #DCFCE7 100%);
+    }
+    * { box-sizing: border-box; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; touch-action: none; }
+    input, textarea { user-select: text; -webkit-user-select: text; touch-action: auto; }
+    .allow-scroll, .allow-scroll * { touch-action: pan-y; }
+    img { -webkit-user-drag: none; pointer-events: none; }
+
+    .toy-btn { border-radius: 9999px; transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.12s ease; box-shadow: 0 4px 0 rgba(0,0,0,0.14), 0 6px 12px rgba(0,0,0,0.08); }
+    .toy-btn:active { transform: translateY(3px) scale(0.97); box-shadow: 0 1px 0 rgba(0,0,0,0.14); }
+    .sticker-card { position: relative; border-radius: 26px; box-shadow: 0 7px 0 var(--card-shadow, rgba(0,0,0,0.12)), 0 10px 18px rgba(15,23,42,0.08); transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.15s ease; }
+    .sticker-card:active { transform: translateY(4px) scale(0.96); box-shadow: 0 2px 0 var(--card-shadow, rgba(0,0,0,0.12)); }
+
+    /* Mode 1: Magic Scratch */
+    .scratch-box {
+      position: relative;
+      width: min(76vw, 310px);
+      height: min(76vw, 310px);
+      border-radius: 32px;
+      background: #FFFFFF;
+      border: 6px solid var(--scratch-border, #7DD3FC);
+      box-shadow: 0 10px 0 var(--scratch-shadow, #38BDF8), 0 16px 28px rgba(15,23,42,0.1);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .scratch-canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: pointer; z-index: 5; }
+
+    /* Mode 2: Parachute Catch */
+    .chute-wrap {
+      position: absolute;
+      top: -155px;
+      will-change: transform;
+      animation: chuteFall var(--fall-dur, 8.8s) linear forwards;
+      z-index: 10;
+    }
+    @keyframes chuteFall {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(calc(100dvh + 170px)); }
+    }
+    .chute-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      animation: chuteSway var(--sway-dur, 2.8s) ease-in-out infinite alternate;
+    }
+    @keyframes chuteSway {
+      0% { transform: translateX(calc(-1 * var(--sway-amp, 12px))) rotate(-4deg); }
+      100% { transform: translateX(var(--sway-amp, 12px)) rotate(4deg); }
+    }
+
+    /* Mode 3: Hide and Seek */
+    @keyframes bushWiggle {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      25% { transform: rotate(-3deg) scale(1.03); }
+      75% { transform: rotate(3deg) scale(1.03); }
+    }
+    .bush-wiggle { animation: bushWiggle 2.2s ease-in-out infinite; }
+    @keyframes popReveal {
+      0% { transform: scale(0.5); opacity: 0.4; }
+      60% { transform: scale(1.15); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .anim-reveal { animation: popReveal 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+
+    @keyframes softWobble { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-8px) rotate(-3deg); } 60% { transform: translateX(8px) rotate(3deg); } }
+    .anim-wobble { animation: softWobble 0.36s ease-in-out; }
+    @keyframes pulseRing { 0% { transform: scale(0.94); opacity: 0.78; } 75%, 100% { transform: scale(1.28); opacity: 0; } }
+    .speaker-pulse::after { content: ''; position: absolute; inset: -6px; border-radius: 9999px; border: 4px solid currentColor; animation: pulseRing 1.5s infinite; pointer-events: none; }
+
+    .pop-ripple {
+      position: fixed; width: 70px; height: 70px; border-radius: 9999px;
+      border: 4px solid rgba(255,255,255,0.92); pointer-events: none; z-index: 9990;
+      transform: translate(-50%, -50%) scale(0.4); animation: rippleExpand 0.45s ease-out forwards;
+    }
+    @keyframes rippleExpand {
+      0% { transform: translate(-50%, -50%) scale(0.45); opacity: 0.95; }
+      100% { transform: translate(-50%, -50%) scale(1.65); opacity: 0; }
+    }
+    .burst-item { position: fixed; pointer-events: none; z-index: 9999; font-size: 1.85rem; animation: burstFly 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    @keyframes burstFly { 0% { opacity: 1; transform: translate(-50%, -50%) scale(0.4) rotate(0deg); } 100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(1.25) rotate(var(--rot)); } }
+    .party-balloon { position: fixed; bottom: -90px; font-size: 2.8rem; pointer-events: none; z-index: 9998; animation: balloonFloat 2.3s ease-out forwards; }
+    @keyframes balloonFloat { 0% { transform: translateY(0) rotate(-6deg); opacity: 1; } 50% { transform: translateY(-55vh) rotate(8deg); opacity: 1; } 100% { transform: translateY(-115vh) rotate(-6deg); opacity: 0; } }
+  </style>
+</head>
+<body class="flex flex-col items-center justify-between px-3 py-2 sm:px-5 sm:py-3">
+
+  <!-- START OVERLAY -->
+  <div id="splashOverlay" class="fixed inset-0 z-50 bg-gradient-to-b from-sky-200/95 via-amber-100/95 to-emerald-100/95 backdrop-blur-md flex flex-col items-center justify-center p-5 text-center">
+    <div class="bg-white/95 rounded-[2.5rem] p-7 sm:p-9 shadow-2xl border-8 border-sky-300 max-w-md w-full flex flex-col items-center">
+      <div class="grid grid-cols-4 gap-2 w-full max-w-[280px] mb-4">
+        <img src="assets/weather/sun.svg" alt="Sun" class="w-16 h-16 object-contain drop-shadow-sm" />
+        <img src="assets/weather/rain.svg" alt="Rain" class="w-16 h-16 object-contain drop-shadow-sm" />
+        <img src="assets/weather/snow.svg" alt="Snow" class="w-16 h-16 object-contain drop-shadow-sm" />
+        <img src="assets/weather/moon.svg" alt="Moon" class="w-16 h-16 object-contain drop-shadow-sm" />
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-bold text-sky-700 mb-1">宝宝天气英语乐园</h1>
+      <p class="text-sm sm:text-base font-semibold text-amber-500 mb-5">Baby's Sunny Weather Sky</p>
+      <button id="startPlayBtn" type="button" class="toy-btn bg-gradient-to-r from-sky-400 to-amber-400 text-white font-bold text-xl sm:text-2xl px-8 py-4 border-4 border-white flex items-center gap-3 cursor-pointer">
+        <span>▶️</span><span>开始玩耍 / Let's Play!</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- TOP HEADER -->
+  <header class="w-full max-w-4xl flex flex-col items-center gap-2 z-20 flex-shrink-0">
+    <div class="w-full flex items-center justify-between bg-white/92 backdrop-blur-sm px-2.5 sm:px-3 py-1.5 rounded-full shadow-sm border-2 border-sky-200 gap-1.5">
+      <a href="../../index.html" class="toy-btn bg-slate-100 text-slate-700 font-bold text-xs sm:text-sm px-3 py-1 border-2 border-white flex items-center gap-1 no-underline flex-shrink-0">
+        <span>🏠</span><span>主页</span>
+      </a>
+
+      <div class="flex items-center gap-1">
+        <div id="starSlots" class="hidden sm:flex items-center gap-0.5 text-base sm:text-lg">
+          <span class="text-amber-300">☆</span><span class="text-amber-300">☆</span><span class="text-amber-300">☆</span><span class="text-amber-300">☆</span><span class="text-amber-300">☆</span>
+        </div>
+        <span class="bg-amber-100 text-amber-700 font-bold text-xs sm:text-sm px-2.5 py-0.5 rounded-full border border-amber-200">
+          ⭐ <span id="starCountText">0</span>
+        </span>
+      </div>
+
+      <div class="flex items-center gap-1.5 flex-shrink-0">
+        <button id="levelToggleBtn" type="button" class="toy-btn bg-emerald-100 text-emerald-700 font-bold text-xs sm:text-sm px-2.5 sm:px-3 py-1 border-2 border-white flex items-center gap-1 cursor-pointer">
+          <span id="levelToggleIcon">🌱</span>
+          <span id="levelToggleText">基础 4 词</span>
+        </button>
+        <button id="openManagerBtn" type="button" class="toy-btn bg-amber-400 text-white font-bold text-xs sm:text-sm px-2.5 sm:px-3 py-1 border-2 border-white flex items-center gap-1 cursor-pointer">
+          <span>➕</span><span>词库</span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="w-full grid grid-cols-3 gap-2 sm:gap-3">
+      <button data-mode="scratch" type="button" class="mode-tab toy-btn bg-pink-400 text-white font-bold text-sm sm:text-lg py-2 px-2 border-2 border-white ring-4 ring-slate-900/20 scale-105 cursor-pointer">🎨 魔法擦一擦</button>
+      <button data-mode="parachute" type="button" class="mode-tab toy-btn bg-sky-400 text-white font-bold text-sm sm:text-lg py-2 px-2 border-2 border-white cursor-pointer">🪂 降落伞接接</button>
+      <button data-mode="seek" type="button" class="mode-tab toy-btn bg-emerald-400 text-white font-bold text-sm sm:text-lg py-2 px-2 border-2 border-white cursor-pointer">🌿 捉迷藏</button>
+    </nav>
+  </header>
+
+  <!-- MODE 1: 🎨 魔法擦一擦 (Scratch & Auto-Next) -->
+  <main id="scratchModeView" class="mode-view w-full max-w-3xl flex-1 min-h-0 flex flex-col items-center justify-between my-1.5 gap-2">
+    <div class="w-full bg-white/92 rounded-2xl px-4 py-2 border-2 border-pink-200 flex items-center justify-between flex-shrink-0">
+      <span id="scratchTipText" class="text-xs sm:text-base font-bold text-pink-600">🎨 第 1 / 4 个：手指擦开云朵看看吧！</span>
+      <button id="replayScratchBtn" type="button" class="toy-btn bg-pink-100 text-pink-600 font-bold text-xs sm:text-sm px-3 py-1 border-2 border-white flex items-center gap-1 cursor-pointer flex-shrink-0">
+        <span>🔊</span><span>读一遍</span>
+      </button>
+    </div>
+
+    <div class="relative w-full flex-1 min-h-0 rounded-[2rem] bg-gradient-to-b from-sky-100/80 via-white to-amber-50 border-4 border-white shadow-inner flex flex-col items-center justify-center p-3">
+      <div id="scratchBox" class="scratch-box">
+        <div id="scratchVisual" class="w-40 h-40 sm:w-48 sm:h-48 flex items-center justify-center"></div>
+        <span id="scratchWord" class="mt-1 text-2xl sm:text-3xl font-bold text-slate-800">Sun</span>
+        <span id="scratchZh" class="text-xs sm:text-sm font-bold text-slate-400">太阳</span>
+        <canvas id="scratchCanvas" class="scratch-canvas"></canvas>
+      </div>
+      <div id="scratchDotsBar" class="mt-3 flex items-center gap-1.5 flex-wrap justify-center"></div>
+    </div>
+  </main>
+
+  <!-- MODE 2: 🪂 降落伞接接乐 (Clean Audio: Target Only) -->
+  <section id="parachuteModeView" class="mode-view hidden w-full max-w-4xl flex-1 min-h-0 flex flex-col items-center justify-between my-1.5 gap-2">
+    <div class="w-full bg-white/95 rounded-2xl px-3.5 py-2 border-2 border-sky-200 flex items-center justify-between gap-2 flex-shrink-0">
+      <button id="replayParachuteBtn" type="button" class="toy-btn relative bg-gradient-to-r from-sky-400 to-blue-500 text-white font-bold text-sm sm:text-base px-4 py-2 border-2 border-white flex items-center gap-2 cursor-pointer">
+        <span class="speaker-pulse relative w-7 h-7 rounded-full bg-white/25 flex items-center justify-center text-lg">🔊</span>
+        <span>再听一遍</span>
+      </button>
+      <div class="bg-sky-50 text-sky-700 font-bold text-xs sm:text-base px-3.5 py-1 rounded-full border border-sky-200">
+        🪂 已接住：<span id="parachuteProgressText">0 / 8</span>
+      </div>
+      <button id="restartParachuteBtn" type="button" class="toy-btn bg-amber-100 text-amber-700 font-bold text-xs sm:text-sm px-3 py-1.5 border-2 border-white cursor-pointer">🔄 重来</button>
+    </div>
+
+    <div id="parachuteStage" class="relative w-full flex-1 min-h-0 rounded-[2rem] bg-gradient-to-b from-sky-300/75 via-sky-100/80 to-emerald-200/85 border-4 border-white shadow-inner overflow-hidden">
+      <div class="pointer-events-none absolute top-4 left-6 text-5xl opacity-50">☁️</div>
+      <div class="pointer-events-none absolute top-8 right-8 text-6xl opacity-45">☁️</div>
+      <div class="pointer-events-none absolute top-2.5 left-0 right-0 text-center z-20">
+        <span class="inline-block bg-white/85 text-sky-700 font-bold text-xs sm:text-sm px-4 py-1 rounded-full shadow-xs">
+          👂 听英文单词，接住对应的天气降落伞！
+        </span>
+      </div>
+      <div id="parachuteLayer" class="absolute inset-0 overflow-hidden"></div>
+    </div>
+  </section>
+
+  <!-- MODE 3: 🌿 草丛捉迷藏 (Hide & Seek) -->
+  <section id="seekModeView" class="mode-view hidden w-full max-w-3xl flex-1 min-h-0 flex flex-col items-center justify-between my-1.5 gap-2.5">
+    <div class="w-full bg-white/95 rounded-2xl px-4 py-2.5 border-2 border-emerald-200 flex items-center justify-between gap-2 flex-shrink-0">
+      <button id="replaySeekBtn" type="button" class="toy-btn relative bg-gradient-to-r from-emerald-400 to-teal-500 text-white font-bold text-sm sm:text-lg px-5 py-2.5 border-2 border-white flex items-center gap-2 cursor-pointer">
+        <span class="speaker-pulse relative w-8 h-8 rounded-full bg-white/25 flex items-center justify-center text-xl">🔊</span>
+        <span>谁藏起来了？再听一遍</span>
+      </button>
+      <div class="bg-emerald-50 text-emerald-700 font-bold text-xs sm:text-base px-3.5 py-1.5 rounded-full border border-emerald-200">
+        🌿 找到：<span id="seekProgressText">0 / 6</span>
+      </div>
+    </div>
+    <div id="seekGrid" class="w-full flex-1 min-h-0 grid gap-3.5 sm:gap-5 place-items-stretch"></div>
+  </section>
+
+  <!-- MODAL 1: Round Summary -->
+  <div id="roundSummaryModal" class="hidden fixed inset-0 z-50 bg-slate-900/55 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-[2.2rem] p-6 sm:p-8 max-w-md w-full border-8 border-amber-300 shadow-2xl text-center flex flex-col items-center">
+      <div class="text-5xl sm:text-6xl mb-2">☀️🏆🎉</div>
+      <h2 class="text-2xl sm:text-3xl font-bold text-amber-600 mb-1">挑战完成！宝宝真棒！</h2>
+      <p class="text-sm font-bold text-slate-500 mb-4">Sunny Job!</p>
+      <div class="w-full bg-amber-50 rounded-2xl p-4 border-2 border-amber-200 mb-5 flex flex-col gap-2">
+        <div class="flex justify-between items-center text-base font-bold text-slate-700"><span>⭐ 本局获得星星：</span><span id="summaryStarsValue" class="text-amber-500 text-xl">+6 ⭐</span></div>
+        <div class="flex justify-between items-center text-xs sm:text-sm font-bold text-slate-500 pt-1 border-t border-amber-200/70"><span>👀 护眼进度（每 3 局提醒）：</span><span id="summaryRoundsCycle" class="text-emerald-600">1 / 3 局</span></div>
+      </div>
+      <div class="w-full grid grid-cols-2 gap-3">
+        <button id="summaryToLearnBtn" type="button" class="toy-btn bg-slate-200 text-slate-700 font-bold text-base py-3 px-4 border-2 border-white cursor-pointer">🎨 去魔法擦一擦</button>
+        <button id="summaryAgainBtn" type="button" class="toy-btn bg-gradient-to-r from-sky-400 to-amber-400 text-white font-bold text-base py-3 px-4 border-2 border-white cursor-pointer">🔄 再来一局</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: Eye-Rest Reminder -->
+  <div id="eyeRestModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-[2.2rem] p-6 sm:p-8 max-w-md w-full border-8 border-sky-300 shadow-2xl text-center flex flex-col items-center">
+      <div class="text-6xl mb-3">👀🌿☀️</div>
+      <h2 class="text-2xl sm:text-3xl font-bold text-sky-600 mb-2">👀 护眼休息提醒</h2>
+      <p class="text-sm sm:text-base font-bold text-slate-700 leading-relaxed mb-5">宝宝已经玩了 3 局啦！快看看窗外今天是 Sun、Cloud 还是 Rain 吧 🌤️</p>
+      <button id="eyeRestOkBtn" type="button" class="toy-btn w-full bg-gradient-to-r from-sky-400 to-amber-400 text-white font-bold text-lg py-3.5 px-6 border-3 border-white mb-3 cursor-pointer">🛋️ 好的，休息一下</button>
+      <button id="eyeRestContinueBtn" type="button" class="text-xs sm:text-sm font-bold text-slate-400 underline py-1.5 cursor-pointer">家长点击：重置计数并继续</button>
+    </div>
+  </div>
+
+  <!-- MODAL 3: ➕ Parent Custom Weather Word Manager -->
+  <div id="wordManagerModal" class="hidden fixed inset-0 z-50 bg-slate-900/55 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
+    <div class="bg-white rounded-[2rem] p-5 max-w-lg w-full max-h-[90dvh] border-4 border-sky-300 shadow-2xl flex flex-col">
+      <div class="flex items-center justify-between pb-2.5 border-b-2 border-sky-100">
+        <div>
+          <h2 class="text-lg sm:text-xl font-bold text-sky-700">➕ 添加天气与自然词库</h2>
+          <p class="text-xs text-slate-500 font-semibold">默认 12 词，支持批量中文添加并同步到全部玩法</p>
+        </div>
+        <button id="closeManagerBtn" type="button" class="w-9 h-9 rounded-full bg-slate-100 text-slate-600 font-bold text-lg cursor-pointer">✕</button>
+      </div>
+
+      <div class="py-2.5 flex flex-col gap-2">
+        <textarea id="batchWordInput" rows="2" placeholder="批量输入中文词（如：小草、大海、雪人、蘑菇、月亮）" class="w-full px-3 py-2 rounded-xl border-2 border-sky-300 text-sm font-bold text-slate-700 bg-sky-50/40 resize-none focus:outline-none"></textarea>
+        <button id="batchAddBtn" type="button" class="toy-btn bg-sky-500 text-white font-bold text-sm py-2 px-4 border-2 border-white cursor-pointer">✨ 一键匹配并添加</button>
+      </div>
+
+      <div class="bg-slate-50 rounded-2xl p-2.5 border border-slate-200 flex flex-col gap-1.5 mb-1.5">
+        <span class="text-xs font-bold text-slate-500">🛠️ 手动自定义（词库外补充）：</span>
+        <div class="grid grid-cols-12 gap-1.5">
+          <input id="manualZhInput" type="text" placeholder="中文名" class="col-span-4 px-2 py-1.5 rounded-lg border border-slate-300 text-xs font-bold bg-white" />
+          <input id="manualEnInput" type="text" placeholder="English" class="col-span-5 px-2 py-1.5 rounded-lg border border-slate-300 text-xs font-bold bg-white" />
+          <input id="manualEmojiInput" type="text" value="🌤️" maxlength="4" class="col-span-3 px-2 py-1.5 rounded-lg border border-slate-300 text-center text-base bg-white" />
+        </div>
+        <button id="manualAddBtn" type="button" class="self-end bg-amber-400 text-white font-bold text-xs px-3 py-1 rounded-full cursor-pointer">+ 手动添加</button>
+      </div>
+
+      <p id="managerFeedback" class="text-xs font-bold text-emerald-600 min-h-[18px] mb-1"></p>
+
+      <div class="flex items-center justify-between pt-1.5 pb-1 border-t border-slate-100">
+        <span class="text-xs font-bold text-slate-600">当前词库（共 <span id="managerDeckCount">12</span> 词）：</span>
+        <button id="resetDeckBtn" type="button" class="text-xs font-bold text-amber-600 underline cursor-pointer">恢复默认 12 词</button>
+      </div>
+      <div id="wordChipsContainer" class="allow-scroll flex-1 overflow-y-auto flex flex-wrap gap-1.5 py-1.5 max-h-[160px] content-start"></div>
+    </div>
+  </div>
+
+  <script>
+    // Global iPad scroll lock (allows .allow-scroll inside modals)
+    document.addEventListener('touchmove', (e) => {
+      if (e.target.closest('.allow-scroll')) return;
+      e.preventDefault();
+    }, { passive: false });
+
+    // Instant, multi-touch safe tap helper (NO e.preventDefault() inside pointerdown)
+    function bindToddlerTap(el, handler, debounceMs = 220) {
+      if (!el) return;
+      let last = 0;
+      el.addEventListener('pointerdown', (e) => {
+        if (e.isPrimary === false) return;
+        const now = Date.now();
+        if (now - last < debounceMs) return;
+        last = now;
+        handler(e);
+      });
+    }
+
+    function renderVisual(item, imgCls = 'w-full h-full object-contain', emojiCls = 'text-6xl sm:text-7xl leading-none') {
+      return item.img
+        ? `<img src="${item.img}" alt="${item.en}" class="${imgCls}" />`
+        : `<span class="${emojiCls} pointer-events-none select-none">${item.emoji || '🌤️'}</span>`;
+    }
+
+    const DEFAULT_WORDS = [
+      // Level 1: 4 Base Words (distinct colors & silhouettes)
+      { id: 'sun', level: 1, en: 'Sun', zh: '太阳', phrase: 'Sun! Shine bright!', img: 'assets/weather/sun.svg', emoji: '☀️', bg: '#FFFBEB', border: '#FCD34D', shadow: '#F59E0B' },
+      { id: 'rain', level: 1, en: 'Rain', zh: '下雨', phrase: 'Rain! Drip drop!', img: 'assets/weather/rain.svg', emoji: '🌧️', bg: '#EFF6FF', border: '#93C5FD', shadow: '#3B82F6' },
+      { id: 'snow', level: 1, en: 'Snow', zh: '下雪', phrase: 'Snow! Cold and soft!', img: 'assets/weather/snow.svg', emoji: '❄️', bg: '#ECFEFF', border: '#67E8F9', shadow: '#06B6D4' },
+      { id: 'moon', level: 1, en: 'Moon', zh: '月亮', phrase: 'Moon! Good night!', img: 'assets/weather/moon.svg', emoji: '🌙', bg: '#EEF2FF', border: '#A5B4FC', shadow: '#6366F1' },
+      // Level 2: 8 Expansion Words (Total 12)
+      { id: 'cloud', level: 2, en: 'Cloud', zh: '白云', phrase: 'Cloud! Float high!', img: 'assets/weather/cloud.svg', emoji: '☁️', bg: '#F8FAFC', border: '#CBD5E1', shadow: '#64748B' },
+      { id: 'wind', level: 2, en: 'Wind', zh: '大风', phrase: 'Wind! Whoosh whoosh!', img: 'assets/weather/wind.svg', emoji: '💨', bg: '#F0FDFA', border: '#5EEAD4', shadow: '#14B8A6' },
+      { id: 'rainbow', level: 2, en: 'Rainbow', zh: '彩虹', phrase: 'Rainbow! So pretty!', img: 'assets/weather/rainbow.svg', emoji: '🌈', bg: '#FDF2F8', border: '#F9A8D4', shadow: '#EC4899' },
+      { id: 'star', level: 2, en: 'Star', zh: '星星', phrase: 'Star! Twinkle twinkle!', img: 'assets/weather/star.svg', emoji: '⭐', bg: '#FEFCE8', border: '#FDE047', shadow: '#EAB308' },
+      { id: 'thunder', level: 2, en: 'Thunder', zh: '打雷', phrase: 'Thunder! Boom boom!', img: 'assets/weather/thunder.svg', emoji: '⚡', bg: '#F3F4F6', border: '#9CA3AF', shadow: '#4B5563' },
+      { id: 'tree', level: 2, en: 'Tree', zh: '大树', phrase: 'Tree! Tall and green!', img: 'assets/weather/tree.svg', emoji: '🌳', bg: '#ECFDF5', border: '#6EE7B7', shadow: '#10B981' },
+      { id: 'flower', level: 2, en: 'Flower', zh: '花朵', phrase: 'Flower! Smell sweet!', img: 'assets/weather/flower.svg', emoji: '🌸', bg: '#FFF1F2', border: '#FDA4AF', shadow: '#F43F5E' },
+      { id: 'leaf', level: 2, en: 'Leaf', zh: '树叶', phrase: 'Leaf! Dance down!', img: 'assets/weather/leaf.svg', emoji: '🍂', bg: '#FFF7ED', border: '#FDBA74', shadow: '#F97316' }
+    ];
+
+    const WEATHER_DICT = {
+      '小草': { en: 'Grass', emoji: '🌱' }, '草': { en: 'Grass', emoji: '🌱' },
+      '大海': { en: 'Ocean', emoji: '🌊' }, '海': { en: 'Sea', emoji: '🌊' },
+      '雪人': { en: 'Snowman', emoji: '⛄' }, '蘑菇': { en: 'Mushroom', emoji: '🍄' },
+      '水': { en: 'Water', emoji: '💧' }, '火': { en: 'Fire', emoji: '🔥' },
+      '高山': { en: 'Mountain', emoji: '⛰️' }, '石头': { en: 'Rock', emoji: '🪨' },
+      '彩虹': { en: 'Rainbow', emoji: '🌈' }, '太阳': { en: 'Sun', emoji: '☀️' },
+      '月亮': { en: 'Moon', emoji: '🌙' }, '星星': { en: 'Star', emoji: '⭐' },
+      '白云': { en: 'Cloud', emoji: '☁️' }, '下雨': { en: 'Rain', emoji: '🌧️' },
+      '下雪': { en: 'Snow', emoji: '❄️' }, '大风': { en: 'Wind', emoji: '💨' }
+    };
+
+    const STORAGE_KEY_WORDS = 'baby_weather_sky_words_v1';
+    const STORAGE_KEY_EYE = 'baby_weather_sky_eye_v1';
+    let allWords = [];
+    let includeLevel2 = false, currentMode = 'scratch', totalStars = 0, lastCompletedMode = 'parachute';
+
+    function loadWords() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_WORDS);
+        if (raw) { const p = JSON.parse(raw); if (Array.isArray(p) && p.length >= 2) { allWords = p; return; } }
+      } catch (e) {}
+      allWords = JSON.parse(JSON.stringify(DEFAULT_WORDS));
+    }
+    function saveWords() { try { localStorage.setItem(STORAGE_KEY_WORDS, JSON.stringify(allWords)); } catch (e) {} }
+    function getActiveWords() {
+      if (includeLevel2) return allWords;
+      const base = allWords.filter(w => w.level === 1);
+      return base.length >= 2 ? base : allWords.slice(0, 4);
+    }
+    function updateLevelBtnUI() {
+      const btn = document.getElementById('levelToggleBtn');
+      const baseCount = allWords.filter(w => w.level === 1).length || Math.min(4, allWords.length);
+      btn.className = includeLevel2
+        ? 'toy-btn bg-amber-400 text-white font-bold text-xs sm:text-sm px-2.5 sm:px-3 py-1 border-2 border-white flex items-center gap-1 cursor-pointer'
+        : 'toy-btn bg-emerald-100 text-emerald-700 font-bold text-xs sm:text-sm px-2.5 sm:px-3 py-1 border-2 border-white flex items-center gap-1 cursor-pointer';
+      document.getElementById('levelToggleIcon').textContent = includeLevel2 ? '🌟' : '🌱';
+      document.getElementById('levelToggleText').textContent = includeLevel2 ? `全部 ${allWords.length} 词` : `基础 ${baseCount} 词`;
+    }
+
+    // Audio & SpeechSynthesis (iPadOS Safari safe)
+    let audioCtx = null, preferredVoice = null;
+    function ensureAudio() {
+      try {
+        if (!audioCtx) { const Ctx = window.AudioContext || window.webkitAudioContext; if (Ctx) audioCtx = new Ctx(); }
+        if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+      } catch (e) {}
+    }
+    function playSound(type) {
+      try {
+        ensureAudio(); if (!audioCtx) return; const now = audioCtx.currentTime;
+        const tone = (f1, f2, dur, wave='sine', vol=0.22, delay=0) => {
+          const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+          o.type = wave; const t = now + delay; o.frequency.setValueAtTime(f1, t);
+          if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + dur);
+          g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur + 0.01);
+          o.connect(g); g.connect(audioCtx.destination); o.start(t); o.stop(t + dur + 0.02);
+        };
+        if (type === 'pop') tone(340, 960, 0.1);
+        else if (type === 'boing') tone(290, 200, 0.15, 'sine', 0.15);
+        else if (type === 'chime') [587.33, 880, 1174.66].forEach((f, i) => tone(f, null, 0.22, 'triangle', 0.2, i * 0.065));
+        else if (type === 'fanfare') [523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5].forEach((f, i) => tone(f, null, 0.22, 'triangle', 0.22, i * 0.09));
+      } catch (e) {}
+    }
+    function initSpeechVoice() {
+      if (!('speechSynthesis' in window)) return;
+      const vs = window.speechSynthesis.getVoices();
+      preferredVoice = vs.find(v => v.lang === 'en-US' && (v.name.includes('Samantha') || v.name.includes('Google US English'))) || vs.find(v => v.lang === 'en-US') || vs.find(v => v.lang.startsWith('en'));
+    }
+    if ('speechSynthesis' in window) { initSpeechVoice(); window.speechSynthesis.onvoiceschanged = initSpeechVoice; }
+
+    let speechToken = 0, activeUtterance = null;
+    function speakText(text, onEnd = null) {
+      const tok = ++speechToken;
+      if (!('speechSynthesis' in window)) { setTimeout(() => onEnd && onEnd(), 800); return; }
+      if (!preferredVoice) initSpeechVoice();
+      try {
+        if (window.speechSynthesis.speaking || window.speechSynthesis.pending) window.speechSynthesis.cancel();
+        window.speechSynthesis.resume();
+      } catch (e) {}
+      const u = new SpeechSynthesisUtterance(text);
+      activeUtterance = u; // Prevent GC on Safari
+      u.lang = 'en-US'; if (preferredVoice) u.voice = preferredVoice;
+      u.rate = 0.8; u.pitch = 1.15; u.volume = 1.0;
+      let done = false;
+      const fin = () => { if (done) return; done = true; clearTimeout(tm); if (tok === speechToken && onEnd) onEnd(); };
+      u.onend = fin; u.onerror = fin;
+      window.speechSynthesis.speak(u);
+      const tm = setTimeout(fin, 2500);
+    }
+
+    function switchMode(mode) {
+      ensureAudio();
+      stopParachuteRound();
+      currentMode = mode;
+      document.querySelectorAll('.mode-tab').forEach(b => {
+        const on = b.dataset.mode === mode;
+        b.classList.toggle('ring-4', on); b.classList.toggle('ring-slate-900/20', on); b.classList.toggle('scale-105', on);
+      });
+      ['scratch', 'parachute', 'seek'].forEach(k => document.getElementById(`${k}ModeView`).classList.toggle('hidden', k !== mode));
+      if (mode === 'scratch') startScratchRound();
+      else if (mode === 'parachute') startParachuteRound();
+      else if (mode === 'seek') startSeekRound();
+    }
+
+    // =========================================================================
+    // MODE 1: 🎨 魔法擦一擦 (Auto-advance after reveal + speech; finish round at end)
+    // =========================================================================
+    let scratchIdx = 0, scratchDrawing = false, scratchRevealed = false, scratchStrokes = 0;
+    const scratchCanvas = document.getElementById('scratchCanvas');
+    const scratchCtx = scratchCanvas.getContext('2d', { willReadFrequently: true });
+
+    function startScratchRound() {
+      scratchIdx = 0;
+      loadScratchCard();
+    }
+
+    function loadScratchCard() {
+      const list = getActiveWords();
+      if (scratchIdx >= list.length) scratchIdx = 0;
+      const item = list[scratchIdx];
+      scratchRevealed = false;
+      scratchStrokes = 0;
+
+      const box = document.getElementById('scratchBox');
+      box.style.setProperty('--scratch-border', item.border || '#7DD3FC');
+      box.style.setProperty('--scratch-shadow', item.shadow || '#38BDF8');
+
+      document.getElementById('scratchVisual').innerHTML = renderVisual(item, 'w-full h-full object-contain drop-shadow', 'text-8xl leading-none');
+      document.getElementById('scratchWord').textContent = item.en;
+      document.getElementById('scratchZh').textContent = item.zh;
+      document.getElementById('scratchTipText').textContent = `🎨 第 ${scratchIdx + 1} / ${list.length} 个：手指擦开云朵看看吧！`;
+
+      // Progress dots
+      const dotsBar = document.getElementById('scratchDotsBar');
+      dotsBar.innerHTML = '';
+      list.forEach((w, i) => {
+        const dot = document.createElement('span');
+        dot.className = `inline-block w-3.5 h-3.5 rounded-full transition-all ${i < scratchIdx ? 'bg-emerald-400' : (i === scratchIdx ? 'bg-pink-400 scale-125 ring-2 ring-pink-200' : 'bg-slate-200')}`;
+        dotsBar.appendChild(dot);
+      });
+
+      // Reset scratch cover
+      const w = box.clientWidth || 300;
+      const h = box.clientHeight || 300;
+      scratchCanvas.width = w;
+      scratchCanvas.height = h;
+      scratchCanvas.style.transition = 'none';
+      scratchCanvas.style.opacity = '1';
+      scratchCanvas.style.pointerEvents = 'auto';
+
+      scratchCtx.globalCompositeOperation = 'source-over';
+      const g = scratchCtx.createLinearGradient(0, 0, w, h);
+      g.addColorStop(0, '#BAE6FD');
+      g.addColorStop(0.5, '#FBCFE8');
+      g.addColorStop(1, '#FEF08A');
+      scratchCtx.fillStyle = g;
+      scratchCtx.fillRect(0, 0, w, h);
+
+      // Cute cloud pattern on cover
+      scratchCtx.fillStyle = 'rgba(255,255,255,0.65)';
+      scratchCtx.font = 'bold 28px sans-serif';
+      scratchCtx.textAlign = 'center';
+      scratchCtx.fillText('☁️ 擦一擦 ☁️', w / 2, h / 2 + 10);
+    }
+
+    function rubScratch(e) {
+      if (scratchRevealed) return;
+      const r = scratchCanvas.getBoundingClientRect();
+      const x = e.clientX - r.left;
+      const y = e.clientY - r.top;
+
+      scratchCtx.globalCompositeOperation = 'destination-out';
+      scratchCtx.beginPath();
+      scratchCtx.arc(x, y, 40, 0, Math.PI * 2);
+      scratchCtx.fill();
+
+      if (++scratchStrokes % 5 === 0) {
+        const d = scratchCtx.getImageData(0, 0, scratchCanvas.width, scratchCanvas.height).data;
+        let cleared = 0, total = 0;
+        for (let i = 3; i < d.length; i += 64) { total++; if (d[i] < 40) cleared++; }
+        if (total > 0 && cleared / total > 0.35) {
+          scratchRevealed = true;
+          scratchDrawing = false;
+          scratchCanvas.style.transition = 'opacity 0.38s ease';
+          scratchCanvas.style.opacity = '0';
+          scratchCanvas.style.pointerEvents = 'none';
+
+          const list = getActiveWords();
+          const item = list[scratchIdx];
+          document.getElementById('scratchTipText').textContent = `🎉 哇！原来是 ${item.en}！`;
+          playSound('chime');
+          earnStar();
+          const br = document.getElementById('scratchBox').getBoundingClientRect();
+          burstParticles(br.left + br.width / 2, br.top + br.height / 2, ['⭐', '✨', '🌈', item.emoji || '☀️'], 14);
+
+          speakText(item.phrase || item.en, () => {
+            setTimeout(() => {
+              if (currentMode !== 'scratch') return;
+              if (scratchIdx + 1 < list.length) {
+                scratchIdx++;
+                loadScratchCard();
+              } else {
+                finishRound('scratch', list.length);
+              }
+            }, 600);
+          });
+        }
+      }
+    }
+
+    scratchCanvas.addEventListener('pointerdown', (e) => {
+      if (e.isPrimary === false) return;
+      ensureAudio();
+      scratchDrawing = true;
+      rubScratch(e);
+    });
+    scratchCanvas.addEventListener('pointermove', (e) => {
+      if (!scratchDrawing) return;
+      rubScratch(e);
+    });
+    ['pointerup', 'pointercancel'].forEach(ev => scratchCanvas.addEventListener(ev, () => { scratchDrawing = false; }));
+
+    // =========================================================================
+    // MODE 2: 🪂 降落伞接接乐 (Clean Audio: Target Word Only!)
+    // =========================================================================
+    const PARACHUTE_GOAL = 8;
+    let parachuteScore = 0, parachuteTarget = null, lastParachuteId = null;
+    let isParachuteActive = false, isParachuteTransitioning = false, parachuteSpawnId = null, lastChuteLane = -1;
+
+    function startParachuteRound() {
+      stopParachuteRound();
+      parachuteScore = 0;
+      isParachuteActive = true;
+      isParachuteTransitioning = false;
+      lastChuteLane = -1;
+      document.getElementById('parachuteProgressText').textContent = `0 / ${PARACHUTE_GOAL}`;
+
+      pickParachuteTarget(true);
+      spawnParachute(true);
+      setTimeout(() => { if (isParachuteActive) spawnParachute(false); }, 650);
+
+      parachuteSpawnId = setInterval(() => {
+        if (!isParachuteActive || currentMode !== 'parachute') return;
+        const layer = document.getElementById('parachuteLayer');
+        const activeChutes = layer.querySelectorAll('.chute-wrap');
+        let hasTarget = false;
+        if (parachuteTarget) {
+          activeChutes.forEach(el => { if (el.dataset.wordId === parachuteTarget.id) hasTarget = true; });
+        }
+        if (!hasTarget) spawnParachute(true);
+        else if (activeChutes.length < 5) spawnParachute(Math.random() < 0.42);
+      }, 1250);
+    }
+
+    function stopParachuteRound() {
+      isParachuteActive = false;
+      isParachuteTransitioning = false;
+      if (parachuteSpawnId) { clearInterval(parachuteSpawnId); parachuteSpawnId = null; }
+      const layer = document.getElementById('parachuteLayer');
+      if (layer) layer.innerHTML = '';
+    }
+
+    function pickParachuteTarget(announce = true) {
+      const list = getActiveWords();
+      const pool = list.length > 1 ? list.filter(w => w.id !== lastParachuteId) : list;
+      parachuteTarget = pool[Math.floor(Math.random() * pool.length)];
+      lastParachuteId = parachuteTarget.id;
+      if (announce && isParachuteActive) speakText(parachuteTarget.en);
+    }
+
+    function spawnParachute(forceTarget = false) {
+      if (!isParachuteActive) return;
+      const list = getActiveWords();
+      const item = (forceTarget && parachuteTarget) ? parachuteTarget : list[Math.floor(Math.random() * list.length)];
+      const layer = document.getElementById('parachuteLayer');
+      if (!layer) return;
+
+      const lanes = [8, 25, 43, 60, 76];
+      let lane = Math.floor(Math.random() * lanes.length);
+      if (lane === lastChuteLane) lane = (lane + 1) % lanes.length;
+      lastChuteLane = lane;
+
+      const wrap = document.createElement('div');
+      wrap.className = 'chute-wrap';
+      wrap.dataset.wordId = item.id;
+      wrap.style.left = Math.max(5, Math.min(76, lanes[lane] + (Math.random() * 5 - 2.5))) + '%';
+      wrap.style.setProperty('--fall-dur', (8.2 + Math.random() * 1.8) + 's');
+
+      const chuteColors = ['#FB7185', '#38BDF8', '#FBBF24', '#34D399', '#A78BFA'];
+      const chuteFill = chuteColors[Math.floor(Math.random() * chuteColors.length)];
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'chute-btn focus:outline-none';
+      btn.style.setProperty('--sway-dur', (2.4 + Math.random() * 1.1) + 's');
+      btn.style.setProperty('--sway-amp', (8 + Math.random() * 10) + 'px');
+      btn.innerHTML = `
+        <svg width="86" height="44" viewBox="0 0 100 52">
+          <path d="M8 40 A42 35 0 0 1 92 40 Z" fill="${chuteFill}" stroke="#4A2C1D" stroke-width="4"/>
+          <line x1="20" y1="40" x2="40" y2="52" stroke="#4A2C1D" stroke-width="3"/>
+          <line x1="80" y1="40" x2="60" y2="52" stroke="#4A2C1D" stroke-width="3"/>
+        </svg>
+        <div class="w-22 h-22 sm:w-24 sm:h-24 rounded-2xl bg-white border-4 p-2 shadow-lg flex items-center justify-center" style="border-color:${item.border || '#38BDF8'};">
+          ${renderVisual(item, 'w-full h-full object-contain', 'text-5xl leading-none')}
+        </div>
+      `;
+
+      bindToddlerTap(btn, () => {
+        if (!isParachuteActive) return;
+        ensureAudio();
+        const r = btn.getBoundingClientRect();
+        const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+        wrap.remove();
+
+        // Clean Audio Rule: ONLY announce next target word; NEVER speak caught/wrong item!
+        if (parachuteTarget && item.id === parachuteTarget.id && !isParachuteTransitioning) {
+          isParachuteTransitioning = true;
+          playSound('chime');
+          burstParticles(cx, cy, ['⭐', '✨', '🎉', item.emoji || '☀️'], 14);
+          earnStar();
+          parachuteScore++;
+          document.getElementById('parachuteProgressText').textContent = `${parachuteScore} / ${PARACHUTE_GOAL}`;
+
+          if (parachuteScore >= PARACHUTE_GOAL) {
+            setTimeout(() => { if (isParachuteActive) finishRound('parachute', parachuteScore); }, 450);
+          } else {
+            setTimeout(() => {
+              if (!isParachuteActive) return;
+              isParachuteTransitioning = false;
+              pickParachuteTarget(true);
+            }, 520);
+          }
+        } else {
+          playSound('boing');
+          spawnPopRipple(cx, cy);
+        }
+      }, 120);
+
+      wrap.appendChild(btn);
+      layer.appendChild(wrap);
+      setTimeout(() => { if (wrap.parentNode) wrap.remove(); }, 10200);
+    }
+
+    // =========================================================================
+    // MODE 3: 🌿 草丛捉迷藏 (Hide & Seek)
+    // =========================================================================
+    const SEEK_GOAL = 6;
+    let seekScore = 0, seekTarget = null, lastSeekId = null, isSeekBusy = false;
+
+    function startSeekRound() {
+      seekScore = 0;
+      isSeekBusy = false;
+      document.getElementById('seekProgressText').textContent = `0 / ${SEEK_GOAL}`;
+      nextSeekQuestion();
+    }
+
+    function nextSeekQuestion() {
+      isSeekBusy = false;
+      const list = getActiveWords();
+      const pool = list.length > 1 ? list.filter(w => w.id !== lastSeekId) : list;
+      seekTarget = pool[Math.floor(Math.random() * pool.length)];
+      lastSeekId = seekTarget.id;
+
+      const bushCount = seekScore < 2 ? 3 : 4;
+      const targetSpot = Math.floor(Math.random() * bushCount);
+      const grid = document.getElementById('seekGrid');
+      grid.innerHTML = '';
+      grid.className = bushCount === 3
+        ? 'w-full flex-1 min-h-0 grid grid-cols-3 gap-3 sm:gap-5 place-items-stretch'
+        : 'w-full flex-1 min-h-0 grid grid-cols-2 grid-rows-2 gap-3.5 sm:gap-5 place-items-stretch';
+
+      for (let i = 0; i < bushCount; i++) {
+        const bush = document.createElement('button');
+        bush.type = 'button';
+        bush.className = 'sticker-card w-full h-full bg-gradient-to-b from-emerald-100 to-green-200 border-4 border-emerald-400 flex flex-col items-center justify-center p-3 cursor-pointer focus:outline-none';
+        bush.style.setProperty('--card-shadow', '#10B981');
+        bush.innerHTML = `<span class="bush-wiggle text-6xl sm:text-7xl pointer-events-none">🌿</span><span class="mt-2 text-xs sm:text-sm font-bold text-emerald-700 bg-white/80 px-3 py-0.5 rounded-full">点我找找看</span>`;
+
+        let opened = false;
+        bindToddlerTap(bush, () => {
+          if (isSeekBusy || opened) return;
+          opened = true;
+          ensureAudio();
+
+          const r = bush.getBoundingClientRect();
+          const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+
+          if (i === targetSpot) {
+            isSeekBusy = true;
+            bush.style.background = seekTarget.bg || '#FFFBEB';
+            bush.style.borderColor = seekTarget.border || '#FCD34D';
+            bush.style.setProperty('--card-shadow', seekTarget.shadow || '#F59E0B');
+            bush.innerHTML = `
+              <div class="anim-reveal w-28 h-28 sm:w-36 sm:h-36 flex items-center justify-center">${renderVisual(seekTarget, 'w-full h-full object-contain', 'text-7xl leading-none')}</div>
+              <span class="mt-1 text-xl sm:text-2xl font-bold text-slate-800 bg-white/90 px-3 py-0.5 rounded-full">${seekTarget.en}</span>
+            `;
+            playSound('chime');
+            burstParticles(cx, cy, ['⭐', '✨', '🎉', seekTarget.emoji || '☀️'], 14);
+            earnStar();
+            seekScore++;
+            document.getElementById('seekProgressText').textContent = `${seekScore} / ${SEEK_GOAL}`;
+
+            speakText(seekTarget.phrase || seekTarget.en, () => {
+              if (currentMode !== 'seek') return;
+              if (seekScore >= SEEK_GOAL) finishRound('seek', seekScore);
+              else setTimeout(nextSeekQuestion, 450);
+            });
+          } else {
+            playSound('boing');
+            triggerCssAnim(bush, 'anim-wobble');
+            bush.innerHTML = `<span class="anim-reveal text-6xl sm:text-7xl pointer-events-none">🦋</span><span class="mt-2 text-xs font-bold text-slate-500 bg-white/80 px-2.5 py-0.5 rounded-full">飞出蝴蝶啦</span>`;
+          }
+        });
+
+        grid.appendChild(bush);
+      }
+
+      speakText(`Where is the ${seekTarget.en}?`);
+    }
+
+    // =========================================================================
+    // PARENT WORD MANAGER
+    // =========================================================================
+    function openWordManager() {
+      stopParachuteRound();
+      document.getElementById('managerFeedback').textContent = '';
+      renderWordChips();
+      document.getElementById('wordManagerModal').classList.remove('hidden');
+    }
+    function closeWordManager() {
+      document.getElementById('wordManagerModal').classList.add('hidden');
+      updateLevelBtnUI();
+      switchMode(currentMode);
+    }
+    function renderWordChips() {
+      document.getElementById('managerDeckCount').textContent = allWords.length;
+      const box = document.getElementById('wordChipsContainer');
+      box.innerHTML = '';
+      allWords.forEach(w => {
+        const chip = document.createElement('div');
+        chip.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-full border-2 text-xs font-bold text-slate-700';
+        chip.style.backgroundColor = w.bg || '#EFF6FF';
+        chip.style.borderColor = w.border || '#93C5FD';
+        chip.innerHTML = `<span>${w.emoji || '🌤️'}</span><span>${w.zh}</span><span class="text-slate-500">(${w.en})</span><button type="button" data-del="${w.id}" class="ml-0.5 w-4 h-4 rounded-full bg-white text-slate-500 flex items-center justify-center cursor-pointer">✕</button>`;
+        chip.querySelector('[data-del]').addEventListener('click', () => {
+          if (allWords.length <= 2) { document.getElementById('managerFeedback').textContent = '至少保留 2 个单词哦！'; return; }
+          allWords = allWords.filter(x => x.id !== w.id);
+          saveWords();
+          renderWordChips();
+        });
+        box.appendChild(chip);
+      });
+    }
+    function handleBatchAdd() {
+      ensureAudio();
+      const raw = document.getElementById('batchWordInput').value.trim();
+      const fb = document.getElementById('managerFeedback');
+      if (!raw) { fb.textContent = '请输入中文词，例如：小草、大海、雪人'; return; }
+      const names = raw.split(/[\s,，、;；\n\r]+/).map(s => s.trim()).filter(Boolean);
+      const added = [], unknown = [];
+      names.forEach((zh, i) => {
+        const d = WEATHER_DICT[zh];
+        if (!d) { unknown.push(zh); return; }
+        if (allWords.some(x => x.zh === zh || x.en.toLowerCase() === d.en.toLowerCase())) return;
+        allWords.push({ id: 'custom_' + Date.now() + '_' + i, level: 2, zh, en: d.en, phrase: `${d.en}!`, emoji: d.emoji, bg: '#EFF6FF', border: '#93C5FD', shadow: '#3B82F6' });
+        added.push(`${d.emoji}${zh}(${d.en})`);
+      });
+      if (added.length) { includeLevel2 = true; saveWords(); renderWordChips(); document.getElementById('batchWordInput').value = ''; playSound('chime'); }
+      fb.textContent = [added.length ? `✅ 已添加：${added.join('、')}` : '', unknown.length ? `⚠️ 未收录“${unknown.join('、')}”，可下方手动添加` : ''].filter(Boolean).join('；') || '已在词库中啦！';
+    }
+    function handleManualAdd() {
+      ensureAudio();
+      const zh = document.getElementById('manualZhInput').value.trim();
+      const en = document.getElementById('manualEnInput').value.trim();
+      const emoji = document.getElementById('manualEmojiInput').value.trim() || '🌤️';
+      const fb = document.getElementById('managerFeedback');
+      if (!zh || !en) { fb.textContent = '请同时填写中文名和英文名！'; return; }
+      const cap = en.charAt(0).toUpperCase() + en.slice(1);
+      allWords.push({ id: 'manual_' + Date.now(), level: 2, zh, en: cap, phrase: `${cap}!`, emoji, bg: '#FFFBEB', border: '#FCD34D', shadow: '#F59E0B' });
+      includeLevel2 = true; saveWords(); renderWordChips();
+      document.getElementById('manualZhInput').value = '';
+      document.getElementById('manualEnInput').value = '';
+      playSound('chime'); speakText(cap);
+      fb.textContent = `✅ 已添加：${emoji} ${zh} (${cap})`;
+    }
+
+    // =========================================================================
+    // SUMMARY, EYE-REST & VISUAL FX
+    // =========================================================================
+    function getEyeCount() { const v = parseInt(localStorage.getItem(STORAGE_KEY_EYE), 10); return isNaN(v) ? 0 : v; }
+    function setEyeCount(v) { try { localStorage.setItem(STORAGE_KEY_EYE, String(v)); } catch (e) {} }
+    function finishRound(mode, score) {
+      lastCompletedMode = mode;
+      stopParachuteRound();
+      playSound('fanfare');
+      celebrateBalloons();
+      const eye = getEyeCount() + 1;
+      setEyeCount(eye);
+      if (eye >= 3) { document.getElementById('eyeRestModal').classList.remove('hidden'); return; }
+      document.getElementById('summaryStarsValue').textContent = `+${score} ⭐`;
+      document.getElementById('summaryRoundsCycle').textContent = `${eye} / 3 局`;
+      document.getElementById('roundSummaryModal').classList.remove('hidden');
+    }
+    function earnStar() {
+      totalStars++;
+      document.getElementById('starCountText').textContent = totalStars;
+      const f = totalStars % 5 === 0 ? 5 : totalStars % 5;
+      document.getElementById('starSlots').innerHTML = [1,2,3,4,5].map(i => i <= f ? '<span class="inline-block scale-110">⭐</span>' : '<span class="text-amber-300">☆</span>').join('');
+      if (totalStars % 5 === 0) celebrateBalloons();
+    }
+    function celebrateBalloons() {
+      const icons = ['🎈', '🎉', '🎊', '🌟', '🌈'];
+      for (let i = 0; i < 10; i++) {
+        const b = document.createElement('div');
+        b.className = 'party-balloon';
+        b.textContent = icons[i % icons.length];
+        b.style.left = (6 + Math.random() * 86) + 'vw';
+        b.style.animationDelay = (Math.random() * 0.4) + 's';
+        document.body.appendChild(b);
+        setTimeout(() => b.remove(), 2400);
+      }
+    }
+    function spawnPopRipple(x, y) {
+      const r = document.createElement('div');
+      r.className = 'pop-ripple';
+      r.style.left = x + 'px'; r.style.top = y + 'px';
+      document.body.appendChild(r);
+      setTimeout(() => r.remove(), 480);
+    }
+    function triggerCssAnim(el, cls) { if (!el) return; el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
+    function burstParticles(x, y, symbols, count) {
+      for (let i = 0; i < count; i++) {
+        const p = document.createElement('div');
+        p.className = 'burst-item';
+        p.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4, dist = 50 + Math.random() * 75;
+        p.style.left = x + 'px'; p.style.top = y + 'px';
+        p.style.setProperty('--tx', Math.cos(angle) * dist + 'px');
+        p.style.setProperty('--ty', (Math.sin(angle) * dist - 30) + 'px');
+        p.style.setProperty('--rot', ((Math.random() - 0.5) * 200) + 'deg');
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 820);
+      }
+    }
+    function shuffleArray(arr) { for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; } }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadWords();
+      updateLevelBtnUI();
+
+      // Native click event for iPadOS Safari audio & speech unlock
+      document.getElementById('startPlayBtn').addEventListener('click', () => {
+        ensureAudio();
+        initSpeechVoice();
+        const ov = document.getElementById('splashOverlay');
+        if (ov) { ov.classList.add('opacity-0', 'pointer-events-none', 'transition-opacity', 'duration-300'); setTimeout(() => ov.remove(), 320); }
+        playSound('fanfare');
+        speakText("Let's play!");
+      });
+
+      bindToddlerTap(document.getElementById('levelToggleBtn'), () => {
+        ensureAudio();
+        includeLevel2 = !includeLevel2;
+        updateLevelBtnUI();
+        playSound('chime');
+        switchMode(currentMode);
+      });
+
+      document.getElementById('openManagerBtn').addEventListener('click', openWordManager);
+      document.getElementById('closeManagerBtn').addEventListener('click', closeWordManager);
+      document.getElementById('batchAddBtn').addEventListener('click', handleBatchAdd);
+      document.getElementById('manualAddBtn').addEventListener('click', handleManualAdd);
+      document.getElementById('resetDeckBtn').addEventListener('click', () => {
+        allWords = JSON.parse(JSON.stringify(DEFAULT_WORDS));
+        saveWords();
+        renderWordChips();
+        playSound('chime');
+        document.getElementById('managerFeedback').textContent = '✅ 已恢复默认 12 个天气与自然单词！';
+      });
+
+      document.querySelectorAll('.mode-tab').forEach(b => bindToddlerTap(b, () => switchMode(b.dataset.mode)));
+
+      // Native click events on ALL 🔊 speaker replay buttons
+      document.getElementById('replayScratchBtn').addEventListener('click', () => {
+        ensureAudio();
+        const list = getActiveWords();
+        const item = list[scratchIdx % list.length];
+        if (item) { playSound('chime'); speakText(item.phrase || item.en); }
+      });
+      document.getElementById('replayParachuteBtn').addEventListener('click', () => {
+        ensureAudio();
+        if (parachuteTarget) { playSound('chime'); speakText(parachuteTarget.en); }
+      });
+      document.getElementById('replaySeekBtn').addEventListener('click', () => {
+        ensureAudio();
+        if (seekTarget) { playSound('chime'); speakText(`Where is the ${seekTarget.en}?`); }
+      });
+      bindToddlerTap(document.getElementById('restartParachuteBtn'), startParachuteRound);
+
+      bindToddlerTap(document.getElementById('summaryToLearnBtn'), () => { document.getElementById('roundSummaryModal').classList.add('hidden'); switchMode('scratch'); });
+      bindToddlerTap(document.getElementById('summaryAgainBtn'), () => { document.getElementById('roundSummaryModal').classList.add('hidden'); switchMode(lastCompletedMode); });
+      bindToddlerTap(document.getElementById('eyeRestOkBtn'), () => { setEyeCount(0); document.getElementById('eyeRestModal').classList.add('hidden'); switchMode('scratch'); });
+      bindToddlerTap(document.getElementById('eyeRestContinueBtn'), () => { setEyeCount(0); document.getElementById('eyeRestModal').classList.add('hidden'); switchMode(lastCompletedMode); });
+
+      startScratchRound();
+    });
+  </script>
+</body>
+</html>
