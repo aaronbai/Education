@@ -317,12 +317,12 @@
       let last = 0;
       el.addEventListener('pointerdown', (e) => {
         if (e.isPrimary === false) return;
-        e.preventDefault();
+        // Do NOT call e.preventDefault() here so iPadOS Safari preserves trusted click/speech activation
         const now = Date.now();
         if (now - last < debounceMs) return;
         last = now;
         handler(e);
-      }, { passive: false });
+      });
     }
 
     /**
@@ -404,13 +404,24 @@
     if ('speechSynthesis' in window) { initSpeechVoice(); window.speechSynthesis.onvoiceschanged = initSpeechVoice; }
 
     let speechToken = 0;
+    let activeUtterance = null;
     function speakText(text, onEnd = null) {
       const tok = ++speechToken;
       if (!('speechSynthesis' in window)) { setTimeout(() => onEnd && onEnd(), 800); return; }
-      window.speechSynthesis.cancel();
+      if (!preferredVoice) initSpeechVoice();
+      try {
+        if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+          window.speechSynthesis.cancel();
+        }
+        window.speechSynthesis.resume();
+      } catch (e) {}
       const u = new SpeechSynthesisUtterance(text);
-      u.lang = 'en-US'; if (preferredVoice) u.voice = preferredVoice;
-      u.rate = 0.8; u.pitch = 1.15;
+      activeUtterance = u;
+      u.lang = 'en-US';
+      if (preferredVoice) u.voice = preferredVoice;
+      u.rate = 0.8;
+      u.pitch = 1.15;
+      u.volume = 1.0;
       let done = false;
       const fin = () => { if (done) return; done = true; clearTimeout(tm); if (tok === speechToken && onEnd) onEnd(); };
       u.onend = fin; u.onerror = fin;
@@ -810,11 +821,15 @@
      * =====================================================================
      */
     window.addEventListener('DOMContentLoaded', () => {
-      bindToddlerTap(document.getElementById('startPlayBtn'), () => {
+      // MUST use native click on iPadOS Safari to unlock SpeechSynthesis & Web Audio
+      document.getElementById('startPlayBtn').addEventListener('click', () => {
         ensureAudio();
+        initSpeechVoice();
         const ov = document.getElementById('splashOverlay');
-        ov.classList.add('opacity-0', 'pointer-events-none', 'transition-opacity', 'duration-300');
-        setTimeout(() => ov.remove(), 320);
+        if (ov) {
+          ov.classList.add('opacity-0', 'pointer-events-none', 'transition-opacity', 'duration-300');
+          setTimeout(() => ov.remove(), 320);
+        }
         playSound('fanfare');
         speakText("Let's play!");
       });
@@ -836,7 +851,7 @@
 
       // Scratch Canvas pointer events
       const sc = document.getElementById('scratchCanvas');
-      sc.addEventListener('pointerdown', (e) => { e.preventDefault(); ensureAudio(); isScratching = true; scratchAt(e); }, { passive: false });
+      sc.addEventListener('pointerdown', (e) => { ensureAudio(); isScratching = true; scratchAt(e); });
       sc.addEventListener('pointermove', (e) => { if (!isScratching) return; e.preventDefault(); scratchAt(e); }, { passive: false });
       ['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => sc.addEventListener(ev, () => { isScratching = false; }));
       bindToddlerTap(document.getElementById('scratchNextBtn'), () => { scratchIdx++; playSound('pop'); initScratchCard(); });
@@ -845,10 +860,11 @@
       const fs = document.getElementById('flashStage');
       fs.addEventListener('pointerdown', (e) => { updateFlashlightPos(e.clientX, e.clientY); }, { passive: true });
       fs.addEventListener('pointermove', (e) => { if (e.buttons > 0 || e.pointerType === 'touch') updateFlashlightPos(e.clientX, e.clientY); }, { passive: true });
-      bindToddlerTap(document.getElementById('replayFlashBtn'), () => { if (flashTarget) { playSound('chime'); speakText(`Where is the ${flashTarget.en}?`); } });
+      // Speaker replay buttons use native click so iPadOS Safari always treats them as trusted speech gestures
+      document.getElementById('replayFlashBtn').addEventListener('click', () => { ensureAudio(); if (flashTarget) { playSound('chime'); speakText(`Where is the ${flashTarget.en}?`); } });
 
       // Parachute replay
-      bindToddlerTap(document.getElementById('replayChuteBtn'), () => { if (chuteTarget) { playSound('chime'); speakText(chuteTarget.en); } });
+      document.getElementById('replayChuteBtn').addEventListener('click', () => { ensureAudio(); if (chuteTarget) { playSound('chime'); speakText(chuteTarget.en); } });
 
 
 

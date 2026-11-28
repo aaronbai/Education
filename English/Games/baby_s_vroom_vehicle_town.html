@@ -310,12 +310,12 @@
       let last = 0;
       el.addEventListener('pointerdown', (e) => {
         if (e.isPrimary === false) return;
-        e.preventDefault();
+        // Do NOT call e.preventDefault() here so iPadOS Safari preserves trusted click/speech activation
         const now = Date.now();
         if (now - last < debounceMs) return;
         last = now;
         handler(e);
-      }, { passive: false });
+      });
     }
 
     const ALL_VEHICLES = [
@@ -372,13 +372,24 @@
     if ('speechSynthesis' in window) { initSpeechVoice(); window.speechSynthesis.onvoiceschanged = initSpeechVoice; }
 
     let speechToken = 0;
+    let activeUtterance = null;
     function speakText(text, onEnd = null) {
       const tok = ++speechToken;
       if (!('speechSynthesis' in window)) { setTimeout(() => onEnd && onEnd(), 800); return; }
-      window.speechSynthesis.cancel();
+      if (!preferredVoice) initSpeechVoice();
+      try {
+        if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+          window.speechSynthesis.cancel();
+        }
+        window.speechSynthesis.resume();
+      } catch (e) {}
       const u = new SpeechSynthesisUtterance(text);
-      u.lang = 'en-US'; if (preferredVoice) u.voice = preferredVoice;
-      u.rate = 0.8; u.pitch = 1.15;
+      activeUtterance = u;
+      u.lang = 'en-US';
+      if (preferredVoice) u.voice = preferredVoice;
+      u.rate = 0.8;
+      u.pitch = 1.15;
+      u.volume = 1.0;
       let done = false;
       const fin = () => { if (done) return; done = true; clearTimeout(tm); if (tok === speechToken && onEnd) onEnd(); };
       u.onend = fin; u.onerror = fin;
@@ -723,12 +734,17 @@
     }
 
     window.addEventListener('DOMContentLoaded', () => {
-      bindToddlerTap(document.getElementById('startPlayBtn'), () => {
+      // MUST use native click on iPadOS Safari to unlock SpeechSynthesis & Web Audio
+      document.getElementById('startPlayBtn').addEventListener('click', () => {
         ensureAudio();
+        initSpeechVoice();
         const ov = document.getElementById('splashOverlay');
-        ov.classList.add('opacity-0', 'pointer-events-none', 'transition-opacity', 'duration-300');
-        setTimeout(() => ov.remove(), 320);
-        playSound('fanfare'); speakText("Let's play!");
+        if (ov) {
+          ov.classList.add('opacity-0', 'pointer-events-none', 'transition-opacity', 'duration-300');
+          setTimeout(() => ov.remove(), 320);
+        }
+        playSound('fanfare');
+        speakText("Let's play!");
       });
 
       bindToddlerTap(document.getElementById('levelToggleBtn'), () => {
@@ -744,9 +760,10 @@
 
       document.querySelectorAll('.mode-tab').forEach(b => bindToddlerTap(b, () => switchMode(b.dataset.mode)));
       bindToddlerTap(document.getElementById('resetEggsBtn'), () => { eggStates = {}; playSound('pop'); renderEggGrid(); });
-      bindToddlerTap(document.getElementById('replayBubbleBtn'), () => { if (bubbleTarget) { playSound('chime'); speakText(bubbleTarget.en); } });
+      // Speaker replay buttons use native click so iPadOS Safari always treats them as trusted speech gestures
+      document.getElementById('replayBubbleBtn').addEventListener('click', () => { ensureAudio(); if (bubbleTarget) { playSound('chime'); speakText(bubbleTarget.en); } });
       bindToddlerTap(document.getElementById('restartBubbleBtn'), startBubbleRound);
-      bindToddlerTap(document.getElementById('replaySliceBtn'), () => { if (sliceTarget) { playSound('chime'); speakText(`Slice the ${sliceTarget.en}!`); } });
+      document.getElementById('replaySliceBtn').addEventListener('click', () => { ensureAudio(); if (sliceTarget) { playSound('chime'); speakText(`Slice the ${sliceTarget.en}!`); } });
 
       const sliceCanvas = document.getElementById('sliceCanvas');
       const getPos = (e) => { const r = sliceCanvas.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };

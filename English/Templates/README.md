@@ -3,7 +3,7 @@
 本目录为每周定时生成新主题小游戏时的**玩法参考库**。每次生成新游戏时，建议采用 **“1 种认读/探索玩法 + 2 种听音/互动挑战玩法”**（每款正式游戏保持 3 个顶部 Tab，尽量不与前两周重复）。
 
 ## 通用底层铁律（所有模板均已内置）
-1. **iPad 防误滑锁屏**：`html, body` 锁死 `100dvh`、`position: fixed; inset: 0; overflow: hidden; overscroll-behavior: none; touch-action: none;`，全局拦截 `touchmove`；所有点击统一走 `pointerdown`（过滤 `!e.isPrimary` + 220ms 防连点）。
+1. **iPad 防误滑锁屏与语音解锁铁律**：`html, body` 锁死 `100dvh`、`position: fixed; inset: 0; overflow: hidden; overscroll-behavior: none; touch-action: none;`，全局拦截 `touchmove`；普通卡片使用 `pointerdown`（**不要在 `pointerdown` 里调用 `e.preventDefault()`**），且开场“开始玩耍”按钮与所有 🔊 喇叭重播按钮**必须绑定原生 `click` 事件**，以确保 iPadOS Safari 正常解锁和触发 `SpeechSynthesis` 语音；播报前仅在 `speaking || pending` 时 `cancel()` 并调用 `resume()`，同时持有 utterance 引用防被 GC。
 2. **分级词库**：默认仅展示 **4 个基础词（颜色与轮廓零撞脸）**，顶部开关可展开其余 4 个进阶词。
 3. **纯净语音规范**：在高速/连续互动玩法（如**划划乐、降落伞接接乐**）中，**只播报目标单词语音**；切中/接中后仅播放音效与视觉反馈，不重复播报被切中或非目标物品的语音，避免声音打架。
 4. **多页节奏**：**翻翻乐**每局固定连玩 **3 页**（第 1/3、2/3、3/3 页），不让 1 页翻完就结束。
